@@ -2,20 +2,23 @@
 
 ## Environment
 
-- Canonical checkout: `/home/cpm/bayadpo` on WSL **Ubuntu 26.04**. `C:\projects\bayadpo` is a
-  Windows symlink to the same tree, not a second copy. Run npm/supabase/Playwright inside WSL from
-  the repo root.
-- Single Vite app, one package, no workspace or monorepo.
+- Canonical checkout: `/home/cpm/bayadpo` on WSL2 **Ubuntu 26.04**. Run commands directly from this
+  Linux directory with Linux paths.
+- Do **not** wrap commands in `wsl -d ...`, and do not introduce `C:\...` or `/mnt/c/...` paths.
+  Single Vite app, one package, no workspace or monorepo.
 - Prefer the `edit`/`write` tools for file changes. Shell heredocs containing `"`, backticks, or
-  `$` get mangled by the PowerShell → WSL quoting layer.
+  `$` are error-prone; write the file with the file tools instead.
 - Do not run `npm run format` across the whole repo before a focused change; it reformats specs and
   docs. Format only the files you touched.
+- Keep context clean: inspect only the files needed for the current task. Prefer targeted reads over
+  dumping entire stylesheets or large directories.
 
 ## Stack
 
-React 19, Vite 7, TypeScript (strict), React Router 7, TanStack Query 5, Radix primitives, custom
-CSS tokens, Supabase (Postgres, Auth, RLS, security-definer RPCs, one Edge Function), Vitest,
-Testing Library, Playwright with system Chrome, pgTAP.
+React 19, Vite 7, TypeScript (strict), React Router (`react-router-dom`) 7, TanStack Query 5, Radix
+primitives, vanilla CSS in `src/styles/` (no CSS Modules and no CSS framework), a custom `<Icon />`
+primitive in `src/ui/primitives/Icon.tsx`, and Supabase (Postgres, Auth, RLS, security-definer RPCs,
+one Edge Function). Tests: Vitest, Testing Library, Playwright with system Chrome, pgTAP.
 
 ## Run
 
@@ -62,7 +65,9 @@ src/app/              router, providers, route guards, error boundaries
 src/features/<area>/  one product surface: UI + api.ts + hooks + types
 src/domain/           deterministic money and balance logic
 src/lib/              supabase client, env, errors, query keys/options
-src/ui/               tokens, layout, and Radix-based primitives
+src/ui/layout/        AppShell, Sidebar, BottomNav, PageHeader
+src/ui/primitives/    low-level components including the custom <Icon />
+src/ui/tokens/        CSS custom properties and design tokens
 src/styles/           global.css imports feature CSS; mobile.css is the mobile layer
 supabase/migrations/  ordered schema, RLS, RPCs, triggers
 supabase/tests/       pgTAP suites and helpers
@@ -82,7 +87,11 @@ specs/                Spec Kit feature documents
 - `src/lib/queryKeys.ts` is the cache-key registry. `src/lib/queryOptions.ts` owns the 2-second live
   refetch policy for dashboard/group/friend/expense reads.
 - `src/styles/global.css` imports all CSS; tokens live in `src/ui/tokens/tokens.css`. There is no
-  CSS framework and no component library beyond Radix primitives.
+  CSS framework and no component library beyond Radix primitives. `src/styles/shell.css` owns the
+  app shell and bottom navigation; preserve custom properties such as `--bottom-nav-height` and the
+  `env(safe-area-inset-*)` mobile patterns.
+- `src/ui/layout/` owns the shell and navigation; `src/ui/primitives/` owns low-level components.
+  Use the existing `<Icon />` primitive instead of adding an icon library or inline SVGs.
 - `supabase/migrations/` is ordered; the current head is `0018`. `supabase/functions/delete-account/`
   is the gated account-closure Edge Function.
 - `supabase/tests/` uses `helpers.sql` for users, groups, expenses, and auth impersonation. Follow
