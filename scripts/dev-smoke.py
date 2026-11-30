@@ -272,6 +272,25 @@ def main() -> int:
     # Invite Dee, join, read the group, then remove
     status, invite = rpc("create_group_invite", {"p_group_id": group_id}, ada_token)
     assert status == 200, f"invite failed: {status} {invite}"
+
+    # Anonymous preview is allowed; other anonymous RPCs and direct invite reads are not.
+    status, preview = request(
+        "POST",
+        "/rest/v1/rpc/get_join_preview",
+        {"p_token": invite["token"]},
+    )
+    assert status == 200 and preview["group"]["id"] == group_id, (status, preview)
+
+    status, anon_dashboard = request("POST", "/rest/v1/rpc/get_dashboard", {})
+    assert status >= 400, f"anonymous get_dashboard unexpectedly succeeded: {status} {anon_dashboard}"
+
+    status, invite_table = request(
+        "GET",
+        "/rest/v1/group_invites?select=token_hash,email",
+        token=ada_token,
+    )
+    assert status >= 400, f"direct group_invites read unexpectedly succeeded: {status} {invite_table}"
+
     status, joined = rpc("accept_group_invite", {"p_token": invite["token"]}, dee_token)
     assert status == 200 and joined["group"]["id"] == group_id, (status, joined)
     status, dee_group = rpc("get_group", {"p_group_id": group_id}, dee_token)
