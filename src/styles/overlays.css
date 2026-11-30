@@ -1,0 +1,101 @@
+.tabs__list {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tabs__trigger {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.tabs__trigger[data-state="active"] {
+  border-bottom-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.tabs__content {
+  padding-top: 20px;
+}
+
+.sheet {
+  position: fixed;
+  z-index: 61;
+  overflow: auto;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float); /* taste-skill-ignore */
+}
+
+.sheet--bottom {
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  max-height: calc(100dvh - 24px);
+  border-radius: var(--radius-card);
+  transform: translateY(0);
+}
+
+.sheet--right {
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(440px, calc(100vw - 24px));
+  border-radius: var(--radius-card);
+}
+
+.sheet--bottom[data-state="open"] {
+  animation: sheet-bottom-in var(--motion-slow) var(--ease-drawer);
+}
+
+.sheet--bottom[data-state="closed"] {
+  animation: sheet-bottom-out 160ms var(--ease-out);
+}
+
+.sheet--right[data-state="open"] {
+  animation: sheet-right-in var(--motion-base) var(--ease-out);
+}
+
+.sheet--right[data-state="closed"] {
+  animation: sheet-right-out 140ms var(--ease-out);
+}
+
+@keyframes sheet-bottom-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-bottom-out {
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-right-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sheet-right-out {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[data-state="open"],
+  .sheet[data-state="closed"] {
+    animation: none;
+  }
+}

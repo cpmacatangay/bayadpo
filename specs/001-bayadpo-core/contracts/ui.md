@@ -25,18 +25,18 @@
 
 ### Desktop (>= 1024px)
 
-- Left sidebar (240-280px): BayadPo mark, **New expense** primary button, group list, friend shortcut,
-  settings at the bottom.
-- Main column: page header, content, max width about 880px.
+- Left sidebar (240px): BayadPo wordmark, **Your tab**, **Friends**, **Activity**, and **Settings** at the
+  bottom. The overview's primary **Add expense** action lives in the balance ticket.
+- Main column: page header, content, max width about 1120px.
 - Right rail (optional, >= 1280px): recent activity or group summary. The MVP MAY keep this as a
   collapsible panel rather than a permanent rail.
 
 ### Mobile (< 1024px)
 
-- Top bar: page title, back action on pushed screens, overflow menu.
-- Bottom navigation: **Home**, **Friends**, **Activity**, **Settings**.
-- Primary action: floating **New expense** button on Home and group screens, sitting above the bottom
-  nav with safe-area padding.
+- Top bar: BayadPo wordmark and account menu; the page title and back action sit below.
+- Bottom navigation: **Your tab**, **Friends**, **Activity**, **Settings**.
+- Primary action: the **Add expense** button in the balance ticket, above the bottom nav with safe-area
+  padding.
 - The composer and settle sheet are full-screen pages with a sticky save bar.
 
 ## Screens
@@ -53,12 +53,15 @@
 
 - Greeting and one-line sub.
 - **Balance ticket**: total owed, total owed to you, net position. One number leads; the other two are
-  secondary.
-- **New expense** directly under the ticket.
+  secondary. **Add expense** is the ticket's one primary action.
+- **Settle next**: the open person balances, largest first, with the next payment action at the card's
+  foot. BayadPo records payments; it never moves money.
 - **Groups** panel: one row per active group with name, member count, and the viewer's net.
-- **Friends** panel: one row per friend with pairwise net, collapsed to the top five with **See all**.
-- **Recent activity**: five events with actor, summary, group, and relative time.
-- Empty state: "No groups yet. Create one or add a friend." with both actions.
+- **Friends** panel: one row per friend with pairwise net and shared group count, collapsed to the top
+  five with **Open friends** in the card footer.
+- **Recent activity**: four events with actor, summary, group, and relative time; **Open activity**
+  leads to the full feed.
+- Empty state: "No groups yet." with an honest next step once group creation exists.
 - Archived groups are hidden.
 
 ### 3. Group detail
@@ -178,16 +181,18 @@ Validation copy names the exact problem and the remaining amount/percentage.
 | Component | Responsibility |
 |---|---|
 | `AppShell` | Sidebar/bottom nav, page frame, skip link, safe areas |
-| `BalanceTicket` | One lead number, two secondary figures, currency formatting |
-| `GroupRow` | Group name, member count, viewer net, last activity |
+| `BalanceTicket` | One lead number, two secondary figures, currency formatting, the one primary action |
+| `SplitLine` | Debtor and creditor around one amount, direction in words, pastel identity tile |
 | `DebtRow` | Direction, counterparty, amount, settle action |
+| `GroupRow` | Group name, member count, viewer net, last activity |
+| `FriendRow` | Name, pairwise net, shared group count, detail link |
 | `ExpenseRow` | Description, date, total, payer, viewer share, comment count |
 | `MoneyInput` | Integer-centavos input with locale formatting and validation |
 | `ParticipantPicker` | Member/friend selection with disabled invalid options |
 | `PayerEditor` | Single/multiple payer mode and paid amounts |
 | `SplitTabs` | Four split methods with method-specific inputs |
 | `SplitPreview` | Paid/owed/net preview and mismatch warnings |
-| `ActivityItem` | Icon, actor, summary, time, link |
+| `ActivityItem` | Actor avatar, summary, group, relative time, link |
 | `CommentThread` | Comment list, composer, author delete |
 | `EmptyState` | Named empty state with one next action |
 | `ErrorState` | Named error with retry and support-safe copy |
@@ -249,16 +254,31 @@ for the server response because the server computes shares and increments the ve
 
 ## Visual direction
 
-BayadPo is its own brand:
+BayadPo is its own brand and uses the **pastel consumer** app direction:
 
 - **Name**: BayadPo, from the everyday "Bayad po" (here is my payment).
-- **Mark**: a receipt split into two interlocking halves, or a simple B/P monogram. No pesos sign
-  cliché, no Splitwise-like green circle.
-- **Palette**: warm paper ground, deep indigo ink, mango accent for money movement and confirmation,
-  muted red for destructive text. No Splitwise green or teal.
-- **Type**: a humanist sans for UI, tabular numerals for amounts, a mono accent for dates and receipts.
-- **Texture**: a quiet ledger/receipt motif, not a copy of any existing app's screens.
-- **Motion**: 150-200ms ease transitions for sheets and rows; reduced motion removes them.
+- **Mark**: a receipt torn at the bottom and split into two halves, ink on the left and a pale data
+  tint on the right. No pesos-sign cliché, no Splitwise-like green circle.
+- **Ground**: cool pale grey `#f3f5f7`; white cards at a 20px radius; flat surfaces with no shadow at
+  rest. Depth appears only on menus, dialogs, sheets, and toasts.
+- **Ink and chrome**: near-black `#1b1d1f` for primary actions and body text; muted `#5c6064` for
+  secondary text; the wordmark is the only blue in the chrome.
+- **Data colour**: pale same-hue person and group tiles with the dark of their own hue as ink. The
+  viewer is always blue; other people take stable pale green, amber, rose, or plum hues at least 60°
+  apart. Cobalt `#1d5fd6` is reserved for links, selection, and focus; positive money is dark green;
+  ordinary outgoings stay in ink; red is for destructive actions only.
+- **Type**: Manrope Variable for everything, tabular numerals for money. No mono costume, no tracked
+  uppercase labels.
+- **Shape**: one large 20px card radius, 12px identity tiles, 10px controls, 8px menu rows.
+- **Texture**: flat pale tiles and real data, never gradients, glows, glass, icon KPI cards,
+  sparklines, or fake charts.
+- **Motion**: feedback only, 120–240ms with a strong ease-out; press scale 0.97, menu and dialog
+  entrances from 0.96, sheets from their edge. No entrance animation on working screens and no motion
+  on functional figures. Reduced motion removes travel and scale.
+- **Auth**: a pale blue brand field with the wordmark, the "Keep the tab honest" statement, and an
+  example split; the white form card sits on the right. Google is an honest note, not a dead button.
+- **Copy**: buttons name the action; errors name the problem and the recovery; BayadPo records
+  payments and never moves money.
 
 ## Copy rules
 

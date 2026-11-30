@@ -1,37 +1,66 @@
 :root {
   color-scheme: light;
 
-  --color-paper: #f2f1ed;
-  --color-paper-deep: #e8e5dd;
-  --color-surface: #fffdf8;
-  --color-surface-muted: #f8f5ee;
-  --color-ink: #171512;
-  --color-ink-soft: #3f3a33;
-  --color-muted: #726b61;
-  --color-rule: #d9d3c8;
-  --color-rule-strong: #c4bcaf;
-  --color-indigo: #26346f;
-  --color-indigo-strong: #1b2552;
-  --color-indigo-soft: #e5e8f6;
-  --color-mango: #eea62f;
-  --color-mango-soft: #fbe8c2;
-  --color-success: #2f6b4f;
-  --color-success-soft: #e2f0e7;
-  --color-danger: #a33b32;
-  --color-danger-soft: #f6e3df;
-  --color-focus: #1f5c9c;
+  /* Ground and ink */
+  --color-ground: #f3f5f7;
+  --color-ground-deep: #e9edf1;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f7f9fa;
+  --color-ink: #1b1d1f;
+  --color-ink-soft: #3d4145;
+  --color-muted: #5c6064;
+  --color-muted-soft: #74797e;
+  --color-line: #e3e8ec;
+  --color-line-soft: #eef1f4;
+  --color-control-border: #8a9299;
+  --color-secondary-border: #8a9299;
+  --color-on-ink: #ffffff;
 
-  --font-sans: "Inter", "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, monospace;
+  /* One data hue, plus quiet status colours */
+  --color-accent: #1d5fd6;
+  --color-accent-strong: #174aa8;
+  --color-accent-soft: #e4f1ff;
+  --color-accent-field: #eaf4ff;
+  --color-accent-ink: #0a3a80;
+  --color-positive: #1f6b3a;
+  --color-positive-soft: #e2f6e8;
+  --color-positive-ink: #0f4a24;
+  --color-warning: #8a4b00;
+  --color-warning-soft: #fff1d6;
+  --color-warning-ink: #5c3200;
+  --color-danger: #a21e2a;
+  --color-danger-soft: #ffedf0;
+  --color-focus: #1d5fd6;
 
+  /* Person and group identity tiles: pale ground, dark ink of the same hue */
+  --tile-blue-bg: #dcebff;
+  --tile-blue-ink: #123c78;
+  --tile-blue-line: #b9d5fb;
+  --tile-green-bg: #d9f2e3;
+  --tile-green-ink: #14533a;
+  --tile-green-line: #b7e3c9;
+  --tile-amber-bg: #ffe8c9;
+  --tile-amber-ink: #6b3a00;
+  --tile-amber-line: #f4d3a3;
+  --tile-rose-bg: #ffe0e6;
+  --tile-rose-ink: #6f1d30;
+  --tile-rose-line: #f5c2cc;
+  --tile-plum-bg: #efdffb;
+  --tile-plum-ink: #51206b;
+  --tile-plum-line: #ddc2f0;
+
+  /* Type */
+  --font-sans: "Manrope Variable", "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-md: 1rem;
+  --text-md: 0.9375rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
   --text-3xl: 2.25rem;
+  --text-display: clamp(2.5rem, 6vw, 4rem);
 
+  /* Space */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -43,25 +72,30 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  /* Shape */
+  --radius-card: 20px;
+  --radius-tile: 12px;
+  --radius-control: 10px;
+  --radius-sm: 8px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 0 rgb(23 21 18 / 0.06);
-  --shadow-md: 0 12px 30px rgb(23 21 18 / 0.08);
-  --shadow-lg: 0 24px 60px rgb(23 21 18 / 0.14);
+  /* Elevation: only for things that truly float */
+  --shadow-float: 0 18px 48px rgb(27 29 31 / 0.16), 0 2px 8px rgb(27 29 31 / 0.06);
+  --shadow-menu: 0 12px 32px rgb(27 29 31 / 0.14), 0 1px 3px rgb(27 29 31 / 0.08);
 
-  --motion-fast: 140ms;
+  /* Motion: feedback only */
+  --motion-fast: 120ms;
   --motion-base: 180ms;
-  --motion-slow: 260ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-slow: 240ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
+  /* Layout */
   --tap-target: 44px;
-  --content-width: 880px;
-  --shell-width: 1280px;
+  --rail-width: 240px;
+  --content-width: 1120px;
+  --bottom-nav-height: 64px;
 }
 
 @media (prefers-reduced-motion: reduce) {

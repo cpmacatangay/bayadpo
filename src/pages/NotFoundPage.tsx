@@ -1,20 +1,20 @@
 import { Link } from "react-router-dom";
+import { useDocumentTitle } from "../lib/useDocumentTitle";
+import { StandalonePage } from "../ui/layout/StandalonePage";
+import { Button } from "../ui/primitives/Button";
 
 export function NotFoundPage() {
+  useDocumentTitle("Page not found · BayadPo");
+
   return (
-    <main className="app-placeholder">
-      <section className="app-placeholder__card">
-        <p className="app-placeholder__eyebrow">404</p>
-        <h1 className="app-placeholder__title">You look lost.</h1>
-        <p className="app-placeholder__copy">
-          The page may have moved, or the record may no longer be available.
-        </p>
-        <div className="app-placeholder__actions">
-          <Link className="button" to="/">
-            Back to BayadPo
-          </Link>
-        </div>
-      </section>
-    </main>
+    <StandalonePage
+      title="This tab isn't here."
+      description="The link may be old, or the record may no longer be available to you."
+      action={
+        <Button asChild>
+          <Link to="/">Back to BayadPo</Link>
+        </Button>
+      }
+    />
   );
 }

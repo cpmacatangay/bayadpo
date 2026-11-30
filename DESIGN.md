@@ -1,0 +1,396 @@
+---
+name: BayadPo
+description: A pastel-consumer shared expense ledger for friends, couples, and family.
+colors:
+  ground: "#f3f5f7"
+  surface: "#ffffff"
+  surface-sunken: "#f7f9fa"
+  ink: "#1b1d1f"
+  ink-soft: "#3d4145"
+  muted: "#5c6064"
+  line: "#e3e8ec"
+  line-soft: "#eef1f4"
+  control-border: "#8a9299"
+  accent: "#1d5fd6"
+  accent-ink: "#0a3a80"
+  accent-field: "#eaf4ff"
+  accent-soft: "#e4f1ff"
+  positive: "#1f6b3a"
+  positive-soft: "#e2f6e8"
+  positive-ink: "#0f4a24"
+  warning-soft: "#fff1d6"
+  warning-ink: "#5c3200"
+  danger: "#a21e2a"
+  danger-soft: "#ffedf0"
+  tile-blue-bg: "#dcebff"
+  tile-blue-ink: "#123c78"
+  tile-green-bg: "#d9f2e3"
+  tile-green-ink: "#14533a"
+  tile-amber-bg: "#ffe8c9"
+  tile-amber-ink: "#6b3a00"
+  tile-rose-bg: "#ffe0e6"
+  tile-rose-ink: "#6f1d30"
+  tile-plum-bg: "#efdffb"
+  tile-plum-ink: "#51206b"
+  ink-hover: "#303438"
+  control-border-hover: "#6f777e"
+  placeholder: "#6b7177"
+  control-border-soft: "#ccd3d9"
+  on-ink-link: "#cfe2ff"
+  on-ink-muted: "#c9ced4"
+typography:
+  auth-display:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "64px"
+    fontWeight: 600
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
+  display:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "46px"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.045em"
+  title:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.035em"
+  section:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
+  small:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: "0em"
+  label:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "0em"
+  wordmark:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  lead:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+  lead-strong:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "26px"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+  control:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0em"
+  activity:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: "0em"
+  display-phone:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "38px"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.045em"
+  lead-phone:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+rounded:
+  card: "20px"
+  tile: "12px"
+  control: "10px"
+  menu: "8px"
+  pill: "999px"
+  xs: "7px"
+  avatar: "9px"
+  group: "11px"
+  panel: "14px"
+  phone-card: "16px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "20px"
+  panel: "24px"
+  lg2: "32px"
+  lg3: "40px"
+  lg4: "48px"
+  lg5: "64px"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.control}"
+    padding: "0 18px"
+    height: "44px"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "0 18px"
+    height: "44px"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "0 13px"
+    height: "44px"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+    padding: "24px"
+  nav-active:
+    backgroundColor: "{colors.surface-sunken}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "0 12px"
+    height: "44px"
+---
+
+# Design System: BayadPo
+
+## Overview
+
+**Creative North Star: "The Split Receipt"**
+
+BayadPo is the tab you keep with your people: a white receipt on a cool pale counter, split cleanly
+between what you paid and what you still owe. The interface is flat, quiet, and exact. The money is
+the loudest thing on the screen, not the chrome. Pale identity tiles give every person a place, while
+ink and paper carry the structure.
+
+The system is deliberately consumer-first, not bank-first. It borrows the friendliness of a pastel
+wallet and the discipline of a ledger: one large radius, one typeface, one hundred percent of the
+typeface loaded, and no decorative dashboard furniture. The auth entry may be generous and brand-led;
+the working screens stay compact and scan first.
+
+**Key Characteristics:**
+
+- Flat white cards on a cool pale ground; shadows only on true overlays.
+- Ink chrome, near-black primary actions, cobalt only on links, selection, focus, and data.
+- Pale same-hue person and group tiles with the dark of their own hue as ink.
+- Manrope throughout; tabular figures; centavos smaller but never below 11px.
+- Feedback-only motion, 120–240ms, with a strong ease-out and a reduced-motion path.
+
+## Colors
+
+A quiet neutral ground with pale identity fields and one cobalt data accent. Colour marks a person,
+a status, or the action in focus; it never paints the shell.
+
+### Primary
+
+- **Cobalt Signal** (`#1d5fd6`): links, keyboard focus, selected data, and the small "Po" in the
+  wordmark. Deep Cobalt Ink (`#0a3a80`) is the text-safe version on white and pale fields.
+
+### Secondary
+
+- **Quiet Green** (`#1f6b3a`): money that is owed to the viewer, "settled" states, and positive
+  totals. It is dark enough for small type; it never appears as a large field. Pale green
+  (`#e2f6e8`) is reserved for the all-square state.
+
+### Neutral
+
+- **Counter Grey** (`#f3f5f7`): the app ground; the pale surface the cards sit on.
+- **Receipt White** (`#ffffff`): cards, forms, menus, dialogs. No card borders; tone separates.
+- **Ink** (`#1b1d1f`): body text and the one primary button. **Soft Ink** (`#3d4145`) for statements.
+- **Muted Ink** (`#5c6064`): labels, meta, zero values, and secondary notes; 6.3:1 on white.
+- **Ledger Line** (`#e3e8ec`) and **Soft Line** (`#eef1f4`): quiet row rules and chrome edges.
+- **Control Border** (`#8a9299`): the accessible 3.16:1 boundary on inputs.
+
+### Named Rules
+
+**The One Hue Rule.** Cobalt touches links, focus, selection, and data. It does not tint the shell,
+cards, or primary buttons.
+
+**The Quiet Zero Rule.** Zeros print in muted ink; red is only for destructive actions and errors.
+A zero is a fact, not an alarm.
+
+**The Pale Tile Rule.** Person and group tiles are pale, with the dark of their own hue as ink. A
+whole panel is never tinted per person or category; the white card stays the surface.
+
+## Typography
+
+**Display Font:** Manrope Variable (with Manrope, Segoe UI, system-ui, sans-serif)
+**Body Font:** Manrope Variable (same stack)
+
+**Character:** A geometric humanist with a friendly open aperture and excellent tabular figures. It
+can carry a 64px brand statement and a 14px balance row without changing voice. No second face, no
+monospace costume.
+
+### Hierarchy
+
+- **Auth Display** (600, 64px desktop / 36px phone, 0.98): the one brand statement on the auth entry.
+- **Display** (600, 46px desktop / 38px phone, 1.0): the viewer's net balance; the only figure this large.
+- **Title** (600, 28px desktop / 24px phone, 1.1): the page h1.
+- **Section** (600, 18px, 1.2): card headings and empty-state titles.
+- **Body** (400, 15px, 1.5): running copy and list names; 45–70 characters per line.
+- **Small** (400, 12px, 1.45): metadata, labels, footnotes.
+- **Label** (500, 11px, 1.2): the smallest permitted text; never tracked uppercase.
+- **Wordmark** (600, 17px, 1.0): the BayadPo lockup only; not a running-text size.
+- **Component figures:** lead 24px, strong lead 26px, control/list 14px, activity 13.5px, phone
+  balance 38px, phone lead 22px. These are component roles, not new hierarchy levels.
+
+### Named Rules
+
+**The Figure Rule.** Money is always tabular. The centavos are smaller and equally dark; they never
+drop below 11px. A figure used twice is one variable, not two independent numbers.
+
+**The No Costume Rule.** No monospace outside code. A report is not more trustworthy because it
+looks like a terminal.
+
+## Layout
+
+- **Desktop:** a 240px labelled sidebar and a 1120px content canvas. The main padding is 40px; the
+  canvas is centred between equal outer margins. Sidebar: BayadPo wordmark, Your tab, Friends,
+  Activity, Settings at the foot.
+- **Tablet / phone:** the sidebar folds into a four-tab bottom bar at 1023px. A wordmark sits above
+  the page title, with the account menu on the same line. Safe-area padding is included.
+- **Rhythm:** one 24px gap between cards, 24px panel padding, 12px inside groups, 8px between related
+  controls. No card is nested inside another card.
+- **Home composition:** a two-column hero (balance ticket + settle next) over a lower row of groups
+  and friends on the left and recent activity on the right. At 1100px the hero and lower row become
+  one column. The home shows the latest four events; the Activity page carries the full latest feed.
+- **Secondary lists:** the Friends page is a 760px focused table so a short list does not stretch
+  across the canvas. The Activity page uses a wide feed with context and time columns; at 900px it
+  collapses to the compact two-line row.
+- **Auth:** a two-column split at 960px and above: a pale blue brand field and a 420px white form card.
+  Below 960px the field becomes a top header and the example split is hidden so the form stays close
+  to the first screen.
+
+## Elevation & Depth
+
+The system is flat by default. Cards, rows, and fields are separated by tone and spacing, never by a
+shadow. Depth appears only where an element truly floats: dialogs, menus, sheets, and toasts. The
+dialogs and menus use a soft offset and blur; no glows and no zero-offset halos.
+
+### Shadow Vocabulary
+
+- **Float** (`0 18px 48px rgb(27 29 31 / 0.16), 0 2px 8px rgb(27 29 31 / 0.06)`): dialogs, sheets,
+  toasts.
+- **Menu** (`0 12px 32px rgb(27 29 31 / 0.14), 0 1px 3px rgb(27 29 31 / 0.08)`): dropdown menus.
+
+### Named Rules
+
+**The Flat-At-Rest Rule.** If it does not float, it has no shadow. A card earns separation with a
+tone step, not a drop shadow.
+
+## Shapes
+
+One large card radius (20px), a softer identity tile (12px), a control radius (10px), and a tight
+menu row (8px). Pills are reserved for status or round controls, not for every chip. Primary and
+secondary buttons are both 10px rectangles with a 44px height; the primary is ink, the secondary is
+white with an accessible 3.16:1 boundary and an ink label. The auth form card uses the same 20px card
+radius. Borders appear on inputs and menus; cards do not use borders. Small component steps exist for
+a reason: 14px breakdown panels and settings panels, 16px phone auth card, 11px group tiles, 9px small
+avatars, and 7px toast close controls.
+
+## Components
+
+### Buttons
+
+- **Shape:** 10px rectangle, 44px height, 18px horizontal padding, 14px/600 label.
+- **Primary:** ink `#1b1d1f` with white text. One per screen; on the home it is **Add expense**.
+- **Secondary:** white with the same 3.16:1 `#8a9299` boundary and ink text; used for contextual
+  actions such as **Record payment** and **Sign out**.
+- **Hover / Focus:** background or border shifts over 120ms; a 3px cobalt focus ring with 2px offset;
+  active press scales to 0.97 over 120ms. Hover styles are gated behind a fine pointer.
+- **Disabled / Pending:** opacity 0.55; the label changes to the action in progress ("Signing in…")
+  and a 15px spinner appears. Loading text remains in the button's accessible name.
+
+### Inputs / Fields
+
+- **Style:** white, 44px, 10px radius, 1px `#8a9299` border (3.16:1), 13px padding, 15px text.
+- **Focus:** cobalt border plus a 3px 18%-opacity cobalt ring; 3px solid focus ring on buttons and
+  links. Error fields switch to danger red and tie the message with `aria-describedby`.
+- **Money:** a fixed peso prefix, tabular figures, raw while focused, formatted to two decimals on blur;
+  invalid text never overwrites the last valid centavos.
+
+### Cards / Containers
+
+- **Corner Style:** 20px.
+- **Background:** white on `#f3f5f7`; sunken panels `#f7f9fa` for breakdowns and settings panels.
+- **Shadow Strategy:** none at rest.
+- **Border:** none on cards; 1px soft line between rows and sections.
+- **Internal Padding:** 24px, 20px on the phone.
+
+### Navigation
+
+- **Desktop:** 240px white sidebar; product wordmark at the top; 44px rows with 19px outline icons and
+  14px labels; active row is a quiet `#f7f9fa` pill with ink text; Settings sits at the foot.
+- **Phone:** 56px four-tab bottom bar with icon and 11px label; active state is cobalt, not a filled
+  pill. The page header carries the wordmark and account menu above the title.
+- **Focus:** every destination has a visible 3px cobalt ring; the skip link is first in reading order.
+
+### Signature: Split Line
+
+The **SplitLine** is the product's one custom component. A debtor and creditor sit on opposite sides
+of a single amount, with the direction written in words ("owes you" / "to pay"). The lead row uses the
+debtor's pale identity field, white avatar tiles, and a 26px tabular amount; secondary rows use the
+same geometry without a field. Direction is never carried by colour alone.
+
+### Menus, Dialogs, and Feedback
+
+Menus open from their trigger with a 150ms 0.96 scale; dialogs use a centered 0.96 scale and a 180ms
+fade; sheets enter from their edge over 240ms with the drawer curve. Toasts enter from below and can
+be swiped or dismissed. All are Radix primitives: focus trap, Escape close, and focus restore are
+built in. Destructive confirmation names the object and uses the danger palette.
+
+### States
+
+- **Loading:** layout-preserving skeletons with `aria-busy` and a single screen-reader status; no
+  spinner storm.
+- **Empty:** a named heading, one honest sentence, and a real next action where one exists. The
+  balance ticket prints zero in muted ink, not a fake activity.
+- **Error:** a named problem, a retry, and a path back; authorization failures are calm not-found pages.
+- **Offline:** a warning strip with the last known balances; writes will be disabled when they exist.
+- **Auth failure:** a role-alert summary, focus moved to the message, and the form left intact.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** keep the balance ticket the largest thing on the home and the settle-next card beside it.
+- **Do** use pale person/group tiles with dark same-hue ink; keep the viewer blue and other people
+  at least 60° apart.
+- **Do** set every amount in tabular figures with an explicit peso symbol and a spoken label.
+- **Do** name the action on every button and the recovery in every error.
+- **Do** keep cards flat, fields bordered, and overlays floating.
+- **Do** use one h1, one 20px card radius, and one 24px gap rhythm.
+
+### Don't:
+
+- **Don't** add a tinted KPI tile, icon-in-a-tinted-square card, sparkline, gradient, glow, glass, or
+  fake chart.
+- **Don't** use red for ordinary outgoing money; red is destructive or an error.
+- **Don't** use colour as the only sign of debt direction; write "owes you" or "you owe".
+- **Don't** put monospace or tracked uppercase labels in the interface.
+- **Don't** animate functional figures, page entrances, or keyboard-initiated actions.
+- **Don't** imply BayadPo can move, hold, or collect money; it records payments.

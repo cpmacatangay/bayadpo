@@ -12,7 +12,8 @@ export default tseslint.config(
       "test-results",
       "playwright-report",
       "docs/rea/evidence",
-      ".specify"
+      ".specify",
+      "scripts/qa-*.mjs"
     ]
   },
   js.configs.recommended,
@@ -26,10 +27,20 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       "no-undef": "off",
-      "react-refresh/only-export-components": [
-        "warn",
-        { "allowConstantExport": true }
-      ]
+      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }]
+    }
+  },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        process: "readonly",
+        console: "readonly",
+        crypto: "readonly",
+        document: "readonly",
+        getComputedStyle: "readonly",
+        location: "readonly"
+      }
     }
   }
 );

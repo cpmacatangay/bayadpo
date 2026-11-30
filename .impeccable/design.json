@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T10:30:00Z",
+  "title": "Design System: BayadPo",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Counter Grey",
+        "canonical": "#f3f5f7",
+        "tonalRamp": ["#111416", "#1f2428", "#3c4349", "#5b646b", "#828c94", "#b4bdc4", "#dde3e8", "#f3f5f7"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Receipt Ink",
+        "canonical": "#1b1d1f",
+        "tonalRamp": ["#0b0c0d", "#1b1d1f", "#3d4145", "#5c6064", "#8a9299", "#b3bbc2", "#d9dfe4", "#f3f5f7"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalt Signal",
+        "canonical": "#1d5fd6",
+        "tonalRamp": ["#071e42", "#0a2f63", "#0f418a", "#1655b4", "#1d5fd6", "#4d86e4", "#a7c9f4", "#e4f1ff"]
+      },
+      "positive": {
+        "role": "secondary",
+        "displayName": "Quiet Green",
+        "canonical": "#1f6b3a",
+        "tonalRamp": ["#071d0e", "#0f4a24", "#1f6b3a", "#2f8a4f", "#67b37f", "#9fd3b0", "#cfead8", "#e2f6e8"]
+      },
+      "tile-blue-bg": {
+        "role": "identity",
+        "displayName": "Blue Identity",
+        "canonical": "#dcebff",
+        "tonalRamp": ["#123c78", "#23548f", "#3f73ad", "#6e9bca", "#9bbfe0", "#c0d8ef", "#dcebff", "#f2f8ff"]
+      },
+      "tile-green-bg": {
+        "role": "identity",
+        "displayName": "Green Identity",
+        "canonical": "#d9f2e3",
+        "tonalRamp": ["#14533a", "#1d6c4a", "#368c64", "#62ab83", "#8dc8a6", "#b7e3c9", "#d9f2e3", "#f1fbf5"]
+      },
+      "tile-amber-bg": {
+        "role": "identity",
+        "displayName": "Amber Identity",
+        "canonical": "#ffe8c9",
+        "tonalRamp": ["#6b3a00", "#8f5000", "#b36b12", "#d18e3d", "#e2ac66", "#f4d3a3", "#ffe8c9", "#fff8ee"]
+      },
+      "tile-rose-bg": {
+        "role": "identity",
+        "displayName": "Rose Identity",
+        "canonical": "#ffe0e6",
+        "tonalRamp": ["#6f1d30", "#8f2a41", "#b7445d", "#d2667e", "#e78fa4", "#f5c2cc", "#ffe0e6", "#fff5f7"]
+      }
+    },
+    "typographyMeta": {
+      "auth-display": {
+        "displayName": "Auth Display",
+        "purpose": "The one brand statement on the sign-in and sign-up entry."
+      },
+      "display": {
+        "displayName": "Net Balance",
+        "purpose": "The viewer's net position; the largest figure on the home."
+      },
+      "title": {
+        "displayName": "Page Title",
+        "purpose": "The single h1 on each working screen."
+      },
+      "section": {
+        "displayName": "Section Heading",
+        "purpose": "Card and empty-state headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, list names, and statements."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Metadata, labels, hints, and footnotes."
+      },
+      "label": {
+        "displayName": "Micro Label",
+        "purpose": "The smallest permitted text; never uppercase."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The BayadPo lockup only; not a running-text size."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 18px 48px rgb(27 29 31 / 0.16), 0 2px 8px rgb(27 29 31 / 0.06)",
+        "purpose": "Dialogs, sheets, and toasts only."
+      },
+      {
+        "name": "menu",
+        "value": "0 12px 32px rgb(27 29 31 / 0.14), 0 1px 3px rgb(27 29 31 / 0.08)",
+        "purpose": "Dropdown menus only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default feedback and entrance curve."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Sheets entering from an edge."
+      },
+      {
+        "name": "fast",
+        "value": "120ms",
+        "purpose": "Hover, colour, and press feedback."
+      },
+      {
+        "name": "base",
+        "value": "180ms",
+        "purpose": "Menus and dialogs."
+      },
+      {
+        "name": "slow",
+        "value": "240ms",
+        "purpose": "Sheets and surface changes."
+      }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "640px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "nav-fold", "value": "1023px" },
+      { "name": "home-single-column", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action on a screen; ink fill, white text.",
+      "html": "<button class=\"ds-btn-primary\">Add expense</button>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; border: 1px solid transparent; border-radius: 10px; background: var(--color-ink); color: var(--color-surface); font-family: var(--font-sans); font-size: 14px; font-weight: 600; transition: background-color 120ms cubic-bezier(0.23,1,0.32,1), transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary:hover { background: #303438; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A contextual action that should not compete with the primary.",
+      "html": "<button class=\"ds-btn-secondary\">Record payment</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; border: 1px solid var(--color-secondary-border); border-radius: 10px; background: var(--color-surface); color: var(--color-ink); font-family: var(--font-sans); font-size: 14px; font-weight: 600; transition: background-color 120ms cubic-bezier(0.23,1,0.32,1), border-color 120ms cubic-bezier(0.23,1,0.32,1), transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-secondary:hover { background: var(--color-surface-sunken); border-color: #6f777e; } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A labelled field with an accessible 3:1 boundary and a cobalt focus ring.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@bayadpo.ph\" /></label>",
+      "css": ".ds-field { display: grid; gap: 7px; color: var(--color-ink); font-family: var(--font-sans); font-size: 14px; font-weight: 600; } .ds-input { width: 100%; min-height: 44px; padding: 0 13px; border: 1px solid var(--color-control-border); border-radius: 10px; background: var(--color-surface); color: var(--color-ink); font: 400 15px/1.4 var(--font-sans); } .ds-input::placeholder { color: #6b7177; opacity: 1; } .ds-input:focus { border-color: var(--color-accent); outline: 3px solid rgb(29 95 214 / 0.18); outline-offset: 0; }"
+    },
+    {
+      "name": "Balance Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The white balance ticket that leads the home; one number, a breakdown, one primary action.",
+      "html": "<section class=\"ds-balance\"><p class=\"ds-balance-label\">You're owed</p><p class=\"ds-balance-figure\">₱1,634<span>.01</span></p><p class=\"ds-balance-copy\">Ben and Cy owe you. Nothing to pay right now.</p><div class=\"ds-balance-actions\"><button class=\"ds-btn-primary\">Add expense</button></div></section>",
+      "css": ".ds-balance { padding: 24px; border-radius: 20px; background: var(--color-surface); font-family: var(--font-sans); color: var(--color-ink); } .ds-balance-label { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; } .ds-balance-figure { margin-top: 10px; font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; } .ds-balance-figure span { font-size: 0.56em; color: var(--color-muted); } .ds-balance-copy { margin-top: 8px; color: var(--color-ink-soft); font-size: 15px; } .ds-balance-actions { margin-top: 20px; }"
+    },
+    {
+      "name": "Split Line",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "The signature debt line: debtor, amount, creditor, direction in words.",
+      "html": "<div class=\"ds-split\"><span class=\"ds-split-person\"><span class=\"ds-split-avatar\">B</span>Ben</span><span class=\"ds-split-middle\"><span class=\"ds-split-label\">owes you</span><strong>₱896.67</strong></span><span class=\"ds-split-person ds-split-right\"><span class=\"ds-split-avatar\">A</span>You</span></div>",
+      "css": ".ds-split { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 10px; padding: 14px; border-radius: 16px; background: var(--tile-green-bg, #d9f2e3); color: var(--tile-green-ink, #14533a); font-family: var(--font-sans); } .ds-split-person { display: inline-flex; min-width: 0; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; } .ds-split-right { justify-content: flex-end; } .ds-split-avatar { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 12px; background: #fff; color: inherit; font-size: 12px; font-weight: 600; } .ds-split-middle { display: grid; justify-items: center; gap: 2px; text-align: center; } .ds-split-label { font-size: 11px; font-weight: 500; } .ds-split-middle strong { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Split Receipt",
+    "overview": "BayadPo is the tab you keep with your people: a white receipt on a cool pale counter, split cleanly between what you paid and what you still owe. The interface is flat, quiet, and exact. The money is the loudest thing on the screen, not the chrome. Pale identity tiles give every person a place, while ink and paper carry the structure.",
+    "keyCharacteristics": [
+      "Flat white cards on a cool pale ground; shadows only on true overlays.",
+      "Ink chrome, near-black primary actions, cobalt only on links, selection, focus, and data.",
+      "Pale same-hue person and group tiles with the dark of their own hue as ink.",
+      "Manrope throughout; tabular figures; centavos smaller but never below 11px.",
+      "Feedback-only motion, 120–240ms, with a strong ease-out and a reduced-motion path."
+    ],
+    "rules": [
+      {
+        "name": "The One Hue Rule",
+        "body": "Cobalt touches links, focus, selection, and data. It does not tint the shell, cards, or primary buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Zero Rule",
+        "body": "Zeros print in muted ink; red is only for destructive actions and errors. A zero is a fact, not an alarm.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pale Tile Rule",
+        "body": "Person and group tiles are pale, with the dark of their own hue as ink. A whole panel is never tinted per person or category; the white card stays the surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figure Rule",
+        "body": "Money is always tabular. The centavos are smaller and equally dark; they never drop below 11px. A figure used twice is one variable, not two independent numbers.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Costume Rule",
+        "body": "No monospace outside code. A report is not more trustworthy because it looks like a terminal.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "If it does not float, it has no shadow. A card earns separation with a tone step, not a drop shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the balance ticket the largest thing on the home and the settle-next card beside it.",
+      "Do use pale person/group tiles with dark same-hue ink; keep the viewer blue and other people at least 60° apart.",
+      "Do set every amount in tabular figures with an explicit peso symbol and a spoken label.",
+      "Do name the action on every button and the recovery in every error.",
+      "Do keep cards flat, fields bordered, and overlays floating.",
+      "Do use one h1, one 20px card radius, and one 24px gap rhythm."
+    ],
+    "donts": [
+      "Don't add a tinted KPI tile, icon-in-a-tinted-square card, sparkline, gradient, glow, glass, or fake chart.",
+      "Don't use red for ordinary outgoing money; red is destructive or an error.",
+      "Don't use colour as the only sign of debt direction; write \"owes you\" or \"you owe\".",
+      "Don't put monospace or tracked uppercase labels in the interface.",
+      "Don't animate functional figures, page entrances, or keyboard-initiated actions.",
+      "Don't imply BayadPo can move, hold, or collect money; it records payments."
+    ]
+  }
+}

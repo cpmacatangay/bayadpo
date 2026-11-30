@@ -79,21 +79,21 @@
 
 ### Authentication and application shell
 
-- [ ] T036 Create the auth provider and session hooks in `src/features/auth/AuthProvider.tsx`, `src/features/auth/useSession.ts`, and `src/features/auth/authApi.ts`: email/password sign-in and sign-up, session restore, and sign-out
-- [ ] T037 Create `src/features/auth/SignInPage.tsx` and `src/features/auth/SignUpPage.tsx` with field validation, pending states, and recoverable errors; Google is represented by a disabled/config-gated placeholder only
-- [ ] T038 Create `src/app/RequireAuth.tsx` with redirect-to-login, post-login return path, and sign-out handling
-- [ ] T039 Create `src/ui/layout/AppShell.tsx`, `Sidebar.tsx`, `BottomNav.tsx`, `PageHeader.tsx`, and `SkipLink.tsx` with desktop sidebar and mobile four-tab navigation
-- [ ] T040 Create form primitives in `src/ui/primitives/Button.tsx`, `Input.tsx`, `Field.tsx`, `Select.tsx`, `Checkbox.tsx`, and `Textarea.tsx` with 44-point targets and accessible error wiring
-- [ ] T041 [P] Create Radix-based `src/ui/primitives/Dialog.tsx`, `Sheet.tsx`, `Tabs.tsx`, `DropdownMenu.tsx`, and `Toast.tsx` with focus trapping, Escape close, and focus restore
-- [ ] T042 [P] Create feedback primitives in `src/ui/primitives/EmptyState.tsx`, `ErrorState.tsx`, `OfflineBanner.tsx`, and `ConfirmDialog.tsx`
-- [ ] T043 [P] Create `src/ui/primitives/MoneyInput.tsx` and `src/lib/format.ts`: integer-centavos input, `Intl.NumberFormat('en-PH', { currency: 'PHP' })`, Manila date formatting, and tests in `src/lib/format.test.ts`
-- [ ] T044 [P] Create `src/domain/money/types.ts`, `allocateRemainder.ts`, and `allocateRemainder.test.ts`: floor allocation, largest fractional remainder, ascending `user_id` tie-break, and exact sum preservation
-- [ ] T045 [P] Create `src/domain/money/splitEqual.ts` and `splitEqual.test.ts`: ₱100 / 3, ₱1 / 3, one participation, and deterministic remainder order
-- [ ] T046 [P] Create `src/domain/balances/types.ts`, `netPositions.ts`, and `netPositions.test.ts`: `paid - owed`, settlement effects (`+amount` from, `-amount` to), and zero-sum group nets
-- [ ] T047 [P] Create `src/domain/balances/computeOriginalDebts.ts` and `computeOriginalDebts.test.ts`: per-expense debtor/creditor matching, aggregation, and settlement reduction
-- [ ] T048 [P] Create `src/domain/balances/simplifyDebts.ts` and `simplifyDebts.test.ts`: largest debtor/creditor matching, terminal zero balances, deterministic ties, and no more transfers than the original view
-- [ ] T049 Create the router shell, lazy-loading boundary, and not-found route in `src/app/routes.tsx` and `src/pages/NotFoundPage.tsx`; feature routes are wired in T066
-- [ ] T050 Create `src/lib/mutations.ts`, `src/lib/queryOptions.ts`, and the QueryClient defaults in `src/app/providers.tsx`: error normalization, retry policy, invalidation helpers, and `liveQueryOptions` with `refetchInterval: 2000` plus refetch-on-focus for dashboard, group, friend, and expense queries
+- [x] T036 Create the auth provider and session hooks in `src/features/auth/AuthProvider.tsx`, `src/features/auth/useSession.ts`, and `src/features/auth/authApi.ts`: email/password sign-in and sign-up, session restore, and sign-out
+- [x] T037 Create `src/features/auth/SignInPage.tsx` and `src/features/auth/SignUpPage.tsx` with field validation, pending states, and recoverable errors; Google is represented by a disabled/config-gated placeholder only
+- [x] T038 Create `src/app/RequireAuth.tsx` with redirect-to-login, post-login return path, and sign-out handling
+- [x] T039 Create `src/ui/layout/AppShell.tsx`, `Sidebar.tsx`, `BottomNav.tsx`, `PageHeader.tsx`, and `SkipLink.tsx` with desktop sidebar and mobile four-tab navigation
+- [x] T040 Create form primitives in `src/ui/primitives/Button.tsx`, `Input.tsx`, `Field.tsx`, `Select.tsx`, `Checkbox.tsx`, and `Textarea.tsx` with 44-point targets and accessible error wiring
+- [x] T041 [P] Create Radix-based `src/ui/primitives/Dialog.tsx`, `Sheet.tsx`, `Tabs.tsx`, `DropdownMenu.tsx`, and `Toast.tsx` with focus trapping, Escape close, and focus restore
+- [x] T042 [P] Create feedback primitives in `src/ui/primitives/EmptyState.tsx`, `ErrorState.tsx`, `OfflineBanner.tsx`, and `ConfirmDialog.tsx`
+- [x] T043 [P] Create `src/ui/primitives/MoneyInput.tsx` and `src/lib/format.ts`: integer-centavos input, `Intl.NumberFormat('en-PH', { currency: 'PHP' })`, Manila date formatting, and tests in `src/lib/format.test.ts`
+- [x] T044 [P] Create `src/domain/money/types.ts`, `allocateRemainder.ts`, and `allocateRemainder.test.ts`: floor allocation, largest fractional remainder, ascending `user_id` tie-break, and exact sum preservation
+- [x] T045 [P] Create `src/domain/money/splitEqual.ts` and `splitEqual.test.ts`: ₱100 / 3, ₱1 / 3, one participation, and deterministic remainder order
+- [x] T046 [P] Create `src/domain/balances/types.ts`, `netPositions.ts`, and `netPositions.test.ts`: `paid - owed`, settlement effects (`+amount` from, `-amount` to), and zero-sum group nets
+- [x] T047 [P] Create `src/domain/balances/computeOriginalDebts.ts` and `computeOriginalDebts.test.ts`: per-expense debtor/creditor matching, aggregation, and settlement reduction
+- [x] T048 [P] Create `src/domain/balances/simplifyDebts.ts` and `simplifyDebts.test.ts`: largest debtor/creditor matching, terminal zero balances, deterministic ties, and no more transfers than the original view
+- [x] T049 Create the router shell, lazy-loading boundary, and not-found route in `src/app/routes.tsx` and `src/pages/NotFoundPage.tsx`; feature routes are wired in T066
+- [x] T050 Create `src/lib/mutations.ts`, `src/lib/queryOptions.ts`, and the QueryClient defaults in `src/app/providers.tsx`: error normalization, retry policy, invalidation helpers, and `liveQueryOptions` with `refetchInterval: 2000` plus refetch-on-focus for dashboard, group, friend, and expense queries
 
 **Checkpoint**: Local Supabase runs; auth works; the shell and primitives render; the schema, RPCs, RLS, money engine, and balance engine pass their tests.
 
@@ -113,7 +113,7 @@
 ### Implementation for User Story 1
 
 - [ ] T053 [US1] Create typed expense API wrappers and query hooks in `src/features/expenses/api.ts`, `src/features/expenses/useExpenses.ts`, and `src/features/expenses/types.ts`
-- [ ] T054 [US1] Create the dashboard page shell and data hook in `src/features/dashboard/useDashboard.ts` and `src/pages/DashboardPage.tsx`: greeting, group rows, friend rows, and placeholders for the balance ticket and recent activity; live totals are wired in T100 and activity in T132
+- [x] T054 [US1] Create the dashboard page shell and data hook in `src/features/dashboard/useDashboard.ts` and `src/pages/DashboardPage.tsx`: greeting, group rows, friend rows, and placeholders for the balance ticket and recent activity; live totals are wired in T100 and activity in T132
 - [ ] T055 [US1] Create the group page shell and data hook in `src/features/groups/useGroup.ts` and `src/pages/GroupPage.tsx`: header, member count, tabs, and primary actions
 - [ ] T056 [US1] Create `src/features/balances/BalanceTicket.tsx` and the group balances tab in `src/pages/GroupPage.tsx`: member net list and debt rows using the `get_group` payload
 - [ ] T057 [US1] Create `src/features/expenses/ExpenseRow.tsx` and the group expenses tab: description, date, payer, total, viewer share, comment count, and cursor pagination through `list_expenses`
@@ -191,7 +191,7 @@
 - [ ] T097 [US3] Wire settlement create/delete mutations in `src/features/settlements/api.ts`; invalidate `dashboard`, `group`/`friend`, `activity`, and `expenses`, and apply `liveQueryOptions` so the other party sees the updated balance within 2 seconds
 - [ ] T098 [US3] Create settlement history and undo UI in `src/features/settlements/SettlementHistory.tsx` and the activity feed
 - [ ] T099 [US3] Create `src/pages/FriendsPage.tsx` and `src/pages/FriendDetailPage.tsx` with total net, per-group breakdown, direct balance, and per-context Settle actions
-- [ ] T100 [US3] Wire dashboard totals, active debts, and group net rows in `src/pages/DashboardPage.tsx` using `liveQueryOptions` so the dashboard refreshes within 2 seconds
+- [x] T100 [US3] Wire dashboard totals, active debts, and group net rows in `src/pages/DashboardPage.tsx` using `liveQueryOptions` so the dashboard refreshes within 2 seconds
 - [ ] T101 [US3] Add named validation errors for zero amounts, overpayment, wrong direction, and a settlement against a zero balance in `src/features/settlements/errors.ts`
 - [ ] T102 [US3] Verify balance and settle layouts at 390px and 1440px; record results in `docs/qa/us3-responsive.md` and fix long amounts, debt-row wrapping, and sheet height
 - [ ] T103 [US3] Run quickstart scenarios 3 and 4 (settle and simplify) and record fixes in `quickstart.md`

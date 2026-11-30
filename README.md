@@ -29,6 +29,10 @@ Local-only seed:
 npm run seed:demo
 ```
 
+Demo accounts (local only): `ada@bayadpo.test`, `ben@bayadpo.test`, `cy@bayadpo.test`; password
+`BayadPo123!`. The seed creates `Baguio Trip` with six expenses, two settlements, a comment, and
+activity.
+
 Environment:
 
 ```text
@@ -36,6 +40,15 @@ VITE_SUPABASE_URL=http://127.0.0.1:55321
 VITE_SUPABASE_ANON_KEY=<local anon key>
 SUPABASE_SERVICE_ROLE_KEY=<local service role key> # seed only, never in the browser
 ```
+
+## UI checkpoint
+
+The signed-in home, email/password auth, and read-only Friends, Activity, and Settings screens are
+built. The home reads `get_dashboard` and refreshes within two seconds while visible. Expense
+composition, settlement recording, group detail, and friend detail are the next surfaces; the
+Add expense and Record payment buttons say so instead of pretending to save.
+
+`PRODUCT.md` holds product truth. `DESIGN.md` records the pastel-consumer visual system.
 
 ## Verify
 
@@ -45,7 +58,15 @@ npm run lint
 npm run test
 npm run build
 npm run test:e2e
-npx supabase test db
+npm run test:db
+```
+
+Visual and accessibility checks used during the checkpoint (with the app running):
+
+```bash
+node <design-taste-skill>/scripts/inspect.mjs --app http://127.0.0.1:4173/login
+node scripts/qa-visual.mjs
+node scripts/qa-a11y.mjs
 ```
 
 ## Product boundaries

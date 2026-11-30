@@ -36,5 +36,8 @@ Thumbs.db
 *.swp
 *.log
 
+# local design inspection artifacts
+.taste-skill/
+
 # vercel
 .vercel
