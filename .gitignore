@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+
+# build and test output
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+
+# local Supabase state
+supabase/.temp/
+supabase/.branches/
+.supabase/
+
+# evidence and personal data
+docs/rea/evidence/
+docs/rea/*.png
+docs/rea/*.jpg
+docs/rea/*.webp
+
+# editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.log
+
+# vercel
+.vercel
