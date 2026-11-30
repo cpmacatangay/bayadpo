@@ -164,8 +164,8 @@ supabase/
 │   ├── 0002_friends.sql
 │   ├── 0003_groups.sql
 │   ├── 0004_expenses.sql
-│   ├── 0005_balances.sql
-│   ├── 0006_settlements.sql
+│   ├── 0005_settlements.sql
+│   ├── 0006_balances.sql
 │   ├── 0007_activity.sql
 │   ├── 0008_rls.sql
 │   ├── 0009_rpcs.sql

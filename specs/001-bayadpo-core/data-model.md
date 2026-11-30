@@ -520,8 +520,8 @@ The seed uses fake emails on a local-only domain and never production data.
 2. `0002_friends.sql` — friendships, helpers.
 3. `0003_groups.sql` — groups, members, invites, membership limit.
 4. `0004_expenses.sql` — expenses, participants, share invariants.
-5. `0005_balances.sql` — balance functions and views.
-6. `0006_settlements.sql` — settlements and limits.
+5. `0005_settlements.sql` — settlements and limits.
+6. `0006_balances.sql` — balance functions and views.
 7. `0007_activity.sql` — activity events and comments.
 8. `0008_rls.sql` — policies, column privileges, and table grants.
 9. `0009_rpcs.sql` — read and write RPCs.
