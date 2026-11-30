@@ -14,16 +14,16 @@ Surfaces scanned:
 - Friends
 - Activity
 - Settings
-- Add expense
+- Add expense (desktop and phone)
 - Add expense with percentages
 - Friend detail
-- Group detail
+- Group detail (desktop and phone; Balances, Expenses, Activity tabs)
 - Expense detail and comments
 - Home settle sheet
 
 ## Result
 
-**0 axe violations on every surface.**
+**0 axe violations across 17 scans.**
 
 The manual checks cover:
 
@@ -35,6 +35,10 @@ The manual checks cover:
 - The first invalid field receives focus on submit.
 - The skip link is first in reading order with a visible 3px cobalt focus ring.
 - Buttons, links, tabs, and inputs meet the 44px target after the responsive pass.
+- On coarse pointers, form controls are 16px so iOS Safari does not zoom on focus.
+- Safe areas pad the top of the app and auth pages and the bottom of the tab bar, sheets, and toasts.
+- The mobile group tabs expose their state with `aria-pressed`, and hidden panels are removed from the
+  accessibility tree.
 - Reduced motion removes sheet travel and scale; opacity feedback remains.
 
 ## Remaining manual checks

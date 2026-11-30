@@ -217,8 +217,10 @@
   text-underline-offset: 3px;
 }
 
-.auth__switch a:hover {
-  color: var(--color-accent-strong);
+@media (hover: hover) and (pointer: fine) {
+  .auth__switch a:hover {
+    color: var(--color-accent-strong);
+  }
 }
 
 .auth__note--form {
@@ -258,8 +260,10 @@
   font-weight: 600;
 }
 
-.auth__demo-action:hover {
-  background: var(--color-accent-soft);
+@media (hover: hover) and (pointer: fine) {
+  .auth__demo-action:hover {
+    background: var(--color-accent-soft);
+  }
 }
 
 .auth__success {
@@ -352,7 +356,7 @@
   .auth__brand {
     min-height: auto;
     gap: 28px;
-    padding: 32px 24px 28px;
+    padding: calc(32px + env(safe-area-inset-top)) 24px 28px;
   }
 
   .auth__statement {
@@ -379,7 +383,7 @@
 
   .auth__panel {
     min-height: auto;
-    padding: 24px 16px 48px;
+    padding: 24px 16px calc(48px + env(safe-area-inset-bottom));
   }
 
   .auth__form-card {
@@ -389,7 +393,7 @@
 
 @media (max-width: 480px) {
   .auth__brand {
-    padding: 24px 20px;
+    padding: calc(24px + env(safe-area-inset-top)) 20px 24px;
   }
 
   .auth__title {
@@ -397,7 +401,7 @@
   }
 
   .auth__panel {
-    padding: 16px 12px 40px;
+    padding: 16px 12px calc(40px + env(safe-area-inset-bottom));
   }
 
   .auth__form-card {

@@ -14,7 +14,10 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"]
 });
 
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const context = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+  serviceWorkers: "block"
+});
 const page = await context.newPage();
 const reports = [];
 
@@ -109,6 +112,27 @@ await page.goto(`${base}/`, { waitUntil: "networkidle" });
 await page.getByRole("heading", { name: /You're owed|You owe|All square/ }).waitFor();
 await page.waitForTimeout(500);
 await scan("home-390");
+
+await page.goto(`${base}/add`, { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: "Add expense" }).waitFor();
+await page.waitForTimeout(400);
+await scan("add-390");
+
+await page.goto(`${base}/`, { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: /You're owed|You owe|All square/ }).waitFor();
+await page
+  .getByRole("link", { name: /Baguio Trip/ })
+  .first()
+  .click();
+await page.getByRole("heading", { name: "Who pays whom" }).waitFor();
+await page.waitForTimeout(400);
+await scan("group-390-balances");
+await page.getByRole("button", { name: "Expenses" }).click();
+await page.waitForTimeout(250);
+await scan("group-390-expenses");
+await page.getByRole("button", { name: "Activity" }).click();
+await page.waitForTimeout(250);
+await scan("group-390-activity");
 
 await page.setViewportSize({ width: 1440, height: 900 });
 await page.goto(`${base}/`, { waitUntil: "networkidle" });

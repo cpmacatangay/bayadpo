@@ -42,6 +42,29 @@ Widths: 360, 390, 412, 430, 1440.
 An earlier report called the 40 combinations clean while the Friends 390px header still overlapped.
 The audit now measures header overlap as well as document overflow, and the current report is clean.
 
+## Mobile-first platform pass
+
+The shell now ships the platform behaviors that make an installable web app feel native on a phone:
+
+- `viewport-fit=cover` and safe-area padding on the app main, auth pages, bottom sheets, and bottom
+  navigation.
+- `interactive-widget=resizes-content` so Android Chrome resizes the layout when the keyboard opens.
+- 16px form controls on coarse pointers, which prevents iOS Safari's focus zoom without disabling
+  pinch zoom.
+- Transparent tap highlight, `touch-action: manipulation`, and control-only `user-select: none`.
+- `overscroll-behavior: none` on the document and `contain` inside sheets.
+- Hover styles are gated behind `(hover: hover) and (pointer: fine)`; touch gets `:active` feedback.
+- PWA icons at 192, 512, maskable 512, and Apple touch 180, plus iOS standalone metadata.
+- The service worker is network-first for navigation and cache-first for hashed assets, with a cached
+  shell fallback when the phone is offline.
+- Group detail uses Balances / Expenses / Activity section tabs below 640px instead of one long stack.
+- The composer has a back link above the form so a phone user can leave without scrolling to the
+  footer Cancel.
+
+Verified from code and Chromium touch emulation: 16px field size, bottom navigation presence, safe
+layout, and section tabs. Real-iPhone Safari and Android Chrome checks still need hardware, as noted
+in the accessibility audit.
+
 ## Known limitation
 
 The current seed is a three-person group. The layout was exercised with long names and amounts in

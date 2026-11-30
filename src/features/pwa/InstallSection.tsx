@@ -45,8 +45,9 @@ export function InstallSection() {
         <>
           <p className="settings__value">Add BayadPo to your home screen.</p>
           <p className="settings__hint">
-            Use your browser's install or “Add to Home Screen” action. The app opens without the
-            browser chrome and keeps the same account.
+            On Android or Chrome, use the browser's install action. On iPhone or iPad, open this
+            page in Safari, tap Share, then <strong>Add to Home Screen</strong>. The installed app
+            opens full-screen and keeps the same account.
           </p>
         </>
       )}

@@ -209,3 +209,35 @@ test("settings updates the display name and explains closure gates", async ({ pa
   await expect(dialog.getByRole("button", { name: "Close account" })).toBeDisabled();
   await page.keyboard.press("Escape");
 });
+
+test("mobile uses 16px fields and group section tabs", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true
+  });
+  const page = await context.newPage();
+  await signIn(page);
+
+  await page
+    .getByRole("link", { name: /Baguio Trip/ })
+    .first()
+    .click();
+  await expect(page.getByRole("button", { name: "Balances" })).toBeVisible();
+  await page.getByRole("button", { name: "Expenses" }).click();
+  await expect(page.getByRole("heading", { name: "Expenses" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Members" })).toBeHidden();
+
+  await page.getByRole("button", { name: "Activity" }).click();
+  await expect(page.getByRole("heading", { name: "Payment history" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Activity" })).toBeVisible();
+
+  await page.goto("/add", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: "Add expense" })).toBeVisible();
+  const fontSize = await page
+    .locator("#expense-description")
+    .evaluate((node) => getComputedStyle(node).fontSize);
+  expect(fontSize).toBe("16px");
+
+  await context.close();
+});

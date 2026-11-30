@@ -1,0 +1,52 @@
+/* Mobile-first adaptations that should not leak into the desktop system. */
+
+.group-mobile-tabs {
+  display: none;
+}
+
+.group-mobile-panel {
+  display: contents;
+}
+
+@media (max-width: 640px) {
+  .group-mobile-tabs {
+    position: sticky;
+    top: calc(env(safe-area-inset-top) + 8px);
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    margin: 0 -16px 16px;
+    padding: 8px 16px;
+    background: var(--color-ground);
+  }
+
+  .group-mobile-tab {
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--color-surface-sunken);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .group-mobile-tab--active {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .group-mobile-tab:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  .group-mobile-panel {
+    display: none;
+  }
+
+  .group-mobile-panel[data-active="true"] {
+    display: grid;
+    gap: 24px;
+  }
+}

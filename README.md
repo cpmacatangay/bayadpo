@@ -66,6 +66,20 @@ Use the demo email accounts locally, or add Google credentials to the local Supa
 
 Apple sign-in is not enabled yet. It is planned for the native-iOS milestone.
 
+## Install as an app
+
+The production build ships a web manifest, standalone display, 192/512/maskable/Apple icons, and a
+service worker. Install it from the browser:
+
+- **Android / Chrome:** use the browser's **Install app** action, or Settings → App → Install app
+  when the install prompt is available.
+- **iPhone / iPad:** open the site in Safari, tap **Share**, then **Add to Home Screen**.
+- **Desktop Chrome:** use the install icon in the address bar.
+
+The app opens full-screen with the same account. Navigation and the shell are cached for offline
+loading; balances and writes still need a connection. The Settings page carries the same install
+instructions.
+
 ## UI checkpoint
 
 The signed-in product now includes:

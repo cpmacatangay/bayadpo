@@ -11,8 +11,8 @@ Date: 2026-11-30
 | `npm test`            | 53 tests pass                                                 |
 | `npm run test:db`     | 127 pgTAP assertions pass                                     |
 | `npm run build`       | pass, no chunk-size warning                                   |
-| `npx playwright test` | 15 tests pass                                                 |
-| axe-core              | 0 violations on all scanned surfaces                          |
+| `npx playwright test` | 16 tests pass                                                 |
+| axe-core              | 0 violations across 17 scans                          |
 | responsive audit      | 40 page/width combinations, 0 overflow, 0 controls under 44px |
 
 ## Two-user journey covered by Playwright

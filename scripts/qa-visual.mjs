@@ -17,7 +17,8 @@ const browser = await chromium.launch({
 const consoleErrors = [];
 const context = await browser.newContext({
   viewport: { width: 1440, height: 900 },
-  deviceScaleFactor: 1
+  deviceScaleFactor: 1,
+  serviceWorkers: "block"
 });
 const page = await context.newPage();
 page.on("console", (message) => {
@@ -247,7 +248,8 @@ const phoneMetrics = await measure("home-390");
 
 const mobileContext = await browser.newContext({
   viewport: { width: 390, height: 844 },
-  deviceScaleFactor: 1
+  deviceScaleFactor: 1,
+  serviceWorkers: "block"
 });
 const mobileLoginPage = await mobileContext.newPage();
 await mobileLoginPage.goto(`${base}/login`, { waitUntil: "networkidle" });

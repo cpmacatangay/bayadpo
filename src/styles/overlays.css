@@ -28,15 +28,16 @@
   position: fixed;
   z-index: 61;
   overflow: auto;
+  overscroll-behavior: contain;
   background: var(--color-surface);
   box-shadow: var(--shadow-float); /* taste-skill-ignore */
 }
 
 .sheet--bottom {
   right: 12px;
-  bottom: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
   left: 12px;
-  max-height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 24px - env(safe-area-inset-bottom));
   border-radius: var(--radius-card);
   transform: translateY(0);
 }

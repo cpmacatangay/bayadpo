@@ -36,6 +36,9 @@ export function GroupDetailPage() {
   const { data: dashboard } = useDashboard();
   const { data, isPending, isError, error, refetch } = useGroup(groupId ?? null);
   const [showSimplified, setShowSimplified] = useState(true);
+  const [mobileSection, setMobileSection] = useState<"balances" | "expenses" | "activity">(
+    "balances"
+  );
   const [settleContext, setSettleContext] = useState<SettleContext | null>(null);
   const [addMemberOpen, setAddMemberOpen] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -50,6 +53,10 @@ export function GroupDetailPage() {
     if (!dataGroupId) return;
     setShowSimplified(dataSimplify ?? true);
   }, [dataGroupId, dataSimplify]);
+
+  useEffect(() => {
+    setMobileSection("balances");
+  }, [groupId]);
 
   const removeMutation = useMutation({
     mutationFn: (userId: string) => removeGroupMember(groupId as string, userId),
@@ -174,274 +181,309 @@ export function GroupDetailPage() {
         Back to my tab
       </Link>
 
-      <div className="group-detail">
-        <section className="card group-hero" aria-labelledby="group-balance-title">
-          <div className="group-hero__identity">
-            <span
-              className="group-hero__tile tile"
-              style={
-                {
-                  "--tile-bg": groupPalette.bg,
-                  "--tile-ink": groupPalette.ink,
-                  "--tile-line": groupPalette.line
-                } as CSSProperties
-              }
-              aria-hidden="true"
-            >
-              {initials(group.name)}
-            </span>
-            <div>
-              <p className="group-hero__label" id="group-balance-title">
-                {netHeading}
-              </p>
-              <Money
-                minor={Math.abs(myNet)}
-                size="lg"
-                tone={myNet > 0 ? "positive" : myNet < 0 ? "default" : "zero"}
-              />
-              <p className="group-hero__meta">
-                {group.member_count} active · {showSimplified ? "Simplified" : "Original"} debts
-              </p>
-            </div>
-          </div>
+      <div className="group-mobile-tabs" role="group" aria-label="Group sections">
+        {(
+          [
+            ["balances", "Balances"],
+            ["expenses", "Expenses"],
+            ["activity", "Activity"]
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            className={["group-mobile-tab", mobileSection === key ? "group-mobile-tab--active" : ""]
+              .filter(Boolean)
+              .join(" ")}
+            aria-pressed={mobileSection === key}
+            onClick={() => setMobileSection(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
-          <div className="group-hero__actions">
-            <div className="view-switch" role="group" aria-label="Debt view">
-              <button
-                type="button"
-                className={
-                  showSimplified
-                    ? "view-switch__button view-switch__button--active"
-                    : "view-switch__button"
+      <div className="group-detail">
+        <div className="group-mobile-panel" data-active={mobileSection === "balances"}>
+          <section className="card group-hero" aria-labelledby="group-balance-title">
+            <div className="group-hero__identity">
+              <span
+                className="group-hero__tile tile"
+                style={
+                  {
+                    "--tile-bg": groupPalette.bg,
+                    "--tile-ink": groupPalette.ink,
+                    "--tile-line": groupPalette.line
+                  } as CSSProperties
                 }
-                aria-pressed={showSimplified}
-                onClick={() => setShowSimplified(true)}
+                aria-hidden="true"
               >
-                Simplified
-              </button>
-              <button
-                type="button"
-                className={
-                  !showSimplified
-                    ? "view-switch__button view-switch__button--active"
-                    : "view-switch__button"
-                }
-                aria-pressed={!showSimplified}
-                onClick={() => setShowSimplified(false)}
-              >
-                Original
-              </button>
+                {initials(group.name)}
+              </span>
+              <div>
+                <p className="group-hero__label" id="group-balance-title">
+                  {netHeading}
+                </p>
+                <Money
+                  minor={Math.abs(myNet)}
+                  size="lg"
+                  tone={myNet > 0 ? "positive" : myNet < 0 ? "default" : "zero"}
+                />
+                <p className="group-hero__meta">
+                  {group.member_count} active · {showSimplified ? "Simplified" : "Original"} debts
+                </p>
+              </div>
             </div>
-            <div className="group-hero__buttons">
-              {isOwner ? (
-                <>
-                  <Button variant="quiet" size="sm" onClick={() => setSettingsOpen(true)}>
-                    <Icon name="settings" size={16} />
-                    Settings
-                  </Button>
+
+            <div className="group-hero__actions">
+              <div className="view-switch" role="group" aria-label="Debt view">
+                <button
+                  type="button"
+                  className={
+                    showSimplified
+                      ? "view-switch__button view-switch__button--active"
+                      : "view-switch__button"
+                  }
+                  aria-pressed={showSimplified}
+                  onClick={() => setShowSimplified(true)}
+                >
+                  Simplified
+                </button>
+                <button
+                  type="button"
+                  className={
+                    !showSimplified
+                      ? "view-switch__button view-switch__button--active"
+                      : "view-switch__button"
+                  }
+                  aria-pressed={!showSimplified}
+                  onClick={() => setShowSimplified(false)}
+                >
+                  Original
+                </button>
+              </div>
+              <div className="group-hero__buttons">
+                {isOwner ? (
+                  <>
+                    <Button variant="quiet" size="sm" onClick={() => setSettingsOpen(true)}>
+                      <Icon name="settings" size={16} />
+                      Settings
+                    </Button>
+                    <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
+                      <Icon name="mail" size={16} />
+                      Invite
+                    </Button>
+                  </>
+                ) : null}
+              </div>
+            </div>
+          </section>
+
+          <SectionCard
+            title={showSimplified ? "Who pays whom" : "Original debts"}
+            meta={debts.length === 0 ? "All square" : `${debts.length} open`}
+            className="group-debts"
+          >
+            <p className="card__note">
+              {showSimplified
+                ? "Simplified view nets everyone into the fewest transfers. It is a recommendation, not a payment record."
+                : "Original view shows every pairwise balance. Record payments from here."}
+            </p>
+            {showSimplified ? (
+              <div className="debt-view-action">
+                <Button variant="secondary" size="sm" onClick={() => setShowSimplified(false)}>
+                  Switch to Original to settle
+                </Button>
+              </div>
+            ) : null}
+            {debts.length === 0 ? (
+              <p className="history-empty">Every balance in this group is settled.</p>
+            ) : (
+              <div className="debt-list">
+                {debts.map((debt, index) => {
+                  const involved = debt.from_user_id === viewer.id || debt.to_user_id === viewer.id;
+                  return (
+                    <div className="debt-row" key={`${debt.from_user_id}:${debt.to_user_id}`}>
+                      <SplitLine
+                        debtor={personFor(debt.from_user_id)}
+                        creditor={personFor(debt.to_user_id)}
+                        amountMinor={debt.amount_minor}
+                        label={
+                          debt.from_user_id === viewer.id
+                            ? "you pay"
+                            : debt.to_user_id === viewer.id
+                              ? "pays you"
+                              : "pays"
+                        }
+                        lead={index === 0}
+                      />
+                      {involved && !showSimplified ? (
+                        <div className="debt-row__action">
+                          <Button variant="secondary" size="sm" onClick={() => openSettle(debt)}>
+                            Settle this
+                          </Button>
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </SectionCard>
+
+          <SectionCard
+            title="Members"
+            meta={`${group.member_count} active`}
+            bodyClassName="card__body--flush"
+            action={
+              <div className="card__action-group">
+                <Button variant="quiet" size="sm" onClick={() => setAddMemberOpen(true)}>
+                  Add member
+                </Button>
+                {isOwner ? (
                   <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
-                    <Icon name="mail" size={16} />
                     Invite
                   </Button>
-                </>
-              ) : null}
-            </div>
-          </div>
-        </section>
-
-        <SectionCard
-          title={showSimplified ? "Who pays whom" : "Original debts"}
-          meta={debts.length === 0 ? "All square" : `${debts.length} open`}
-          className="group-debts"
-        >
-          <p className="card__note">
-            {showSimplified
-              ? "Simplified view nets everyone into the fewest transfers. It is a recommendation, not a payment record."
-              : "Original view shows every pairwise balance. Record payments from here."}
-          </p>
-          {showSimplified ? (
-            <div className="debt-view-action">
-              <Button variant="secondary" size="sm" onClick={() => setShowSimplified(false)}>
-                Switch to Original to settle
-              </Button>
-            </div>
-          ) : null}
-          {debts.length === 0 ? (
-            <p className="history-empty">Every balance in this group is settled.</p>
-          ) : (
-            <div className="debt-list">
-              {debts.map((debt, index) => {
-                const involved = debt.from_user_id === viewer.id || debt.to_user_id === viewer.id;
+                ) : null}
+              </div>
+            }
+          >
+            <ul className="list" aria-label="Group members">
+              {data.members.map((member) => {
+                const palette =
+                  palettes.get(member.user_id) ??
+                  fallbackPersonPalette(member.user_id, member.display_name, viewer.id);
+                const canRemove =
+                  isOwner &&
+                  member.active &&
+                  member.user_id !== viewer.id &&
+                  member.net_minor === 0;
                 return (
-                  <div className="debt-row" key={`${debt.from_user_id}:${debt.to_user_id}`}>
-                    <SplitLine
-                      debtor={personFor(debt.from_user_id)}
-                      creditor={personFor(debt.to_user_id)}
-                      amountMinor={debt.amount_minor}
-                      label={
-                        debt.from_user_id === viewer.id
-                          ? "you pay"
-                          : debt.to_user_id === viewer.id
-                            ? "pays you"
-                            : "pays"
-                      }
-                      lead={index === 0}
-                    />
-                    {involved && !showSimplified ? (
-                      <div className="debt-row__action">
-                        <Button variant="secondary" size="sm" onClick={() => openSettle(debt)}>
-                          Settle this
+                  <li
+                    className={["list-row", !member.active ? "list-row--muted" : ""]
+                      .filter(Boolean)
+                      .join(" ")}
+                    key={member.user_id}
+                  >
+                    <PersonAvatar name={member.display_name} palette={palette} size="sm" />
+                    <div className="list-row__copy">
+                      <span className="list-row__title">
+                        {member.display_name}
+                        {member.user_id === viewer.id ? " (you)" : ""}
+                      </span>
+                      <span className="list-row__meta">
+                        {member.active
+                          ? member.net_minor > 0
+                            ? "is owed in this group"
+                            : member.net_minor < 0
+                              ? "owes in this group"
+                              : "settled"
+                          : "left the group"}
+                      </span>
+                    </div>
+                    <div className="list-row__value">
+                      <Money
+                        minor={Math.abs(member.net_minor)}
+                        size="sm"
+                        tone={
+                          member.net_minor > 0
+                            ? "positive"
+                            : member.net_minor < 0
+                              ? "default"
+                              : "zero"
+                        }
+                      />
+                      {isOwner && member.active && member.user_id !== viewer.id ? (
+                        <Button
+                          variant="quiet"
+                          size="sm"
+                          onClick={() => setRemoveTarget(member)}
+                          disabled={!canRemove}
+                          title={
+                            canRemove
+                              ? `Remove ${member.display_name}`
+                              : "Settle this member's balance first"
+                          }
+                        >
+                          Remove
                         </Button>
-                      </div>
-                    ) : null}
-                  </div>
+                      ) : null}
+                    </div>
+                  </li>
                 );
               })}
-            </div>
-          )}
-        </SectionCard>
-
-        <SectionCard
-          title="Members"
-          meta={`${group.member_count} active`}
-          bodyClassName="card__body--flush"
-          action={
-            <div className="card__action-group">
-              <Button variant="quiet" size="sm" onClick={() => setAddMemberOpen(true)}>
-                Add member
-              </Button>
-              {isOwner ? (
-                <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
-                  Invite
-                </Button>
-              ) : null}
-            </div>
-          }
-        >
-          <ul className="list" aria-label="Group members">
-            {data.members.map((member) => {
-              const palette =
-                palettes.get(member.user_id) ??
-                fallbackPersonPalette(member.user_id, member.display_name, viewer.id);
-              const canRemove =
-                isOwner && member.active && member.user_id !== viewer.id && member.net_minor === 0;
-              return (
-                <li
-                  className={["list-row", !member.active ? "list-row--muted" : ""]
-                    .filter(Boolean)
-                    .join(" ")}
-                  key={member.user_id}
-                >
-                  <PersonAvatar name={member.display_name} palette={palette} size="sm" />
-                  <div className="list-row__copy">
-                    <span className="list-row__title">
-                      {member.display_name}
-                      {member.user_id === viewer.id ? " (you)" : ""}
-                    </span>
-                    <span className="list-row__meta">
-                      {member.active
-                        ? member.net_minor > 0
-                          ? "is owed in this group"
-                          : member.net_minor < 0
-                            ? "owes in this group"
-                            : "settled"
-                        : "left the group"}
-                    </span>
-                  </div>
-                  <div className="list-row__value">
-                    <Money
-                      minor={Math.abs(member.net_minor)}
-                      size="sm"
-                      tone={
-                        member.net_minor > 0
-                          ? "positive"
-                          : member.net_minor < 0
-                            ? "default"
-                            : "zero"
-                      }
-                    />
-                    {isOwner && member.active && member.user_id !== viewer.id ? (
-                      <Button
-                        variant="quiet"
-                        size="sm"
-                        onClick={() => setRemoveTarget(member)}
-                        disabled={!canRemove}
-                        title={
-                          canRemove
-                            ? `Remove ${member.display_name}`
-                            : "Settle this member's balance first"
-                        }
-                      >
-                        Remove
-                      </Button>
-                    ) : null}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </SectionCard>
-
-        <SectionCard
-          title="Expenses"
-          meta={data.expenses.length === 0 ? "None yet" : `${data.expenses.length} recent`}
-          bodyClassName="card__body--flush"
-          footer={
-            <>
-              <span className="card__footer-copy">Every shared cost in this group.</span>
-              <Link className="card__link" to={`/add?groupId=${group.id}`}>
-                Add expense
-                <Icon name="chevron-right" size={15} />
-              </Link>
-            </>
-          }
-        >
-          {data.expenses.length === 0 ? (
-            <p className="history-empty">No expenses yet. Add the first one.</p>
-          ) : (
-            <ul className="list expense-list" aria-label="Group expenses">
-              {data.expenses.map((expense) => (
-                <ExpenseRow key={expense.id} expense={expense} viewerId={viewer.id} />
-              ))}
             </ul>
-          )}
-        </SectionCard>
+          </SectionCard>
+        </div>
 
-        <SectionCard
-          title="Payment history"
-          meta={`${data.settlements.length} recorded`}
-          bodyClassName="card__body--flush"
-        >
-          <SettlementHistory
-            settlements={data.settlements}
-            viewerId={viewer.id}
-            emptyCopy="No payments recorded in this group yet."
-          />
-        </SectionCard>
+        <div className="group-mobile-panel" data-active={mobileSection === "expenses"}>
+          <SectionCard
+            title="Expenses"
+            meta={data.expenses.length === 0 ? "None yet" : `${data.expenses.length} recent`}
+            bodyClassName="card__body--flush"
+            footer={
+              <>
+                <span className="card__footer-copy">Every shared cost in this group.</span>
+                <Link className="card__link" to={`/add?groupId=${group.id}`}>
+                  Add expense
+                  <Icon name="chevron-right" size={15} />
+                </Link>
+              </>
+            }
+          >
+            {data.expenses.length === 0 ? (
+              <p className="history-empty">No expenses yet. Add the first one.</p>
+            ) : (
+              <ul className="list expense-list" aria-label="Group expenses">
+                {data.expenses.map((expense) => (
+                  <ExpenseRow key={expense.id} expense={expense} viewerId={viewer.id} />
+                ))}
+              </ul>
+            )}
+          </SectionCard>
+        </div>
 
-        <SectionCard
-          title="Activity"
-          meta={data.activity.length === 0 ? "Nothing yet" : `${data.activity.length} events`}
-          bodyClassName="card__body--flush"
-        >
-          {data.activity.length === 0 ? (
-            <p className="history-empty">Nothing has happened in this group yet.</p>
-          ) : (
-            <ul className="activity-list" aria-label="Group activity">
-              {data.activity.map((activity) => (
-                <ActivityItem
-                  key={activity.id}
-                  activity={activity}
-                  wide
-                  palette={
-                    palettes.get(activity.actor.id) ??
-                    fallbackPersonPalette(activity.actor.id, activity.actor.display_name, viewer.id)
-                  }
-                />
-              ))}
-            </ul>
-          )}
-        </SectionCard>
+        <div className="group-mobile-panel" data-active={mobileSection === "activity"}>
+          <SectionCard
+            title="Payment history"
+            meta={`${data.settlements.length} recorded`}
+            bodyClassName="card__body--flush"
+          >
+            <SettlementHistory
+              settlements={data.settlements}
+              viewerId={viewer.id}
+              emptyCopy="No payments recorded in this group yet."
+            />
+          </SectionCard>
+
+          <SectionCard
+            title="Activity"
+            meta={data.activity.length === 0 ? "Nothing yet" : `${data.activity.length} events`}
+            bodyClassName="card__body--flush"
+          >
+            {data.activity.length === 0 ? (
+              <p className="history-empty">Nothing has happened in this group yet.</p>
+            ) : (
+              <ul className="activity-list" aria-label="Group activity">
+                {data.activity.map((activity) => (
+                  <ActivityItem
+                    key={activity.id}
+                    activity={activity}
+                    wide
+                    palette={
+                      palettes.get(activity.actor.id) ??
+                      fallbackPersonPalette(
+                        activity.actor.id,
+                        activity.actor.display_name,
+                        viewer.id
+                      )
+                    }
+                  />
+                ))}
+              </ul>
+            )}
+          </SectionCard>
+        </div>
       </div>
 
       <SettleSheet

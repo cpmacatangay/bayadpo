@@ -809,6 +809,11 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
         }
       />
 
+      <Link className="back-link" to={cancelTo}>
+        <Icon name="arrow-left" size={16} />
+        Back
+      </Link>
+
       <div className="expense-layout">
         <form
           className="card expense-form"

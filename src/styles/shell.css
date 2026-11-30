@@ -33,8 +33,10 @@
   transition: background-color var(--motion-fast) var(--ease-out);
 }
 
-.rail__mark:hover {
-  background: var(--color-surface-sunken);
+@media (hover: hover) and (pointer: fine) {
+  .rail__mark:hover {
+    background: var(--color-surface-sunken);
+  }
 }
 
 .rail__nav {
@@ -63,9 +65,11 @@
     color var(--motion-fast) var(--ease-out);
 }
 
-.rail__link:hover {
-  background: var(--color-surface-sunken);
-  color: var(--color-ink);
+@media (hover: hover) and (pointer: fine) {
+  .rail__link:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+  }
 }
 
 .rail__link--active {
@@ -147,8 +151,10 @@
   transition: background-color var(--motion-fast) var(--ease-out);
 }
 
-.profile-trigger:hover {
-  background: var(--color-surface-sunken);
+@media (hover: hover) and (pointer: fine) {
+  .profile-trigger:hover {
+    background: var(--color-surface-sunken);
+  }
 }
 
 .profile-trigger__name {
@@ -185,7 +191,8 @@
   }
 
   .app-main {
-    padding: 24px 24px calc(var(--bottom-nav-height) + 32px + env(safe-area-inset-bottom));
+    padding: calc(24px + env(safe-area-inset-top)) 24px
+      calc(var(--bottom-nav-height) + 32px + env(safe-area-inset-bottom));
   }
 
   .bottom-nav {
@@ -226,14 +233,15 @@
   }
 
   .offline-banner {
-    padding-right: 24px;
-    padding-left: 24px;
+    padding: calc(9px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) 9px
+      calc(24px + env(safe-area-inset-left));
   }
 }
 
 @media (max-width: 640px) {
   .app-main {
-    padding: 20px 16px calc(var(--bottom-nav-height) + 28px + env(safe-area-inset-bottom));
+    padding: calc(20px + env(safe-area-inset-top)) 16px
+      calc(var(--bottom-nav-height) + 28px + env(safe-area-inset-bottom));
   }
 
   .page-header {

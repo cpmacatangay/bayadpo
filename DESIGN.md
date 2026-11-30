@@ -105,6 +105,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0em"
+  control-mobile:
+    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0em"
   activity:
     fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "13.5px"
@@ -273,6 +279,12 @@ looks like a terminal.
   Activity, Settings at the foot.
 - **Tablet / phone:** the sidebar folds into a four-tab bottom bar at 1023px. A wordmark sits above
   the page title, with the account menu on the same line. Safe-area padding is included.
+- **Mobile-first platform:** form controls are 16px on coarse pointers so iOS does not zoom on focus;
+  the document kills the tap highlight and horizontal overscroll; controls use `touch-action:
+  manipulation` and are not text-selectable; bottom sheets contain their own overscroll. Below 640px
+  group detail uses **Balances / Expenses / Activity** section tabs instead of one long stack.
+- **Installable PWA:** standalone display, 192/512/maskable/Apple icons, iOS standalone metadata, and
+  a network-first service worker with a cached shell fallback.
 - **Rhythm:** one 24px gap between cards, 24px panel padding, 12px inside groups, 8px between related
   controls. No card is nested inside another card.
 - **Home composition:** a two-column hero (balance ticket + settle next) over a lower row of groups
@@ -328,6 +340,7 @@ avatars, and 7px toast close controls.
 ### Inputs / Fields
 
 - **Style:** white, 44px, 10px radius, 1px `#8a9299` border (3.16:1), 13px padding, 15px text.
+  On coarse pointers the text steps up to 16px so iOS does not zoom the layout on focus.
 - **Focus:** cobalt border plus a 3px 18%-opacity cobalt ring; 3px solid focus ring on buttons and
   links. Error fields switch to danger red and tie the message with `aria-describedby`.
 - **Money:** a fixed peso prefix, tabular figures, raw while focused, formatted to two decimals on blur;

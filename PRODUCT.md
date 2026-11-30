@@ -51,7 +51,7 @@ BayadPo is built around the group tab, not the individual budget: every expense 
 - Working spec and contracts: `specs/001-bayadpo-core/`.
 - Seeded local data: `Baguio Trip` with six expenses across all four split methods, two settlements, a comment, and activity.
 - Demo accounts: `ada@bayadpo.test`, `ben@bayadpo.test`, `cy@bayadpo.test`; password `BayadPo123!` (local only).
-- 48 passing pgTAP database tests covering money vectors, invariants, access, and dashboard totals.
+- 127 passing pgTAP database tests covering money vectors, invariants, access, and dashboard totals.
 - REA parity notes from observed Splitwise surfaces: `docs/rea/parity-notes.md`.
 - Absent and must not be invented: production customers, testimonials, press, benchmarks, real payment volume, or a security certification.
 

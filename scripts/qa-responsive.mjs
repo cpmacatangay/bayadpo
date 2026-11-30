@@ -11,7 +11,10 @@ const browser = await chromium.launch({
   headless: true,
   args: ["--no-sandbox"]
 });
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const context = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+  serviceWorkers: "block"
+});
 const page = await context.newPage();
 const results = [];
 

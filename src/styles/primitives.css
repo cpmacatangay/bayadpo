@@ -152,6 +152,14 @@
   resize: vertical;
 }
 
+@media (pointer: coarse) {
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+  }
+}
+
 .select {
   appearance: none;
   padding-right: 38px;
@@ -167,10 +175,12 @@
   opacity: 1;
 }
 
-.input:hover,
-.select:hover,
-.textarea:hover {
-  border-color: #ccd3d9;
+@media (hover: hover) and (pointer: fine) {
+  .input:hover,
+  .select:hover,
+  .textarea:hover {
+    border-color: #ccd3d9;
+  }
 }
 
 .input:focus,
@@ -243,8 +253,10 @@
   color: var(--color-muted);
 }
 
-.input-wrap__action:hover {
-  color: var(--color-ink);
+@media (hover: hover) and (pointer: fine) {
+  .input-wrap__action:hover {
+    color: var(--color-ink);
+  }
 }
 
 .checkbox {
@@ -343,9 +355,11 @@
   white-space: nowrap;
 }
 
-.card__link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .card__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 /* Empty, error, offline */
@@ -528,9 +542,11 @@
   color: var(--color-muted);
 }
 
-.dialog__close:hover {
-  background: var(--color-surface-sunken);
-  color: var(--color-ink);
+@media (hover: hover) and (pointer: fine) {
+  .dialog__close:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+  }
 }
 
 @keyframes dialog-in {
@@ -641,9 +657,11 @@
   color: #c9ced4;
 }
 
-.toast__close:hover {
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .toast__close:hover {
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+  }
 }
 
 .toast-viewport {
@@ -693,5 +711,21 @@
 
   .skeleton {
     animation: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .toast-viewport {
+    right: 16px;
+    bottom: calc(var(--bottom-nav-height) + 16px + env(safe-area-inset-bottom));
+    left: 16px;
+    width: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .toast-viewport {
+    right: 12px;
+    left: 12px;
   }
 }

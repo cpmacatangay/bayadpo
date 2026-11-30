@@ -534,9 +534,11 @@
     transform var(--motion-fast) var(--ease-out);
 }
 
-.icon-button:hover {
-  background: var(--color-surface-sunken);
-  color: var(--color-ink);
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+  }
 }
 
 .icon-button:active {
