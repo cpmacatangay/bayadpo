@@ -1,0 +1,134 @@
+# AGENTS.md
+
+## Environment
+
+- Canonical checkout: `/home/cpm/bayadpo` on WSL **Ubuntu 26.04**. `C:\projects\bayadpo` is a
+  Windows symlink to the same tree, not a second copy. Run npm/supabase/Playwright inside WSL from
+  the repo root.
+- Single Vite app, one package, no workspace or monorepo.
+- Prefer the `edit`/`write` tools for file changes. Shell heredocs containing `"`, backticks, or
+  `$` get mangled by the PowerShell → WSL quoting layer.
+- Do not run `npm run format` across the whole repo before a focused change; it reformats specs and
+  docs. Format only the files you touched.
+
+## Stack
+
+React 19, Vite 7, TypeScript (strict), React Router 7, TanStack Query 5, Radix primitives, custom
+CSS tokens, Supabase (Postgres, Auth, RLS, security-definer RPCs, one Edge Function), Vitest,
+Testing Library, Playwright with system Chrome, pgTAP.
+
+## Run
+
+```bash
+npm install
+npx supabase start
+npx supabase db reset        # wipes local DB, applies migrations + supabase/seed.sql
+cp .env.example .env.local   # fill from `npx supabase status`
+npm run seed:demo            # local demo users/data; never against a remote project
+npm run dev                  # http://127.0.0.1:5173
+npm run preview              # http://127.0.0.1:4173, production build
+```
+
+Local Supabase API is usually `http://127.0.0.1:55321`, DB `55322`.
+
+Demo accounts: `ada@bayadpo.test`, `ben@bayadpo.test`, `cy@bayadpo.test`; password `BayadPo123!`.
+
+## Verify
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build                # includes tsc -b
+npm run test:db              # needs local Supabase + 13 explicit SQL files
+npx playwright test --project=system-chrome
+```
+
+Single unit test: `npx vitest run src/lib/errors.test.ts`
+Single E2E: `npx playwright test tests/e2e/auth-home.spec.ts -g "Google sign-in"`
+
+- E2E reuses an existing dev server on 5173. If tests behave as if old code is live, restart Vite.
+- `npm run seed:demo` and the full journey mutate data. `npx supabase db reset && npm run seed:demo`
+  before clean screenshots and after mutation-heavy test runs.
+- A new pgTAP file is **not auto-discovered**; add it to the `test:db` list in `package.json`.
+- QA utilities: `scripts/qa-visual.mjs`, `qa-a11y.mjs`, `qa-responsive.mjs`, `qa-mobile.mjs`. They
+  need a running app and clean seed. Use `BAYADPO_BASE_URL` / `BAYADPO_OUT_DIR`.
+- `npm run icons` regenerates `public/icons` via system Chrome. Do not hand-edit those PNGs.
+
+## Architecture
+
+```text
+src/app/              router, providers, route guards, error boundaries
+src/features/<area>/  one product surface: UI + api.ts + hooks + types
+src/domain/           deterministic money and balance logic
+src/lib/              supabase client, env, errors, query keys/options
+src/ui/               tokens, layout, and Radix-based primitives
+src/styles/           global.css imports feature CSS; mobile.css is the mobile layer
+supabase/migrations/  ordered schema, RLS, RPCs, triggers
+supabase/tests/       pgTAP suites and helpers
+supabase/functions/   delete-account Edge Function
+tests/e2e/            Playwright auth and product journeys
+scripts/              demo seed, icon generation, QA captures
+docs/qa/              responsive, a11y, mobile, performance, security notes
+specs/                Spec Kit feature documents
+```
+
+- `src/app/routes.tsx` is the route map; feature pages are lazy. Public routes (`/login`, `/signup`,
+  `/auth/callback`) sit outside `RequireAuth`.
+- `src/features/<surface>/` owns UI, API wrapper, hooks, and types. Add new screens beside their
+  surface, not in a global `pages` folder.
+- `src/domain/money/` holds the deterministic centavo allocators; the database has the same rules in
+  `compute_expense_shares`. Client previews must mirror the server, not re-round independently.
+- `src/lib/queryKeys.ts` is the cache-key registry. `src/lib/queryOptions.ts` owns the 2-second live
+  refetch policy for dashboard/group/friend/expense reads.
+- `src/styles/global.css` imports all CSS; tokens live in `src/ui/tokens/tokens.css`. There is no
+  CSS framework and no component library beyond Radix primitives.
+- `supabase/migrations/` is ordered; the current head is `0018`. `supabase/functions/delete-account/`
+  is the gated account-closure Edge Function.
+- `supabase/tests/` uses `helpers.sql` for users, groups, expenses, and auth impersonation. Follow
+  those patterns instead of inserting auth rows by hand.
+- `PRODUCT.md`, `DESIGN.md`, `specs/001-bayadpo-core/`, and `docs/qa/` are the product, visual, and
+  verification truth. Read the relevant one before changing product behavior or UI.
+
+## Database and money rules
+
+- All money is integer centavos. PHP only, `Asia/Manila` only. Never introduce floats.
+- The server is authoritative for splits, payments, and balances. Preserve
+  `sum(paid_share_minor) = cost` and `sum(owed_share_minor) = cost`, and match the deterministic
+  remainder order.
+- Settlements are recorded against **pairwise** (`group_original_debts`) balances. The simplified
+  group view is advisory; never record a simplified transfer as if it were a real pair debt.
+- Migrations are append-only. Add the next numbered file; do not edit an applied migration. After
+  schema/RPC changes, regenerate `src/lib/database.types.ts` with
+  `npx supabase gen types typescript > src/lib/database.types.ts` and format it.
+- RLS and security-definer RPCs are the security model. Keep `search_path = public, pg_temp` on
+  security-definer functions; do not grant table writes; never expose the service-role key. The
+  service role is only for `scripts/seed-demo.mjs` and the Edge Function.
+- `profiles.id` references `auth.users.id`. Auth changes must preserve that link and the profile
+  trigger.
+
+## Auth, mobile, PWA
+
+- Supabase Auth: email/password + Google. Google needs provider credentials in each Supabase
+  environment; local Supabase usually has none and the UI shows a friendly fallback. Demo email
+  accounts always work locally.
+- OAuth uses PKCE and `/auth/callback`; only same-site `next` paths are accepted. Keep the callback
+  outside `RequireAuth`.
+- The app is mobile-first: 16px form controls on coarse pointers, safe-area padding, bottom nav,
+  tap-highlight removal, `touch-action: manipulation`, and hover gated behind
+  `(hover: hover) and (pointer: fine)`. Group detail uses Balances/Expenses/Activity tabs below
+  640px. Do not reintroduce ungated hover or sub-16px inputs.
+- The PWA service worker registers only in production (`import.meta.env.PROD`). Navigation is
+  network-first and hashed assets are cache-first; do not cache Supabase API responses. Bump the
+  cache name in `public/sw.js` when changing shell caching.
+- `public/manifest.webmanifest` and `public/icons/` are the install surface. Keep the Apple touch
+  icon and iOS standalone meta tags in `index.html`.
+
+## CI and scope
+
+- `.github/workflows/ci.yml` runs typecheck, lint, unit, build, pgTAP, and Playwright; it starts
+  Supabase, writes `.env.local`, and seeds the demo.
+- No deployment provider is configured in the repo. The agreed target is Cloudflare Pages +
+  Supabase Cloud + Resend; Apple login, R2, Clerk, Neon, and Vercel are deferred.
+- BayadPo records payments; it never moves money. No receipts, search, exports, notifications,
+  payment rails, or native screens in this scope unless the user explicitly expands it.
