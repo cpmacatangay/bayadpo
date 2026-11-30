@@ -239,6 +239,16 @@
   .page-header {
     gap: 12px;
     margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .page-header__copy {
+    flex: 1 1 240px;
+  }
+
+  .page-header__actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .page-header__title {
@@ -260,5 +270,17 @@
   .offline-banner {
     padding-right: 16px;
     padding-left: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-header {
+    flex-wrap: wrap;
+  }
+
+  .page-header__actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }

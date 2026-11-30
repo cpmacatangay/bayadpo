@@ -21,9 +21,10 @@ export function ActivityItem({ activity, palette, wide = false }: ActivityItemPr
     ? undefined
     : formatManilaDateTime(activity.created_at);
   const startsWithActor = activity.summary.startsWith(`${activity.actor.display_name} `);
-  const displaySummary = startsWithActor
-    ? activity.summary
-    : `${activity.actor.display_name} ${lowerFirst(activity.summary)}`;
+  const displaySummary =
+    activity.type === "member_joined" || startsWithActor
+      ? activity.summary
+      : `${activity.actor.display_name} ${lowerFirst(activity.summary)}`;
 
   return (
     <li className={["activity-row", wide ? "activity-row--wide" : ""].filter(Boolean).join(" ")}>

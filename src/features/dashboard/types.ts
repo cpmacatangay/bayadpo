@@ -29,6 +29,10 @@ export type DashboardFriend = {
   shared_group_count: number;
 };
 
+export type DashboardCounterparty = DashboardFriend & {
+  is_friend: boolean;
+};
+
 export type ActivityType =
   | "expense_created"
   | "expense_updated"
@@ -63,5 +67,6 @@ export type DashboardData = {
   totals: DashboardTotals;
   groups: DashboardGroup[];
   friends: DashboardFriend[];
+  settle_counterparties: DashboardCounterparty[];
   recent_activity: DashboardActivity[];
 };

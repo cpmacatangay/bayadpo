@@ -12,6 +12,11 @@ const SignInPage = lazy(() =>
 const SignUpPage = lazy(() =>
   import("../features/auth/SignUpPage").then((module) => ({ default: module.SignUpPage }))
 );
+const OAuthCallbackPage = lazy(() =>
+  import("../features/auth/OAuthCallbackPage").then((module) => ({
+    default: module.OAuthCallbackPage
+  }))
+);
 const DashboardPage = lazy(() =>
   import("../features/dashboard/DashboardPage").then((module) => ({
     default: module.DashboardPage
@@ -29,6 +34,36 @@ const SettingsPage = lazy(() =>
 const AddExpensePage = lazy(() =>
   import("../features/expenses/AddExpensePage").then((module) => ({
     default: module.AddExpensePage
+  }))
+);
+const EditExpensePage = lazy(() =>
+  import("../features/expenses/EditExpensePage").then((module) => ({
+    default: module.EditExpensePage
+  }))
+);
+const ExpenseDetailPage = lazy(() =>
+  import("../features/expenses/ExpenseDetailPage").then((module) => ({
+    default: module.ExpenseDetailPage
+  }))
+);
+const GroupDetailPage = lazy(() =>
+  import("../features/groups/GroupDetailPage").then((module) => ({
+    default: module.GroupDetailPage
+  }))
+);
+const CreateGroupPage = lazy(() =>
+  import("../features/groups/CreateGroupPage").then((module) => ({
+    default: module.CreateGroupPage
+  }))
+);
+const JoinGroupPage = lazy(() =>
+  import("../features/groups/JoinGroupPage").then((module) => ({
+    default: module.JoinGroupPage
+  }))
+);
+const FriendDetailPage = lazy(() =>
+  import("../features/friends/FriendDetailPage").then((module) => ({
+    default: module.FriendDetailPage
   }))
 );
 
@@ -57,6 +92,11 @@ export const router = createBrowserRouter([
     errorElement: <RouteErrorBoundary />
   },
   {
+    path: "/auth/callback",
+    element: withSuspense(<OAuthCallbackPage />, <AuthLoadingScreen label="Finishing sign in" />),
+    errorElement: <RouteErrorBoundary />
+  },
+  {
     element: <RequireAuth />,
     errorElement: <RouteErrorBoundary />,
     children: [
@@ -78,6 +118,33 @@ export const router = createBrowserRouter([
           {
             path: "add",
             element: withSuspense(<AddExpensePage />, <PageFallback label="Loading expense form" />)
+          },
+          {
+            path: "expenses/:expenseId",
+            element: withSuspense(<ExpenseDetailPage />, <PageFallback label="Loading expense" />)
+          },
+          {
+            path: "expenses/:expenseId/edit",
+            element: withSuspense(
+              <EditExpensePage />,
+              <PageFallback label="Loading expense form" />
+            )
+          },
+          {
+            path: "groups/new",
+            element: withSuspense(<CreateGroupPage />, <PageFallback label="Opening the form" />)
+          },
+          {
+            path: "groups/:groupId",
+            element: withSuspense(<GroupDetailPage />, <PageFallback label="Loading group" />)
+          },
+          {
+            path: "friends/:friendId",
+            element: withSuspense(<FriendDetailPage />, <PageFallback label="Loading friend" />)
+          },
+          {
+            path: "join/:token",
+            element: withSuspense(<JoinGroupPage />, <PageFallback label="Checking invite" />)
           },
           {
             path: "settings",

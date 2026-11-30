@@ -33,6 +33,56 @@ test("a signed-out visitor is returned to the page they asked for", async ({ pag
   await expect(page.getByText("Baguio Trip")).toHaveCount(0);
 });
 
+test("Google sign-in starts the Supabase redirect and keeps the return path", async ({ page }) => {
+  await page.goto("/login");
+  await page.route("**/auth/v1/settings", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ external: { google: true } })
+    });
+  });
+
+  let authorizeUrl = "";
+  await page.route("**/auth/v1/authorize**", async (route) => {
+    authorizeUrl = route.request().url();
+    await route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<html><body>Google redirect</body></html>"
+    });
+  });
+
+  await page.getByRole("button", { name: "Continue with Google" }).click();
+
+  await expect.poll(() => authorizeUrl).toContain("provider=google");
+  const url = new URL(authorizeUrl);
+  expect(url.searchParams.get("redirect_to")).toContain("/auth/callback");
+});
+
+test("Google sign-in gives a recoverable message when the provider is off", async ({ page }) => {
+  await page.route("**/auth/v1/settings", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ external: { google: false } })
+    });
+  });
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Continue with Google" }).click();
+
+  await expect(page.getByRole("alert")).toContainText("Google sign-in isn't enabled");
+  await expect(page).toHaveURL(/\/login$/);
+});
+
+test("the OAuth callback recovers when the link has no code", async ({ page }) => {
+  await page.goto("/auth/callback");
+
+  await expect(page.getByRole("heading", { name: "We couldn't finish signing in." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to sign in" })).toBeVisible();
+});
+
 test("the seeded home shows the live Baguio tab", async ({ page }) => {
   await signIn(page);
 

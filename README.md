@@ -9,7 +9,7 @@ This repository is being built with Spec Kit. The current feature is
 ## Stack
 
 - React 19, Vite 7, TypeScript, React Router 7, TanStack Query 5, Zod
-- Supabase Auth (email/password first; Google later), Postgres, RLS, security-definer RPCs
+- Supabase Auth (email/password and Google), Postgres, RLS, security-definer RPCs
 - Custom CSS tokens with Radix primitives
 - Vitest, Testing Library, Playwright (system Google Chrome), pgTAP
 
@@ -41,19 +41,63 @@ VITE_SUPABASE_ANON_KEY=<local anon key>
 SUPABASE_SERVICE_ROLE_KEY=<local service role key> # seed only, never in the browser
 ```
 
+## Sign-in
+
+Local demo accounts are the fastest path:
+
+```text
+ada@bayadpo.test / BayadPo123!
+ben@bayadpo.test / BayadPo123!
+cy@bayadpo.test / BayadPo123!
+```
+
+The sign-in and sign-up screens also show **Continue with Google**. Google works once the
+provider is configured in Supabase:
+
+1. Create a Google Cloud OAuth web client.
+2. Add the app origin as an authorized JavaScript origin.
+3. Add `https://<project-ref>.supabase.co/auth/v1/callback` as an authorized redirect URI.
+4. Put the client ID and secret into Supabase Auth → Providers → Google.
+5. Add the app origin plus `/auth/callback` to Supabase Auth → URL Configuration.
+
+Local Supabase usually has no Google credentials. The button is still rendered; clicking it
+shows a friendly “Google sign-in isn't available right now” error instead of leaving the app.
+Use the demo email accounts locally, or add Google credentials to the local Supabase config.
+
+Apple sign-in is not enabled yet. It is planned for the native-iOS milestone.
+
 ## UI checkpoint
 
-The signed-in home, email/password auth, read-only Friends, Activity, and Settings screens, and an
-equal-split **Add expense** composer are built. The home reads `get_dashboard` and refreshes within
-two seconds while visible. The composer reads `get_group`, previews the equal split, saves through
-`create_expense`, and invalidates the home, group, activity, and expense queries.
+The signed-in product now includes:
 
-The composer currently supports a group expense, one payer, all active group members as participants,
-and equal splitting. Exact, percentage, and share splits, multiple payers, direct friend expenses, the
-settle sheet, group detail, and friend detail are the next surfaces. **Record payment** still says so
-instead of pretending to save.
+- Email/password auth, Google sign-in, session restore, route guard, sign-out, and post-login return.
+- A live home with the balance ticket, settle-next split lines, groups, friends, and recent activity.
+- Friends and friend detail: total, direct, and per-group balances; shared expenses; payment history;
+  activity; add friend; remove friend when settled.
+- Groups and group detail: simplified/original debt views, settle actions, members, add member,
+  invite links, owner settings, archive, expenses, payments, and activity.
+- Add/edit expense: group or direct-friend context, equal/exact/percentage/share splits, multiple
+  payers, category, notes, a live paid/owed preview, and a stale-version reload dialog.
+- Expense detail: paid/owed/net rows, repayments, history, comments, edit/delete.
+- Settle sheet and payment history with undo.
+- Settings: display-name editing, install prompt, and a gated account-closure sheet.
+- Join-group page for invite links.
 
-`PRODUCT.md` holds product truth. `DESIGN.md` records the pastel-consumer visual system.
+The home, group, friend, and activity surfaces refresh within two seconds while visible. The
+composer and detail pages use the same query cache and invalidate it after writes.
+
+`PRODUCT.md` holds product truth. `DESIGN.md` records the pastel-consumer visual system. QA results
+are in [`docs/qa/`](docs/qa/).
+
+## Architecture
+
+- `src/features/*` owns each product surface: auth, dashboard, balances, friends, groups, expenses,
+  settlements, activity, comments, profile, settings, and PWA.
+- `src/domain/money` holds the deterministic centavo allocators shared with the database rules.
+- `supabase/migrations` holds identity, groups, expenses, settlements, activity, RLS, RPCs, grants,
+  comments, and account-closure gates.
+- `supabase/tests` holds 127 pgTAP assertions; `tests/e2e` holds the auth and product journeys.
+- `scripts/qa-*.mjs` capture screenshots, axe reports, and responsive measurements.
 
 ## Verify
 
@@ -72,7 +116,11 @@ Visual and accessibility checks used during the checkpoint (with the app running
 node <design-taste-skill>/scripts/inspect.mjs --app http://127.0.0.1:4173/login
 node scripts/qa-visual.mjs
 node scripts/qa-a11y.mjs
+node scripts/qa-responsive.mjs
 ```
+
+CI runs typecheck, lint, unit tests, build, pgTAP, and Playwright in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Product boundaries
 
@@ -88,3 +136,12 @@ The REA research gate and evidence notes are in
 
 Splitwise research is limited to the owner's own account with synthetic data. No Splitwise API, code,
 assets, or trade dress is used.
+
+## Release note — 0.1.0
+
+The core MVP is complete: friends, groups, invites, group and direct expenses, equal/exact/percentage/share
+splits, multiple payers, balances, settlements with undo, activity, comments, profile settings, gated
+account closure, Google sign-in, and a PWA install shell. BayadPo records payments; it never moves money.
+
+Google sign-in is wired but needs provider credentials in each Supabase environment. Deferred: Apple
+sign-in, production email delivery, the 20-member performance fixture, and the manual screen-reader pass.

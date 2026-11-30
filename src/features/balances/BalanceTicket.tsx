@@ -1,11 +1,11 @@
 import { formatNameList } from "../../lib/format";
-import type { DashboardFriend, DashboardTotals } from "../dashboard/types";
+import type { DashboardCounterparty, DashboardTotals } from "../dashboard/types";
 import { Button } from "../../ui/primitives/Button";
 import { Money } from "../../ui/primitives/Money";
 
 type BalanceTicketProps = {
   totals: DashboardTotals;
-  friends: DashboardFriend[];
+  friends: DashboardCounterparty[];
   groupCount: number;
   onAddExpense: () => void;
 };

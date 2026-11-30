@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useSession } from "../../features/auth/useSession";
+import { displayNameForUser } from "../../features/auth/displayName";
 import { TILE_PALETTES } from "../people";
 import {
   DropdownMenu,
@@ -12,18 +13,11 @@ import { Icon } from "../primitives/Icon";
 import { PersonAvatar } from "../primitives/PersonAvatar";
 import { useToast } from "../primitives/toastContext";
 
-function displayNameFor(user: ReturnType<typeof useSession>["user"]) {
-  if (!user) return "Your account";
-  const metadataName = user.user_metadata?.display_name;
-  if (typeof metadataName === "string" && metadataName.trim()) return metadataName.trim();
-  return user.email?.split("@")[0] ?? "Your account";
-}
-
 export function ProfileMenu() {
   const { user, signOut } = useSession();
   const { toast } = useToast();
   const navigate = useNavigate();
-  const name = displayNameFor(user);
+  const name = displayNameForUser(user);
 
   async function handleSignOut() {
     try {

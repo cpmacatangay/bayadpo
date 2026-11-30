@@ -89,16 +89,19 @@ Expected:
 
 ### 3. Settle up
 
-1. As Ben, open the group balances and choose **Settle** on the debt to Ada.
-2. The amount is prefilled with Ben's outstanding balance.
+1. As Ben, open the group balances, switch the debt view to **Original**, and choose **Settle** on the
+   pairwise debt to Ada.
+2. The amount is prefilled with Ben's outstanding pairwise balance.
 3. Save.
 
 Expected:
 
-- The active debt between Ben and Ada clears or reduces by exactly the settlement amount.
+- The active pairwise debt between Ben and Ada clears or reduces by exactly the settlement amount.
 - The settlement appears in group activity and both users' dashboards.
 - Either user can undo it; undoing restores the previous balance and leaves an undo event.
 - Trying to enter an amount above the outstanding balance is blocked with the maximum named.
+- The simplified view is a recommendation only; it never offers a payment that would overpay the
+  underlying pair.
 
 ### 4. Simplify debts
 
@@ -107,8 +110,8 @@ Expected:
 
 Expected:
 
-- The original view shows the pairwise edges.
-- The simplified view settles every member to zero and uses no more transfers than the original view.
+- The original view shows the pairwise edges and is where payments are recorded.
+- The simplified view shows the fewest recommended transfers; it is not a settlement context.
 - Toggling the view does not change any expense or settlement record.
 
 ### 5. Access and privacy
@@ -182,3 +185,20 @@ npx supabase stop --no-backup
 
 Do not point the BayadPo app or migrations at Salo's Supabase project. Use a separate BayadPo cloud
 project for deployment.
+
+## Validation log
+
+Date: 2026-11-30
+
+- Scenarios 1–8 were exercised through the Playwright journeys, pgTAP suite, axe scan, and the
+  responsive audit. Results are recorded in docs/qa/final-pass.md, docs/qa/responsive-audit.md,
+  and docs/qa/accessibility-audit.md.
+- The composer supports equal, exact, percentage, and share splits, multiple payers, group and
+  direct-friend contexts, categories, notes, create, and edit.
+- Settlement create, undo, context selection, and the no-money-movement copy are live.
+- Comments are live on expense detail; the author can delete their own comment.
+- Invite links, join preview, acceptance, rotation, and expiry are covered by pgTAP and the group UI.
+- Account closure is gated by `account_closure_status` and an Edge Function. The destructive path
+  was not run against the demo seed; the gate is covered by pgTAP.
+- Known deviations: Google OAuth remains deferred; the 20-member/500-expense performance fixture is
+  not built; screen-reader review with VoiceOver/NVDA is still manual.

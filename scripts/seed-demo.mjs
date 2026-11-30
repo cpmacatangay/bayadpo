@@ -118,6 +118,8 @@ async function main() {
   }
 
   let groupId = dashboard.groups.find((group) => group.name === "Baguio Trip")?.id;
+  let secondGroupId = null;
+  let inviteToken = null;
 
   if (groupId) {
     const { data: groupData, error: groupError } = await client.rpc("get_group", {
@@ -151,6 +153,32 @@ async function main() {
       fail("Could not create the demo group", groupError);
     }
     groupId = group.group.id;
+  }
+
+  // A second, empty group with an active invite gives local testing a clean
+  // place to join without touching the Baguio Trip balances. Create it before
+  // the Baguio expenses so the home feed still leads with the richer group.
+  secondGroupId = dashboard.groups.find((group) => group.name === "Manila Weekend")?.id;
+
+  if (!secondGroupId) {
+    const { data: secondGroup, error: secondGroupError } = await client.rpc("create_group", {
+      p_name: "Manila Weekend",
+      p_group_type: "trip",
+      p_simplify: true,
+      p_member_emails: [users[2].email]
+    });
+    if (secondGroupError) {
+      fail("Could not create the second demo group", secondGroupError);
+    }
+    secondGroupId = secondGroup.group.id;
+
+    const { data: invite, error: inviteError } = await client.rpc("create_group_invite", {
+      p_group_id: secondGroupId
+    });
+    if (inviteError) {
+      fail("Could not create the demo invite", inviteError);
+    }
+    inviteToken = invite.token;
   }
 
   const today = new Intl.DateTimeFormat("en-CA", {
@@ -320,6 +348,8 @@ async function main() {
     JSON.stringify(
       {
         group_id: groupId,
+        second_group_id: secondGroupId,
+        invite_token: inviteToken,
         users: ids,
         expenses: 6,
         settlements: 2,

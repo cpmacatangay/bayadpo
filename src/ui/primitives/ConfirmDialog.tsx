@@ -10,6 +10,7 @@ type ConfirmDialogProps = {
   onConfirm: () => void;
   isPending?: boolean;
   tone?: "danger" | "primary";
+  body?: string;
 };
 
 export function ConfirmDialog({
@@ -20,7 +21,8 @@ export function ConfirmDialog({
   confirmLabel,
   onConfirm,
   isPending = false,
-  tone = "danger"
+  tone = "danger",
+  body = "This cannot be undone."
 }: ConfirmDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -43,7 +45,7 @@ export function ConfirmDialog({
           </>
         }
       >
-        <p>This cannot be undone.</p>
+        <p>{body}</p>
       </DialogContent>
     </Dialog>
   );

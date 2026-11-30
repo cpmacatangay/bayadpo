@@ -99,3 +99,12 @@
     animation: none;
   }
 }
+
+@media (min-width: 768px) {
+  .sheet--bottom {
+    right: 0;
+    left: 0;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}

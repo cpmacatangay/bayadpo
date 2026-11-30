@@ -27,7 +27,15 @@ page.on("pageerror", (error) => consoleErrors.push(error.message));
 
 async function shot(name, fullPage = true) {
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => {
+    const link = document.querySelector(".skip-link");
+    if (link instanceof HTMLElement) link.style.visibility = "hidden";
+  });
   await page.screenshot({ path: `${outDir}/${name}.png`, fullPage });
+  await page.evaluate(() => {
+    const link = document.querySelector(".skip-link");
+    if (link instanceof HTMLElement) link.style.visibility = "";
+  });
 }
 
 async function measure(label) {
@@ -134,6 +142,32 @@ await page.goto(`${base}/settings`, { waitUntil: "networkidle" });
 await page.waitForTimeout(500);
 await shot("settings-1440", true);
 
+// Friend and group detail (read-only)
+await page.goto(`${base}/friends`, { waitUntil: "networkidle" });
+await page.locator(".list-row__link").first().click();
+await page.getByRole("heading", { name: "Shared groups" }).waitFor();
+await page.waitForTimeout(400);
+await shot("friend-1440", true);
+await page.getByRole("button", { name: "Record payment" }).click();
+await page.getByRole("dialog").waitFor();
+await page.waitForTimeout(240);
+await shot("friend-settle-1440", false);
+await page.keyboard.press("Escape");
+
+await page.goto(`${base}/`, { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: /You're owed|You owe|All square/ }).waitFor();
+await page
+  .getByRole("link", { name: /Baguio Trip/ })
+  .first()
+  .click();
+await page.getByRole("heading", { name: "Who pays whom" }).waitFor();
+await page.waitForTimeout(400);
+await shot("group-1440", true);
+await page.locator(".expense-row__link").filter({ hasText: "Dinner" }).click();
+await page.getByRole("heading", { name: "Who owes what" }).waitFor();
+await page.waitForTimeout(400);
+await shot("expense-1440", true);
+
 // Composer (read-only; do not save)
 await page.goto(`${base}/add`, { waitUntil: "networkidle" });
 await page.getByRole("heading", { name: "Add expense" }).waitFor();
@@ -142,6 +176,12 @@ await page.locator("#expense-description").fill("Dinner at 50s");
 await page.locator("#expense-cost").fill("1240");
 await page.waitForTimeout(300);
 await shot("add-1440", true);
+await page.getByRole("tab", { name: "Percentages" }).click();
+await page.getByLabel("Percentage for Ada").fill("40");
+await page.getByLabel("Percentage for Ben").fill("30");
+await page.getByLabel("Percentage for Cy").fill("30");
+await page.waitForTimeout(300);
+await shot("add-percent-1440", true);
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${base}/add`, { waitUntil: "networkidle" });
 await page.getByRole("heading", { name: "Add expense" }).waitFor();
@@ -166,6 +206,7 @@ await page.route("**/rest/v1/rpc/get_dashboard", async (route) => {
       totals: { currency_code: "PHP", owed_minor: 0, owing_minor: 0, net_minor: 0 },
       groups: [],
       friends: [],
+      settle_counterparties: [],
       recent_activity: []
     })
   });

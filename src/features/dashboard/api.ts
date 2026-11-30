@@ -14,6 +14,7 @@ function isDashboardData(value: unknown): value is DashboardData {
     typeof candidate.totals.net_minor === "number" &&
     Array.isArray(candidate.groups) &&
     Array.isArray(candidate.friends) &&
+    Array.isArray(candidate.settle_counterparties) &&
     Array.isArray(candidate.recent_activity)
   );
 }

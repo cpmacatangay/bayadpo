@@ -1,18 +1,22 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { normalizeError } from "../../lib/errors";
 import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { buildPersonPalettes, fallbackPersonPalette } from "../../ui/people";
 import { PageHeader } from "../../ui/layout/PageHeader";
 import { SectionCard } from "../../ui/layout/SectionCard";
+import { Button } from "../../ui/primitives/Button";
 import { EmptyState, ErrorState } from "../../ui/primitives/Feedback";
 import { useSession } from "../auth/useSession";
 import { useDashboard } from "../dashboard/useDashboard";
+import { AddFriendSheet } from "./AddFriendSheet";
 import { FriendRow } from "./FriendRow";
 
 export function FriendsPage() {
   useDocumentTitle("Friends · BayadPo");
   const { data, isPending, error, refetch } = useDashboard();
   const { signOut } = useSession();
+  const [addFriendOpen, setAddFriendOpen] = useState(false);
 
   useEffect(() => {
     if (error && normalizeError(error).code === "not_authenticated") void signOut();
@@ -70,12 +74,24 @@ export function FriendsPage() {
 
   return (
     <>
-      <PageHeader title="Friends" subtitle="Everyone you split with directly or through a group." />
+      <PageHeader
+        title="Friends"
+        subtitle="Everyone you split with directly or through a group."
+        actions={
+          <>
+            <Button variant="secondary" asChild>
+              <Link to="/groups/new">New group</Link>
+            </Button>
+            <Button onClick={() => setAddFriendOpen(true)}>Add friend</Button>
+          </>
+        }
+      />
       <SectionCard title="All friends" meta={meta} bodyClassName="card__body--flush">
         {data.friends.length === 0 ? (
           <EmptyState
             title="No friends yet."
             description="When you add a friend, your direct balances will show here."
+            action={<Button onClick={() => setAddFriendOpen(true)}>Add your first friend</Button>}
           />
         ) : (
           <>
@@ -101,6 +117,8 @@ export function FriendsPage() {
           </>
         )}
       </SectionCard>
+
+      <AddFriendSheet open={addFriendOpen} onOpenChange={setAddFriendOpen} />
     </>
   );
 }

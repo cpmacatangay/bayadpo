@@ -1,0 +1,473 @@
+import { useEffect, useState, type CSSProperties } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link, useParams } from "react-router-dom";
+import { errorMessage } from "../../lib/errors";
+import { formatMemberCount } from "../../lib/format";
+import { useDocumentTitle } from "../../lib/useDocumentTitle";
+import { buildPersonPalettes, fallbackPersonPalette, initials } from "../../ui/people";
+import { PageHeader } from "../../ui/layout/PageHeader";
+import { SectionCard } from "../../ui/layout/SectionCard";
+import { Button } from "../../ui/primitives/Button";
+import { ConfirmDialog } from "../../ui/primitives/ConfirmDialog";
+import { ErrorState } from "../../ui/primitives/Feedback";
+import { Icon } from "../../ui/primitives/Icon";
+import { Money } from "../../ui/primitives/Money";
+import { PersonAvatar } from "../../ui/primitives/PersonAvatar";
+import { useToast } from "../../ui/primitives/toastContext";
+import { ActivityItem } from "../activity/ActivityItem";
+import { SplitLine } from "../balances/SplitLine";
+import { useDashboard } from "../dashboard/useDashboard";
+import { ExpenseRow } from "../expenses/ExpenseRow";
+import { SettlementHistory } from "../settlements/SettlementHistory";
+import { SettleSheet } from "../settlements/SettleSheet";
+import type { SettleContext } from "../settlements/types";
+import { AddMemberSheet } from "./AddMemberSheet";
+import { removeGroupMember } from "./api";
+import { groupTypeLabel, groupTypePalette } from "./groupStyle";
+import { GroupSettingsSheet } from "./GroupSettingsSheet";
+import { InviteLinkSheet } from "./InviteLinkSheet";
+import type { GroupMember } from "./types";
+import { useGroup } from "./useGroup";
+
+export function GroupDetailPage() {
+  const { groupId } = useParams();
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+  const { data: dashboard } = useDashboard();
+  const { data, isPending, isError, error, refetch } = useGroup(groupId ?? null);
+  const [showSimplified, setShowSimplified] = useState(true);
+  const [settleContext, setSettleContext] = useState<SettleContext | null>(null);
+  const [addMemberOpen, setAddMemberOpen] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [removeTarget, setRemoveTarget] = useState<GroupMember | null>(null);
+  useDocumentTitle(data ? `${data.group.name} · BayadPo` : "Group · BayadPo");
+
+  const dataGroupId = data?.group.id;
+  const dataSimplify = data?.group.simplify_by_default;
+
+  useEffect(() => {
+    if (!dataGroupId) return;
+    setShowSimplified(dataSimplify ?? true);
+  }, [dataGroupId, dataSimplify]);
+
+  const removeMutation = useMutation({
+    mutationFn: (userId: string) => removeGroupMember(groupId as string, userId),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["dashboard"] }),
+        queryClient.invalidateQueries({ queryKey: ["group", groupId] })
+      ]);
+      setRemoveTarget(null);
+      toast("Member removed.");
+    },
+    onError: (mutationError) => {
+      setRemoveTarget(null);
+      toast(errorMessage(mutationError));
+    }
+  });
+
+  if (isPending || !dashboard) {
+    return (
+      <>
+        <PageHeader title="Group" subtitle="Loading the shared tab…" />
+        <section className="card" aria-busy="true">
+          <div className="card__body">
+            <div className="skeleton skeleton--title" />
+            <div className="skeleton skeleton--row" style={{ marginTop: 20 }} />
+            <div className="skeleton skeleton--row" style={{ marginTop: 10 }} />
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  if (isError || !data) {
+    return (
+      <>
+        <PageHeader title="Group" subtitle="We couldn't load this group." />
+        <section className="card">
+          <ErrorState
+            title="This group didn't load."
+            description={error ? errorMessage(error) : "Try again."}
+            onRetry={() => void refetch()}
+            secondary={
+              <Button variant="secondary" asChild>
+                <Link to="/">Back to my tab</Link>
+              </Button>
+            }
+          />
+        </section>
+      </>
+    );
+  }
+
+  const viewer = { id: dashboard.profile.id, display_name: dashboard.profile.display_name };
+  const group = data.group;
+  const isOwner = group.created_by === viewer.id;
+  const groupPalette = groupTypePalette[group.group_type];
+  const memberMap = new Map(data.members.map((member) => [member.user_id, member]));
+  const palettes = buildPersonPalettes(
+    [
+      viewer,
+      ...data.members.map((member) => ({
+        id: member.user_id,
+        display_name: member.display_name
+      })),
+      ...data.activity.map((activity) => activity.actor)
+    ],
+    viewer.id
+  );
+
+  const debts = showSimplified ? data.simplified_debts : data.original_debts;
+  const settleDebts = data.original_debts;
+  const viewerDebts = settleDebts.filter(
+    (debt) => debt.from_user_id === viewer.id || debt.to_user_id === viewer.id
+  );
+  const firstViewerDebt = viewerDebts[0];
+
+  function personFor(userId: string) {
+    const member = memberMap.get(userId);
+    const name = member?.display_name ?? "Someone";
+    return {
+      name,
+      label: userId === viewer.id ? "You" : name,
+      palette: palettes.get(userId) ?? fallbackPersonPalette(userId, name, viewer.id)
+    };
+  }
+
+  function openSettle(debt: { from_user_id: string; to_user_id: string; amount_minor: number }) {
+    setSettleContext({
+      kind: "group",
+      group_id: group.id,
+      group_name: group.name,
+      from_user_id: debt.from_user_id,
+      to_user_id: debt.to_user_id,
+      amount_minor: debt.amount_minor
+    });
+  }
+
+  const myNet = data.my_net_minor;
+  const netHeading = myNet > 0 ? "You're owed" : myNet < 0 ? "You owe" : "All square";
+
+  return (
+    <>
+      <PageHeader
+        title={group.name}
+        subtitle={`${groupTypeLabel[group.group_type]} · ${formatMemberCount(group.member_count)}`}
+        actions={
+          <>
+            {firstViewerDebt ? (
+              <Button variant="secondary" onClick={() => openSettle(firstViewerDebt)}>
+                Record payment
+              </Button>
+            ) : null}
+            <Button asChild>
+              <Link to={`/add?groupId=${group.id}`}>Add expense</Link>
+            </Button>
+          </>
+        }
+      />
+
+      <Link className="back-link" to="/">
+        <Icon name="arrow-left" size={16} />
+        Back to my tab
+      </Link>
+
+      <div className="group-detail">
+        <section className="card group-hero" aria-labelledby="group-balance-title">
+          <div className="group-hero__identity">
+            <span
+              className="group-hero__tile tile"
+              style={
+                {
+                  "--tile-bg": groupPalette.bg,
+                  "--tile-ink": groupPalette.ink,
+                  "--tile-line": groupPalette.line
+                } as CSSProperties
+              }
+              aria-hidden="true"
+            >
+              {initials(group.name)}
+            </span>
+            <div>
+              <p className="group-hero__label" id="group-balance-title">
+                {netHeading}
+              </p>
+              <Money
+                minor={Math.abs(myNet)}
+                size="lg"
+                tone={myNet > 0 ? "positive" : myNet < 0 ? "default" : "zero"}
+              />
+              <p className="group-hero__meta">
+                {group.member_count} active · {showSimplified ? "Simplified" : "Original"} debts
+              </p>
+            </div>
+          </div>
+
+          <div className="group-hero__actions">
+            <div className="view-switch" role="group" aria-label="Debt view">
+              <button
+                type="button"
+                className={
+                  showSimplified
+                    ? "view-switch__button view-switch__button--active"
+                    : "view-switch__button"
+                }
+                aria-pressed={showSimplified}
+                onClick={() => setShowSimplified(true)}
+              >
+                Simplified
+              </button>
+              <button
+                type="button"
+                className={
+                  !showSimplified
+                    ? "view-switch__button view-switch__button--active"
+                    : "view-switch__button"
+                }
+                aria-pressed={!showSimplified}
+                onClick={() => setShowSimplified(false)}
+              >
+                Original
+              </button>
+            </div>
+            <div className="group-hero__buttons">
+              {isOwner ? (
+                <>
+                  <Button variant="quiet" size="sm" onClick={() => setSettingsOpen(true)}>
+                    <Icon name="settings" size={16} />
+                    Settings
+                  </Button>
+                  <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
+                    <Icon name="mail" size={16} />
+                    Invite
+                  </Button>
+                </>
+              ) : null}
+            </div>
+          </div>
+        </section>
+
+        <SectionCard
+          title={showSimplified ? "Who pays whom" : "Original debts"}
+          meta={debts.length === 0 ? "All square" : `${debts.length} open`}
+          className="group-debts"
+        >
+          <p className="card__note">
+            {showSimplified
+              ? "Simplified view nets everyone into the fewest transfers. It is a recommendation, not a payment record."
+              : "Original view shows every pairwise balance. Record payments from here."}
+          </p>
+          {showSimplified ? (
+            <div className="debt-view-action">
+              <Button variant="secondary" size="sm" onClick={() => setShowSimplified(false)}>
+                Switch to Original to settle
+              </Button>
+            </div>
+          ) : null}
+          {debts.length === 0 ? (
+            <p className="history-empty">Every balance in this group is settled.</p>
+          ) : (
+            <div className="debt-list">
+              {debts.map((debt, index) => {
+                const involved = debt.from_user_id === viewer.id || debt.to_user_id === viewer.id;
+                return (
+                  <div className="debt-row" key={`${debt.from_user_id}:${debt.to_user_id}`}>
+                    <SplitLine
+                      debtor={personFor(debt.from_user_id)}
+                      creditor={personFor(debt.to_user_id)}
+                      amountMinor={debt.amount_minor}
+                      label={
+                        debt.from_user_id === viewer.id
+                          ? "you pay"
+                          : debt.to_user_id === viewer.id
+                            ? "pays you"
+                            : "pays"
+                      }
+                      lead={index === 0}
+                    />
+                    {involved && !showSimplified ? (
+                      <div className="debt-row__action">
+                        <Button variant="secondary" size="sm" onClick={() => openSettle(debt)}>
+                          Settle this
+                        </Button>
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </SectionCard>
+
+        <SectionCard
+          title="Members"
+          meta={`${group.member_count} active`}
+          bodyClassName="card__body--flush"
+          action={
+            <div className="card__action-group">
+              <Button variant="quiet" size="sm" onClick={() => setAddMemberOpen(true)}>
+                Add member
+              </Button>
+              {isOwner ? (
+                <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
+                  Invite
+                </Button>
+              ) : null}
+            </div>
+          }
+        >
+          <ul className="list" aria-label="Group members">
+            {data.members.map((member) => {
+              const palette =
+                palettes.get(member.user_id) ??
+                fallbackPersonPalette(member.user_id, member.display_name, viewer.id);
+              const canRemove =
+                isOwner && member.active && member.user_id !== viewer.id && member.net_minor === 0;
+              return (
+                <li
+                  className={["list-row", !member.active ? "list-row--muted" : ""]
+                    .filter(Boolean)
+                    .join(" ")}
+                  key={member.user_id}
+                >
+                  <PersonAvatar name={member.display_name} palette={palette} size="sm" />
+                  <div className="list-row__copy">
+                    <span className="list-row__title">
+                      {member.display_name}
+                      {member.user_id === viewer.id ? " (you)" : ""}
+                    </span>
+                    <span className="list-row__meta">
+                      {member.active
+                        ? member.net_minor > 0
+                          ? "is owed in this group"
+                          : member.net_minor < 0
+                            ? "owes in this group"
+                            : "settled"
+                        : "left the group"}
+                    </span>
+                  </div>
+                  <div className="list-row__value">
+                    <Money
+                      minor={Math.abs(member.net_minor)}
+                      size="sm"
+                      tone={
+                        member.net_minor > 0
+                          ? "positive"
+                          : member.net_minor < 0
+                            ? "default"
+                            : "zero"
+                      }
+                    />
+                    {isOwner && member.active && member.user_id !== viewer.id ? (
+                      <Button
+                        variant="quiet"
+                        size="sm"
+                        onClick={() => setRemoveTarget(member)}
+                        disabled={!canRemove}
+                        title={
+                          canRemove
+                            ? `Remove ${member.display_name}`
+                            : "Settle this member's balance first"
+                        }
+                      >
+                        Remove
+                      </Button>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </SectionCard>
+
+        <SectionCard
+          title="Expenses"
+          meta={data.expenses.length === 0 ? "None yet" : `${data.expenses.length} recent`}
+          bodyClassName="card__body--flush"
+          footer={
+            <>
+              <span className="card__footer-copy">Every shared cost in this group.</span>
+              <Link className="card__link" to={`/add?groupId=${group.id}`}>
+                Add expense
+                <Icon name="chevron-right" size={15} />
+              </Link>
+            </>
+          }
+        >
+          {data.expenses.length === 0 ? (
+            <p className="history-empty">No expenses yet. Add the first one.</p>
+          ) : (
+            <ul className="list expense-list" aria-label="Group expenses">
+              {data.expenses.map((expense) => (
+                <ExpenseRow key={expense.id} expense={expense} viewerId={viewer.id} />
+              ))}
+            </ul>
+          )}
+        </SectionCard>
+
+        <SectionCard
+          title="Payment history"
+          meta={`${data.settlements.length} recorded`}
+          bodyClassName="card__body--flush"
+        >
+          <SettlementHistory
+            settlements={data.settlements}
+            viewerId={viewer.id}
+            emptyCopy="No payments recorded in this group yet."
+          />
+        </SectionCard>
+
+        <SectionCard
+          title="Activity"
+          meta={data.activity.length === 0 ? "Nothing yet" : `${data.activity.length} events`}
+          bodyClassName="card__body--flush"
+        >
+          {data.activity.length === 0 ? (
+            <p className="history-empty">Nothing has happened in this group yet.</p>
+          ) : (
+            <ul className="activity-list" aria-label="Group activity">
+              {data.activity.map((activity) => (
+                <ActivityItem
+                  key={activity.id}
+                  activity={activity}
+                  wide
+                  palette={
+                    palettes.get(activity.actor.id) ??
+                    fallbackPersonPalette(activity.actor.id, activity.actor.display_name, viewer.id)
+                  }
+                />
+              ))}
+            </ul>
+          )}
+        </SectionCard>
+      </div>
+
+      <SettleSheet
+        open={Boolean(settleContext)}
+        onOpenChange={(open) => !open && setSettleContext(null)}
+        viewer={dashboard.profile}
+        friends={dashboard.settle_counterparties}
+        presetContext={settleContext}
+      />
+
+      {addMemberOpen ? <AddMemberSheet open onOpenChange={setAddMemberOpen} data={data} /> : null}
+      {inviteOpen ? <InviteLinkSheet open onOpenChange={setInviteOpen} data={data} /> : null}
+      {settingsOpen ? (
+        <GroupSettingsSheet open onOpenChange={setSettingsOpen} data={data} isOwner={isOwner} />
+      ) : null}
+
+      <ConfirmDialog
+        open={Boolean(removeTarget)}
+        onOpenChange={(open) => !open && setRemoveTarget(null)}
+        title={`Remove ${removeTarget?.display_name ?? "this member"}?`}
+        description="They leave the group and can't see new expenses. Their old shares stay in the record."
+        confirmLabel="Remove member"
+        onConfirm={() => removeTarget && removeMutation.mutate(removeTarget.user_id)}
+        isPending={removeMutation.isPending}
+        tone="danger"
+      />
+    </>
+  );
+}

@@ -662,7 +662,9 @@ export type Database = {
     };
     Functions: {
       accept_group_invite: { Args: { p_token: string }; Returns: Json };
+      account_closure_status: { Args: Record<PropertyKey, never>; Returns: Json };
       activity_json: { Args: { p_event_id: number }; Returns: Json };
+      add_comment: { Args: { p_body: string; p_expense_id: string }; Returns: Json };
       add_friend: { Args: { p_email: string }; Returns: Json };
       add_group_member: { Args: { p_email: string; p_group_id: string }; Returns: Json };
       app_error: {
@@ -697,6 +699,17 @@ export type Database = {
         Returns: Json;
       };
       create_group_invite: { Args: { p_email?: string; p_group_id: string }; Returns: Json };
+      create_settlement: {
+        Args: {
+          p_amount_minor: number;
+          p_from_user_id: string;
+          p_group_id?: string;
+          p_note?: string;
+          p_settlement_date?: string;
+          p_to_user_id: string;
+        };
+        Returns: Json;
+      };
       dashboard_totals: {
         Args: { p_user: string };
         Returns: {
@@ -705,7 +718,9 @@ export type Database = {
           owing_minor: number;
         }[];
       };
+      delete_comment: { Args: { p_comment_id: string }; Returns: Json };
       delete_expense: { Args: { p_expense_id: string; p_version: number }; Returns: Json };
+      delete_settlement: { Args: { p_settlement_id: string }; Returns: Json };
       expense_repayments: {
         Args: { p_expense: string };
         Returns: {
@@ -721,6 +736,7 @@ export type Database = {
       get_friend: { Args: { p_user_id: string }; Returns: Json };
       get_group: { Args: { p_expense_limit?: number; p_group_id: string }; Returns: Json };
       get_join_preview: { Args: { p_token: string }; Returns: Json };
+      get_settle_options: { Args: { p_friend_id: string }; Returns: Json };
       group_net: {
         Args: { p_group: string };
         Returns: {
@@ -776,6 +792,7 @@ export type Database = {
       remove_group_member: { Args: { p_group_id: string; p_user_id: string }; Returns: Json };
       require_auth: { Args: Record<PropertyKey, never>; Returns: string };
       set_group_simplify: { Args: { p_group_id: string; p_simplify: boolean }; Returns: Json };
+      settlement_json: { Args: { p_settlement: string }; Returns: Json };
       shares_expense_with: { Args: { p_a: string; p_b: string }; Returns: boolean };
       shares_group_with: { Args: { p_a: string; p_b: string }; Returns: boolean };
       update_expense: {

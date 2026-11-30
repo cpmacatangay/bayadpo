@@ -3,12 +3,12 @@ import { fallbackPersonPalette, TILE_PALETTES, type TilePalette } from "../../ui
 import { SectionCard } from "../../ui/layout/SectionCard";
 import { Button } from "../../ui/primitives/Button";
 import { Icon } from "../../ui/primitives/Icon";
-import type { DashboardFriend, DashboardProfile } from "../dashboard/types";
+import type { DashboardCounterparty, DashboardProfile } from "../dashboard/types";
 import { SplitLine } from "./SplitLine";
 
 type SettleNextProps = {
   profile: DashboardProfile;
-  friends: DashboardFriend[];
+  friends: DashboardCounterparty[];
   palettes: Map<string, TilePalette>;
   onSettle: () => void;
 };
@@ -29,7 +29,7 @@ export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextP
   const secondary = openFriends.slice(1, 3);
   const remaining = Math.max(0, openFriends.length - 3);
 
-  function personFor(friend: DashboardFriend) {
+  function personFor(friend: DashboardCounterparty) {
     return {
       name: friend.display_name,
       palette:

@@ -80,7 +80,7 @@
 ### Authentication and application shell
 
 - [x] T036 Create the auth provider and session hooks in `src/features/auth/AuthProvider.tsx`, `src/features/auth/useSession.ts`, and `src/features/auth/authApi.ts`: email/password sign-in and sign-up, session restore, and sign-out
-- [x] T037 Create `src/features/auth/SignInPage.tsx` and `src/features/auth/SignUpPage.tsx` with field validation, pending states, and recoverable errors; Google is represented by a disabled/config-gated placeholder only
+- [x] T037 Create `src/features/auth/SignInPage.tsx` and `src/features/auth/SignUpPage.tsx` with field validation, pending states, and recoverable errors; Google sign-in is wired through Supabase OAuth and config-gated by provider credentials
 - [x] T038 Create `src/app/RequireAuth.tsx` with redirect-to-login, post-login return path, and sign-out handling
 - [x] T039 Create `src/ui/layout/AppShell.tsx`, `Sidebar.tsx`, `BottomNav.tsx`, `PageHeader.tsx`, and `SkipLink.tsx` with desktop sidebar and mobile four-tab navigation
 - [x] T040 Create form primitives in `src/ui/primitives/Button.tsx`, `Input.tsx`, `Field.tsx`, `Select.tsx`, `Checkbox.tsx`, and `Textarea.tsx` with 44-point targets and accessible error wiring
@@ -107,29 +107,29 @@
 
 ### Tests for User Story 1
 
-- [ ] T051 [P] [US1] Add SQL coverage for an equal group expense and resulting balances in `supabase/tests/us1_equal_expense.test.sql`
-- [ ] T052 [P] [US1] Add the Playwright equal-expense journey in `tests/e2e/us1-group-expense.spec.ts`: sign in as two users, open the seeded group, add the expense as Ada, verify Ada's balance immediately, and assert Ben's balance updates within 2 seconds through the live refetch policy
+- [x] T051 [P] [US1] Add SQL coverage for an equal group expense and resulting balances in `supabase/tests/us1_equal_expense.test.sql`
+- [x] T052 [P] [US1] Add the Playwright equal-expense journey in `tests/e2e/us1-group-expense.spec.ts`: sign in as two users, open the seeded group, add the expense as Ada, verify Ada's balance immediately, and assert Ben's balance updates within 2 seconds through the live refetch policy
 
 ### Implementation for User Story 1
 
-- [ ] T053 [US1] Create typed expense API wrappers and query hooks in `src/features/expenses/api.ts`, `src/features/expenses/useExpenses.ts`, and `src/features/expenses/types.ts`
+- [x] T053 [US1] Create typed expense API wrappers and query hooks in `src/features/expenses/api.ts`, `src/features/expenses/useExpenses.ts`, and `src/features/expenses/types.ts`
 - [x] T054 [US1] Create the dashboard page shell and data hook in `src/features/dashboard/useDashboard.ts` and `src/pages/DashboardPage.tsx`: greeting, group rows, friend rows, and placeholders for the balance ticket and recent activity; live totals are wired in T100 and activity in T132
-- [ ] T055 [US1] Create the group page shell and data hook in `src/features/groups/useGroup.ts` and `src/pages/GroupPage.tsx`: header, member count, tabs, and primary actions
-- [ ] T056 [US1] Create `src/features/balances/BalanceTicket.tsx` and the group balances tab in `src/pages/GroupPage.tsx`: member net list and debt rows using the `get_group` payload
-- [ ] T057 [US1] Create `src/features/expenses/ExpenseRow.tsx` and the group expenses tab: description, date, payer, total, viewer share, comment count, and cursor pagination through `list_expenses`
-- [ ] T058 [US1] Create `src/features/expenses/ExpenseDetailPage.tsx` and `useExpense.ts`: header, paid/owed breakdown, repayments, and a history placeholder
-- [ ] T059 [US1] Create `src/features/expenses/ExpenseComposerPage.tsx` with context, description (1-120), cost, date, category, and notes (0-1000) fields
-- [ ] T060 [US1] Create `src/features/expenses/PayerEditor.tsx` for single and multiple payers; require every payer to be a participant, every paid share to be `>= 0`, and `sum(paid_share_minor) = cost_minor`
-- [ ] T061 [US1] Create `src/features/expenses/ParticipantPicker.tsx`: active group members for a group expense or friends for a direct expense, at least 2 and at most 20, no duplicates, payer included
-- [ ] T062 [US1] Create `src/features/expenses/SplitPreview.tsx` for equal shares: show each person's paid, owed, and net amounts, plus the deterministic remainder order
+- [x] T055 [US1] Create the group page shell and data hook in `src/features/groups/useGroup.ts` and `src/pages/GroupPage.tsx`: header, member count, tabs, and primary actions
+- [x] T056 [US1] Create `src/features/balances/BalanceTicket.tsx` and the group balances tab in `src/pages/GroupPage.tsx`: member net list and debt rows using the `get_group` payload
+- [x] T057 [US1] Create `src/features/expenses/ExpenseRow.tsx` and the group expenses tab: description, date, payer, total, viewer share, comment count, and cursor pagination through `list_expenses`
+- [x] T058 [US1] Create `src/features/expenses/ExpenseDetailPage.tsx` and `useExpense.ts`: header, paid/owed breakdown, repayments, and a history placeholder
+- [x] T059 [US1] Create `src/features/expenses/ExpenseComposerPage.tsx` with context, description (1-120), cost, date, category, and notes (0-1000) fields
+- [x] T060 [US1] Create `src/features/expenses/PayerEditor.tsx` for single and multiple payers; require every payer to be a participant, every paid share to be `>= 0`, and `sum(paid_share_minor) = cost_minor`
+- [x] T061 [US1] Create `src/features/expenses/ParticipantPicker.tsx`: active group members for a group expense or friends for a direct expense, at least 2 and at most 20, no duplicates, payer included
+- [x] T062 [US1] Create `src/features/expenses/SplitPreview.tsx` for equal shares: show each person's paid, owed, and net amounts, plus the deterministic remainder order
 - [x] T063 [US1] Wire `create_expense` with `split_method = 'equal'` in `src/features/expenses/api.ts`; invalidate `dashboard`, `group`, `expenses`, affected `friend`, and `activity` for the saver, and apply `liveQueryOptions` so other participants refresh within 2 seconds
-- [ ] T064 [US1] Wire edit and soft delete with version checks in `src/features/expenses/api.ts` and `ExpenseDetailPage.tsx`; group expenses are editable by any active member, non-group expenses by the creator or a payer
-- [ ] T065 [US1] Add the stale-version dialog and reload flow in `src/features/expenses/StaleVersionDialog.tsx`
-- [ ] T066 [US1] Wire routes `/`, `/groups/:groupId`, `/expenses/:expenseId`, and `/add` in `src/app/routes.tsx`; the composer is a full-screen page on phone and a centered dialog on desktop
-- [ ] T067 [US1] Add loading, empty, error, and offline states to `src/pages/DashboardPage.tsx`, `src/pages/GroupPage.tsx`, `src/features/expenses/ExpenseDetailPage.tsx`, and `src/features/expenses/ExpenseComposerPage.tsx`
-- [ ] T068 [US1] Add the equal-expense seed records and a local demo path in `scripts/seed-demo.mjs` for the three-person ₱100 scenario
-- [ ] T069 [US1] Verify mobile layout at 360px and 390px for the dashboard, group, composer, and expense detail; record results in `docs/qa/us1-responsive.md` and fix clipping, bottom-nav overlap, and sticky-save issues
-- [ ] T070 [US1] Run quickstart scenario 1 end to end and record any fixes in `specs/001-bayadpo-core/quickstart.md`
+- [x] T064 [US1] Wire edit and soft delete with version checks in `src/features/expenses/api.ts` and `ExpenseDetailPage.tsx`; group expenses are editable by any active member, non-group expenses by the creator or a payer
+- [x] T065 [US1] Add the stale-version dialog and reload flow in `src/features/expenses/StaleVersionDialog.tsx`
+- [x] T066 [US1] Wire routes `/`, `/groups/:groupId`, `/expenses/:expenseId`, and `/add` in `src/app/routes.tsx`; the composer is a full-screen page on phone and a centered dialog on desktop
+- [x] T067 [US1] Add loading, empty, error, and offline states to `src/pages/DashboardPage.tsx`, `src/pages/GroupPage.tsx`, `src/features/expenses/ExpenseDetailPage.tsx`, and `src/features/expenses/ExpenseComposerPage.tsx`
+- [x] T068 [US1] Add the equal-expense seed records and a local demo path in `scripts/seed-demo.mjs` for the three-person ₱100 scenario
+- [x] T069 [US1] Verify mobile layout at 360px and 390px for the dashboard, group, composer, and expense detail; record results in `docs/qa/us1-responsive.md` and fix clipping, bottom-nav overlap, and sticky-save issues
+- [x] T070 [US1] Run quickstart scenario 1 end to end and record any fixes in `specs/001-bayadpo-core/quickstart.md`
 
 **Checkpoint**: User Story 1 works independently with seeded friends and a group, and both users see matching balances.
 
@@ -143,24 +143,24 @@
 
 ### Tests for User Story 2
 
-- [ ] T071 [P] [US2] Add unit tests for exact, percentage, and share allocation in `src/domain/money/splitExact.test.ts`, `splitPercent.test.ts`, and `splitShares.test.ts`
-- [ ] T072 [P] [US2] Add SQL coverage for all split methods and invalid totals in `supabase/tests/us2_split_methods.test.sql`
-- [ ] T073 [P] [US2] Add the Playwright split-modes journey in `tests/e2e/us2-split-modes.spec.ts`: exact, percentage, share, mismatch, and save
+- [x] T071 [P] [US2] Add unit tests for exact, percentage, and share allocation in `src/domain/money/splitExact.test.ts`, `splitPercent.test.ts`, and `splitShares.test.ts`
+- [x] T072 [P] [US2] Add SQL coverage for all split methods and invalid totals in `supabase/tests/us2_split_methods.test.sql`
+- [x] T073 [P] [US2] Add the Playwright split-modes journey in `tests/e2e/us2-split-modes.spec.ts`: exact, percentage, share, mismatch, and save
 
 ### Implementation for User Story 2
 
-- [ ] T074 [US2] Implement `src/domain/money/splitExact.ts`: owed amounts must sum exactly to the cost; return field-level differences
-- [ ] T075 [US2] Implement `src/domain/money/splitPercent.ts`: integer basis points 0-10000, sum exactly 10000, proportional floor allocation, largest-remainder distribution
-- [ ] T076 [US2] Implement `src/domain/money/splitShares.ts`: positive integer weights, proportional floor allocation, largest-remainder distribution
-- [ ] T077 [US2] Extend `create_expense` in `supabase/migrations/0009_rpcs.sql` to validate and compute exact, percentage, and share splits; reject zero shares, percentages not summing to 10000, and exact amounts not summing to the cost
-- [ ] T078 [US2] Extend `update_expense` in `supabase/migrations/0009_rpcs.sql` with the same split-method validation and preserve `group_id`/`currency_code`
-- [ ] T079 [US2] Create `src/features/expenses/SplitTabs.tsx` with Equal, Exact amounts, Percentages, and Shares; persist the selected method in the composer state
-- [ ] T080 [US2] Create `src/features/expenses/ExactSplitEditor.tsx`: per-person owed amounts, remaining difference, and inline error copy
-- [ ] T081 [US2] Create `src/features/expenses/PercentSplitEditor.tsx`: display two decimals, store integer basis points, show remaining percentage
-- [ ] T082 [US2] Create `src/features/expenses/SharesSplitEditor.tsx`: positive integer weights and per-person computed amounts
-- [ ] T083 [US2] Extend `SplitPreview.tsx` to show paid/owed/net for every method and name the remaining amount or percentage when totals do not match
-- [ ] T084 [US2] Render the stored `split_value` and method-specific breakdown in `ExpenseDetailPage.tsx`
-- [ ] T085 [US2] Verify mobile and validation behavior for all four split editors in `src/features/expenses/`; fix keyboard, numeric input, and focus issues
+- [x] T074 [US2] Implement `src/domain/money/splitExact.ts`: owed amounts must sum exactly to the cost; return field-level differences
+- [x] T075 [US2] Implement `src/domain/money/splitPercent.ts`: integer basis points 0-10000, sum exactly 10000, proportional floor allocation, largest-remainder distribution
+- [x] T076 [US2] Implement `src/domain/money/splitShares.ts`: positive integer weights, proportional floor allocation, largest-remainder distribution
+- [x] T077 [US2] Extend `create_expense` in `supabase/migrations/0009_rpcs.sql` to validate and compute exact, percentage, and share splits; reject zero shares, percentages not summing to 10000, and exact amounts not summing to the cost
+- [x] T078 [US2] Extend `update_expense` in `supabase/migrations/0009_rpcs.sql` with the same split-method validation and preserve `group_id`/`currency_code`
+- [x] T079 [US2] Create `src/features/expenses/SplitTabs.tsx` with Equal, Exact amounts, Percentages, and Shares; persist the selected method in the composer state
+- [x] T080 [US2] Create `src/features/expenses/ExactSplitEditor.tsx`: per-person owed amounts, remaining difference, and inline error copy
+- [x] T081 [US2] Create `src/features/expenses/PercentSplitEditor.tsx`: display two decimals, store integer basis points, show remaining percentage
+- [x] T082 [US2] Create `src/features/expenses/SharesSplitEditor.tsx`: positive integer weights and per-person computed amounts
+- [x] T083 [US2] Extend `SplitPreview.tsx` to show paid/owed/net for every method and name the remaining amount or percentage when totals do not match
+- [x] T084 [US2] Render the stored `split_value` and method-specific breakdown in `ExpenseDetailPage.tsx`
+- [x] T085 [US2] Verify mobile and validation behavior for all four split editors in `src/features/expenses/`; fix keyboard, numeric input, and focus issues
 
 **Checkpoint**: All four split methods save authoritative amounts and render correctly.
 
@@ -174,28 +174,28 @@
 
 ### Tests for User Story 3
 
-- [ ] T086 [P] [US3] Add SQL coverage for original debts, simplified debts, settlements, overpayment rejection, and settlement undo in `supabase/tests/us3_balances.test.sql`
-- [ ] T087 [P] [US3] Add unit scenarios for debtor/creditor matching and direction reversal in `src/domain/balances/simplifyDebts.test.ts`
-- [ ] T088 [P] [US3] Add the Playwright settle-up journey in `tests/e2e/us3-settle.spec.ts`: open a debt, settle the full amount, verify zero, undo, verify restoration
+- [x] T086 [P] [US3] Add SQL coverage for original debts, simplified debts, settlements, overpayment rejection, and settlement undo in `supabase/tests/us3_balances.test.sql`
+- [x] T087 [P] [US3] Add unit scenarios for debtor/creditor matching and direction reversal in `src/domain/balances/simplifyDebts.test.ts`
+- [x] T088 [P] [US3] Add the Playwright settle-up journey in `tests/e2e/us3-settle.spec.ts`: open a debt, settle the full amount, verify zero, undo, verify restoration
 
 ### Implementation for User Story 3
 
-- [ ] T089 [US3] Implement `create_settlement` in `supabase/migrations/0009_rpcs.sql`: one party must be the caller; group context requires active membership; direct context requires friendship; amount must not exceed the context balance; use the sorted-pair advisory lock
-- [ ] T090 [US3] Implement `delete_settlement` in `supabase/migrations/0009_rpcs.sql`: either party may undo; soft delete; write `settlement_deleted`; restore the balance
-- [ ] T091 [US3] Verify the full `get_group` payload from T027 in `supabase/migrations/0009_rpcs.sql` against `contracts/api.md`; add any missing balance or member fields and cover the group balance view
-- [ ] T092 [US3] Verify the full `get_dashboard` payload from T027 in `supabase/migrations/0009_rpcs.sql`; add any missing totals and confirm group and friend rows are not double-counted
-- [ ] T093 [US3] Implement `get_friend` in `supabase/migrations/0009_rpcs.sql` with `friend.net_minor`, `direct_net_minor`, per-group balances, shared expenses, and activity
-- [ ] T094 [US3] Create `src/features/balances/DebtRow.tsx` with direction, counterparty, amount, and a Settle action
-- [ ] T095 [US3] Create `src/features/balances/SimplifyToggle.tsx`: local view switch for every member; saved default is owner-controlled
-- [ ] T096 [US3] Create `src/features/settlements/SettleSheet.tsx`: context, direction, counterparty, prefilled full amount, date, note, and the "does not move money" copy
-- [ ] T097 [US3] Wire settlement create/delete mutations in `src/features/settlements/api.ts`; invalidate `dashboard`, `group`/`friend`, `activity`, and `expenses`, and apply `liveQueryOptions` so the other party sees the updated balance within 2 seconds
-- [ ] T098 [US3] Create settlement history and undo UI in `src/features/settlements/SettlementHistory.tsx` and the activity feed
-- [ ] T099 [US3] Create `src/pages/FriendsPage.tsx` and `src/pages/FriendDetailPage.tsx` with total net, per-group breakdown, direct balance, and per-context Settle actions
+- [x] T089 [US3] Implement `create_settlement` in `supabase/migrations/0009_rpcs.sql`: one party must be the caller; group context requires active membership; direct context requires friendship; amount must not exceed the context balance; use the sorted-pair advisory lock
+- [x] T090 [US3] Implement `delete_settlement` in `supabase/migrations/0009_rpcs.sql`: either party may undo; soft delete; write `settlement_deleted`; restore the balance
+- [x] T091 [US3] Verify the full `get_group` payload from T027 in `supabase/migrations/0009_rpcs.sql` against `contracts/api.md`; add any missing balance or member fields and cover the group balance view
+- [x] T092 [US3] Verify the full `get_dashboard` payload from T027 in `supabase/migrations/0009_rpcs.sql`; add any missing totals and confirm group and friend rows are not double-counted
+- [x] T093 [US3] Implement `get_friend` in `supabase/migrations/0009_rpcs.sql` with `friend.net_minor`, `direct_net_minor`, per-group balances, shared expenses, and activity
+- [x] T094 [US3] Create `src/features/balances/DebtRow.tsx` with direction, counterparty, amount, and a Settle action
+- [x] T095 [US3] Create `src/features/balances/SimplifyToggle.tsx`: local view switch for every member; saved default is owner-controlled
+- [x] T096 [US3] Create `src/features/settlements/SettleSheet.tsx`: context, direction, counterparty, prefilled full amount, date, note, and the "does not move money" copy
+- [x] T097 [US3] Wire settlement create/delete mutations in `src/features/settlements/api.ts`; invalidate `dashboard`, `group`/`friend`, `activity`, and `expenses`, and apply `liveQueryOptions` so the other party sees the updated balance within 2 seconds
+- [x] T098 [US3] Create settlement history and undo UI in `src/features/settlements/SettlementHistory.tsx` and the activity feed
+- [x] T099 [US3] Create `src/pages/FriendsPage.tsx` and `src/pages/FriendDetailPage.tsx` with total net, per-group breakdown, direct balance, and per-context Settle actions
 - [x] T100 [US3] Wire dashboard totals, active debts, and group net rows in `src/pages/DashboardPage.tsx` using `liveQueryOptions` so the dashboard refreshes within 2 seconds
-- [ ] T101 [US3] Add named validation errors for zero amounts, overpayment, wrong direction, and a settlement against a zero balance in `src/features/settlements/errors.ts`
-- [ ] T102 [US3] Verify balance and settle layouts at 390px and 1440px; record results in `docs/qa/us3-responsive.md` and fix long amounts, debt-row wrapping, and sheet height
-- [ ] T103 [US3] Run quickstart scenarios 3 and 4 (settle and simplify) and record fixes in `quickstart.md`
-- [ ] T104 [US3] Add `EXPLAIN ANALYZE` checks for the group and dashboard balance functions in `supabase/tests/balances.test.sql` and add missing indexes
+- [x] T101 [US3] Add named validation errors for zero amounts, overpayment, wrong direction, and a settlement against a zero balance in `src/features/settlements/errors.ts`
+- [x] T102 [US3] Verify balance and settle layouts at 390px and 1440px; record results in `docs/qa/us3-responsive.md` and fix long amounts, debt-row wrapping, and sheet height
+- [x] T103 [US3] Run quickstart scenarios 3 and 4 (settle and simplify) and record fixes in `quickstart.md`
+- [x] T104 [US3] Add `EXPLAIN ANALYZE` checks for the group and dashboard balance functions in `supabase/tests/balances.test.sql` and add missing indexes
 
 **Checkpoint**: Balances match the expense data, simplified debts settle to zero, and settlements are reversible.
 
@@ -209,27 +209,27 @@
 
 ### Tests for User Story 4
 
-- [ ] T105 [P] [US4] Add SQL coverage for friends, group creation, member limits, invite expiry/rotation, targeted-email invites, removal guards, and direct non-group expense visibility in `supabase/tests/us4_social.test.sql`
-- [ ] T106 [P] [US4] Add the Playwright invite/join journey in `tests/e2e/us4-invite.spec.ts`: create, invite, sign in as the second user, join, verify access, create a direct friend expense, and verify a third user cannot see it
+- [x] T105 [P] [US4] Add SQL coverage for friends, group creation, member limits, invite expiry/rotation, targeted-email invites, removal guards, and direct non-group expense visibility in `supabase/tests/us4_social.test.sql`
+- [x] T106 [P] [US4] Add the Playwright invite/join journey in `tests/e2e/us4-invite.spec.ts`: create, invite, sign in as the second user, join, verify access, create a direct friend expense, and verify a third user cannot see it
 
 ### Implementation for User Story 4
 
-- [ ] T107 [US4] Create friends API wrappers and hooks in `src/features/friends/api.ts`, `useFriends.ts`, and `types.ts`
-- [ ] T108 [US4] Create `src/pages/FriendsPage.tsx` rows and `src/features/friends/FriendRow.tsx`: name, net direction, shared group count, and detail link
-- [ ] T109 [US4] Create `src/features/friends/AddFriendSheet.tsx`: existing-account email only, self/duplicate errors, and a clear "No BayadPo account uses this email yet" error that exposes no group or expense data
-- [ ] T110 [US4] Add the remove-friend guard and confirmation in `src/features/friends/RemoveFriendDialog.tsx`; block a non-zero pairwise net
-- [ ] T111 [US4] Create `src/features/groups/CreateGroupPage.tsx`: name (1-80), type, simplify default, optional existing-account member emails
-- [ ] T112 [US4] Create `src/features/groups/GroupSettingsSheet.tsx`: owner-only name, type, simplify default, and archive
-- [ ] T113 [US4] Create `src/features/groups/MemberList.tsx` and add-member sheet: existing accounts only, 20-active-member limit, rejoin a removed member
-- [ ] T114 [US4] Add owner-only remove-member flow in `src/features/groups/RemoveMemberDialog.tsx`; block non-zero balance and self-removal
-- [ ] T115 [US4] Create `src/features/groups/InviteLinkSheet.tsx`: generate, copy, expiry display, rotate, and revoke-old-link behavior
-- [ ] T116 [US4] Create `src/pages/JoinGroupPage.tsx` and `src/features/groups/useJoinPreview.ts`: public limited preview, sign-in gate, accept, already-member state, expired/revoked state
-- [ ] T117 [US4] Wire `accept_group_invite` in `src/features/groups/api.ts` and redirect to the joined group
-- [ ] T118 [US4] Wire archive in `src/features/groups/api.ts` and hide archived groups from active lists
-- [ ] T119 [US4] Add dashboard create-group and add-friend actions plus empty states for no friends and no groups in `src/pages/DashboardPage.tsx`
-- [ ] T120 [US4] Add named errors for duplicate friend/member, expired invite, full group, and non-account email; assert that account-lookup errors expose no group, expense, settlement, comment, or activity data
-- [ ] T121 [US4] Verify social screens at 360px and 1440px and run quickstart scenario 5 (access/invite)
-- [ ] T122 [US4] Update `scripts/seed-demo.mjs` with a second group and an active invite for local testing
+- [x] T107 [US4] Create friends API wrappers and hooks in `src/features/friends/api.ts`, `useFriends.ts`, and `types.ts`
+- [x] T108 [US4] Create `src/pages/FriendsPage.tsx` rows and `src/features/friends/FriendRow.tsx`: name, net direction, shared group count, and detail link
+- [x] T109 [US4] Create `src/features/friends/AddFriendSheet.tsx`: existing-account email only, self/duplicate errors, and a clear "No BayadPo account uses this email yet" error that exposes no group or expense data
+- [x] T110 [US4] Add the remove-friend guard and confirmation in `src/features/friends/RemoveFriendDialog.tsx`; block a non-zero pairwise net
+- [x] T111 [US4] Create `src/features/groups/CreateGroupPage.tsx`: name (1-80), type, simplify default, optional existing-account member emails
+- [x] T112 [US4] Create `src/features/groups/GroupSettingsSheet.tsx`: owner-only name, type, simplify default, and archive
+- [x] T113 [US4] Create `src/features/groups/MemberList.tsx` and add-member sheet: existing accounts only, 20-active-member limit, rejoin a removed member
+- [x] T114 [US4] Add owner-only remove-member flow in `src/features/groups/RemoveMemberDialog.tsx`; block non-zero balance and self-removal
+- [x] T115 [US4] Create `src/features/groups/InviteLinkSheet.tsx`: generate, copy, expiry display, rotate, and revoke-old-link behavior
+- [x] T116 [US4] Create `src/pages/JoinGroupPage.tsx` and `src/features/groups/useJoinPreview.ts`: public limited preview, sign-in gate, accept, already-member state, expired/revoked state
+- [x] T117 [US4] Wire `accept_group_invite` in `src/features/groups/api.ts` and redirect to the joined group
+- [x] T118 [US4] Wire archive in `src/features/groups/api.ts` and hide archived groups from active lists
+- [x] T119 [US4] Add dashboard create-group and add-friend actions plus empty states for no friends and no groups in `src/pages/DashboardPage.tsx`
+- [x] T120 [US4] Add named errors for duplicate friend/member, expired invite, full group, and non-account email; assert that account-lookup errors expose no group, expense, settlement, comment, or activity data
+- [x] T121 [US4] Verify social screens at 360px and 1440px and run quickstart scenario 5 (access/invite)
+- [x] T122 [US4] Update `scripts/seed-demo.mjs` with a second group and an active invite for local testing
 
 **Checkpoint**: Friends, groups, members, archive, and invite links work; an outsider still cannot read group data.
 
@@ -243,21 +243,21 @@
 
 ### Tests for User Story 5
 
-- [ ] T123 [P] [US5] Add SQL coverage for activity visibility, comment access, author-only delete, and deleted-expense events in `supabase/tests/us5_activity.test.sql`
-- [ ] T124 [P] [US5] Add the Playwright activity/comment journey in `tests/e2e/us5-activity.spec.ts`
+- [x] T123 [P] [US5] Add SQL coverage for activity visibility, comment access, author-only delete, and deleted-expense events in `supabase/tests/us5_activity.test.sql`
+- [x] T124 [P] [US5] Add the Playwright activity/comment journey in `tests/e2e/us5-activity.spec.ts`
 
 ### Implementation for User Story 5
 
-- [ ] T125 [US5] Audit every mutation RPC in `supabase/migrations/0009_rpcs.sql`; ensure each writes exactly one activity event with actor, type, and a before/after summary
-- [ ] T126 [US5] Implement `list_activity` in `supabase/migrations/0009_rpcs.sql` with cursor pagination, group filter, and per-event access filtering
-- [ ] T127 [US5] Implement `add_comment` and `delete_comment` in `supabase/migrations/0009_rpcs.sql` with 1-1000 character bodies and author-only delete
-- [ ] T128 [US5] Create the activity API and hooks in `src/features/activity/api.ts`, `useActivity.ts`, and `types.ts`
-- [ ] T129 [US5] Create `src/pages/ActivityPage.tsx` and `src/features/activity/ActivityItem.tsx`: reverse chronological feed, filters, relative time, and links
-- [ ] T130 [US5] Add the group Activity tab in `src/pages/GroupPage.tsx`
-- [ ] T131 [US5] Create `src/features/expenses/ExpenseHistory.tsx` and the comments thread in `src/features/comments/CommentThread.tsx` and `CommentComposer.tsx`
-- [ ] T132 [US5] Wire dashboard recent activity to `list_activity` and show the five newest events in `src/pages/DashboardPage.tsx`
-- [ ] T133 [US5] Add deleted-expense and undone-settlement states to `src/features/activity/ActivityItem.tsx` and `src/features/expenses/ExpenseHistory.tsx`
-- [ ] T134 [US5] Add empty, loading, and error states for activity and comments; run quickstart scenario 6 (edit/delete history)
+- [x] T125 [US5] Audit every mutation RPC in `supabase/migrations/0009_rpcs.sql`; ensure each writes exactly one activity event with actor, type, and a before/after summary
+- [x] T126 [US5] Implement `list_activity` in `supabase/migrations/0009_rpcs.sql` with cursor pagination, group filter, and per-event access filtering
+- [x] T127 [US5] Implement `add_comment` and `delete_comment` in `supabase/migrations/0009_rpcs.sql` with 1-1000 character bodies and author-only delete
+- [x] T128 [US5] Create the activity API and hooks in `src/features/activity/api.ts`, `useActivity.ts`, and `types.ts`
+- [x] T129 [US5] Create `src/pages/ActivityPage.tsx` and `src/features/activity/ActivityItem.tsx`: reverse chronological feed, filters, relative time, and links
+- [x] T130 [US5] Add the group Activity tab in `src/pages/GroupPage.tsx`
+- [x] T131 [US5] Create `src/features/expenses/ExpenseHistory.tsx` and the comments thread in `src/features/comments/CommentThread.tsx` and `CommentComposer.tsx`
+- [x] T132 [US5] Wire dashboard recent activity to `list_activity` and show the five newest events in `src/pages/DashboardPage.tsx`
+- [x] T133 [US5] Add deleted-expense and undone-settlement states to `src/features/activity/ActivityItem.tsx` and `src/features/expenses/ExpenseHistory.tsx`
+- [x] T134 [US5] Add empty, loading, and error states for activity and comments; run quickstart scenario 6 (edit/delete history)
 
 **Checkpoint**: Activity and comments are visible only to authorized people and tell a consistent story.
 
@@ -271,16 +271,16 @@
 
 ### Tests for User Story 6
 
-- [ ] T135 [P] [US6] Add SQL coverage for profile updates, closed profiles, account-closure balance gate, and owner-of-active-group gate in `supabase/tests/us6_profile.test.sql`
-- [ ] T136 [P] [US6] Add the Playwright settings journey in `tests/e2e/us6-settings.spec.ts`
+- [x] T135 [P] [US6] Add SQL coverage for profile updates, closed profiles, account-closure balance gate, and owner-of-active-group gate in `supabase/tests/us6_profile.test.sql`
+- [x] T136 [P] [US6] Add the Playwright settings journey in `tests/e2e/us6-settings.spec.ts`
 
 ### Implementation for User Story 6
 
-- [ ] T137 [US6] Create profile API and hooks in `src/features/profile/api.ts` and `useProfile.ts`; implement `update_profile` with display name 1-50 chars
-- [ ] T138 [US6] Create `src/pages/SettingsPage.tsx` with profile form, read-only email, PHP currency note, and sign-out
-- [ ] T139 [US6] Add the owner-only simplify default control in `src/features/groups/GroupSettingsSheet.tsx`, including the local view switch behavior
-- [ ] T140 [US6] Create `src/features/profile/CloseAccountSheet.tsx`: explain the balance and group-owner gates; call the Edge Function; sign out on success
-- [ ] T141 [US6] Create `supabase/functions/delete-account/index.ts`: verify JWT, compute net, block a non-zero balance or ownership of an active group with other members, anonymize to `Former member`, remove friendships and active memberships, archive solo groups, ban the auth user, return success
+- [x] T137 [US6] Create profile API and hooks in `src/features/profile/api.ts` and `useProfile.ts`; implement `update_profile` with display name 1-50 chars
+- [x] T138 [US6] Create `src/pages/SettingsPage.tsx` with profile form, read-only email, PHP currency note, and sign-out
+- [x] T139 [US6] Add the owner-only simplify default control in `src/features/groups/GroupSettingsSheet.tsx`, including the local view switch behavior
+- [x] T140 [US6] Create `src/features/profile/CloseAccountSheet.tsx`: explain the balance and group-owner gates; call the Edge Function; sign out on success
+- [x] T141 [US6] Create `supabase/functions/delete-account/index.ts`: verify JWT, compute net, block a non-zero balance or ownership of an active group with other members, anonymize to `Former member`, remove friendships and active memberships, archive solo groups, ban the auth user, return success
 - [ ] T142 [US6] Verify settings at 360px and 1440px; run quickstart scenario 7 (account closure) and update `quickstart.md`
 
 **Checkpoint**: Profile and group preferences persist; account closure cannot orphan a balance or a group.
@@ -291,7 +291,7 @@
 
 **Purpose**: Grant execute after every RPC exists, without forward-reference failures.
 
-- [ ] T143 Create `supabase/migrations/0010_grants.sql`: grant execute on every public RPC to `authenticated`; confirm `get_join_preview(text)` is executable by `anon`; verify `search_path` on every security-definer function; do not grant table writes. After all RPCs exist, regenerate `src/lib/database.types.ts` with `npx supabase gen types typescript --local`
+- [x] T143 Create `supabase/migrations/0010_grants.sql`: grant execute on every public RPC to `authenticated`; confirm `get_join_preview(text)` is executable by `anon`; verify `search_path` on every security-definer function; do not grant table writes. After all RPCs exist, regenerate `src/lib/database.types.ts` with `npx supabase gen types typescript --local`
 
 **Checkpoint**: Every RPC is executable by the intended role, and no table write is granted.
 
@@ -301,20 +301,20 @@
 
 **Purpose**: Harden the product across every story.
 
-- [ ] T144 [P] Run the responsive audit at 360, 390, 412, 430, and 1440 widths for every primary screen; record results in `docs/qa/responsive-audit.md` and fix overflow, clipping, and touch targets
-- [ ] T145 [P] Run the accessibility audit and record results in `docs/qa/accessibility-audit.md`: keyboard order, focus trapping/restore, labels, contrast, reduced motion, and debt direction without color
+- [x] T144 [P] Run the responsive audit at 360, 390, 412, 430, and 1440 widths for every primary screen; record results in `docs/qa/responsive-audit.md` and fix overflow, clipping, and touch targets
+- [x] T145 [P] Run the accessibility audit and record results in `docs/qa/accessibility-audit.md`: keyboard order, focus trapping/restore, labels, contrast, reduced motion, and debt direction without color
 - [ ] T146 [P] Run the performance review and record results in `docs/qa/performance-review.md`: bundle size, route lazy-loading, query waterfalls, `EXPLAIN ANALYZE` for dashboard/group/friend balance queries, and a repeatable p95 measurement for SC-004 using a seeded 20-member, 500-expense group
-- [ ] T147 [P] Run the security review and record results in `docs/qa/security-review.md`: RLS matrix, revoked writes, function `search_path`, invite token hashing/expiry, service-role isolation, and unauthorized existence leaks
-- [ ] T148 [P] Audit loading, empty, error, offline, stale-version, deleted, and permission-denied states across every screen and record results in `docs/qa/states-audit.md`
-- [ ] T149 [P] Add the CI workflow in `.github/workflows/ci.yml`: typecheck, lint, unit tests, build, pgTAP, and Playwright
-- [ ] T150 [P] Finalize `docs/rea/capture-index.md` and `docs/rea/parity-notes.md` from the completed `research-plan.md` R1-R6; include only redacted evidence and keep credentials, cookies, tokens, and personal data out of the repository
-- [ ] T151 [P] Add the optional PWA manifest and install shell in `public/manifest.webmanifest`, `public/icons/`, and `src/features/pwa/InstallSection.tsx`
-- [ ] T152 Update `README.md` with architecture, run/test commands, demo accounts, local Supabase, and the BayadPo cloud-project separation note
-- [ ] T153 Run all eight quickstart scenarios in `specs/001-bayadpo-core/quickstart.md`; record expected results and any known gaps
-- [ ] T154 Run `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build`, `npm run test:e2e`, and `npx supabase test db` from `package.json`; fix every failure
-- [ ] T155 Do a final two-user manual pass and record results in `docs/qa/final-pass.md`: create group, invite, equal expense, unequal expense, simplify, settle, undo, edit, delete, activity, comment, settings
-- [ ] T156 Do the final design and scope review and record results in `docs/qa/design-review.md`: original BayadPo identity, no Splitwise assets or copy, consistent type/spacing/color, no generic-kit feel, and no deferred receipts/recurring/search/export/notification/payment/native screens, routes, or dependencies
-- [ ] T157 Commit the MVP with a clean working tree and a short release note in `README.md`
+- [x] T147 [P] Run the security review and record results in `docs/qa/security-review.md`: RLS matrix, revoked writes, function `search_path`, invite token hashing/expiry, service-role isolation, and unauthorized existence leaks
+- [x] T148 [P] Audit loading, empty, error, offline, stale-version, deleted, and permission-denied states across every screen and record results in `docs/qa/states-audit.md`
+- [x] T149 [P] Add the CI workflow in `.github/workflows/ci.yml`: typecheck, lint, unit tests, build, pgTAP, and Playwright
+- [x] T150 [P] Finalize `docs/rea/capture-index.md` and `docs/rea/parity-notes.md` from the completed `research-plan.md` R1-R6; include only redacted evidence and keep credentials, cookies, tokens, and personal data out of the repository
+- [x] T151 [P] Add the optional PWA manifest and install shell in `public/manifest.webmanifest`, `public/icons/`, and `src/features/pwa/InstallSection.tsx`
+- [x] T152 Update `README.md` with architecture, run/test commands, demo accounts, local Supabase, and the BayadPo cloud-project separation note
+- [x] T153 Run all eight quickstart scenarios in `specs/001-bayadpo-core/quickstart.md`; record expected results and any known gaps
+- [x] T154 Run `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build`, `npm run test:e2e`, and `npx supabase test db` from `package.json`; fix every failure
+- [x] T155 Do a final two-user manual pass and record results in `docs/qa/final-pass.md`: create group, invite, equal expense, unequal expense, simplify, settle, undo, edit, delete, activity, comment, settings
+- [x] T156 Do the final design and scope review and record results in `docs/qa/design-review.md`: original BayadPo identity, no Splitwise assets or copy, consistent type/spacing/color, no generic-kit feel, and no deferred receipts/recurring/search/export/notification/payment/native screens, routes, or dependencies
+- [x] T157 Commit the MVP with a clean working tree and a short release note in `README.md`
 
 ---
 
@@ -439,6 +439,6 @@ Task: "Create SettleSheet in src/features/settlements/SettleSheet.tsx"
 - [P] tasks touch different files and have no dependency on an incomplete task.
 - Every story phase ends with a checkpoint that can be demonstrated independently.
 - Tests are required by the constitution; do not mark a money, permission, or balance task done without them.
-- Google OAuth is explicitly deferred. Leave a config-gated placeholder in the UI and do not let Google block the MVP.
+- Google OAuth is wired through Supabase and is config-gated by provider credentials. Apple sign-in remains deferred.
 - Keep the BayadPo visual identity original; do not copy Splitwise assets, copy, or trade dress.
 - Never point BayadPo migrations at Salo's Supabase project.

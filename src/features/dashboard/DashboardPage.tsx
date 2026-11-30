@@ -5,6 +5,7 @@ import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { buildPersonPalettes, fallbackPersonPalette, type PersonRef } from "../../ui/people";
 import { PageHeader } from "../../ui/layout/PageHeader";
 import { SectionCard } from "../../ui/layout/SectionCard";
+import { Button } from "../../ui/primitives/Button";
 import { EmptyState, ErrorState } from "../../ui/primitives/Feedback";
 import { Icon } from "../../ui/primitives/Icon";
 import { useToast } from "../../ui/primitives/toastContext";
@@ -14,7 +15,7 @@ import { SettleNext } from "../balances/SettleNext";
 import { useSession } from "../auth/useSession";
 import { FriendRow } from "../friends/FriendRow";
 import { GroupRow } from "../groups/GroupRow";
-import { DashboardActionDialog } from "./DashboardActionDialog";
+import { SettleSheet } from "../settlements/SettleSheet";
 import { DashboardSkeleton } from "./DashboardSkeleton";
 import { useDashboard } from "./useDashboard";
 
@@ -24,7 +25,7 @@ export function DashboardPage() {
   const { signOut } = useSession();
   const { toast } = useToast();
   const navigate = useNavigate();
-  const [dialog, setDialog] = useState<"settle" | null>(null);
+  const [settleOpen, setSettleOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -63,6 +64,10 @@ export function DashboardPage() {
   const people: PersonRef[] = [
     viewer,
     ...data.friends.map((friend) => ({ id: friend.user_id, display_name: friend.display_name })),
+    ...data.settle_counterparties.map((person) => ({
+      id: person.user_id,
+      display_name: person.display_name
+    })),
     ...data.recent_activity.map((activity) => activity.actor)
   ];
   const palettes = buildPersonPalettes(people, viewer.id);
@@ -116,7 +121,7 @@ export function DashboardPage() {
         <div className="dashboard__hero">
           <BalanceTicket
             totals={data.totals}
-            friends={data.friends}
+            friends={data.settle_counterparties}
             groupCount={data.groups.length}
             onAddExpense={() =>
               navigate(data.groups[0] ? `/add?groupId=${data.groups[0].id}` : "/add")
@@ -125,9 +130,9 @@ export function DashboardPage() {
 
           <SettleNext
             profile={data.profile}
-            friends={data.friends}
+            friends={data.settle_counterparties}
             palettes={palettes}
-            onSettle={() => setDialog("settle")}
+            onSettle={() => setSettleOpen(true)}
           />
         </div>
 
@@ -144,6 +149,11 @@ export function DashboardPage() {
                 <EmptyState
                   title="No groups yet."
                   description="When you join or create a group, its shared tab will show here."
+                  action={
+                    <Button asChild>
+                      <Link to="/groups/new">Create a group</Link>
+                    </Button>
+                  }
                 />
               ) : (
                 <ul className="list" aria-label="Your groups">
@@ -239,7 +249,12 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <DashboardActionDialog kind={dialog} onOpenChange={(open) => !open && setDialog(null)} />
+      <SettleSheet
+        open={settleOpen}
+        onOpenChange={setSettleOpen}
+        viewer={data.profile}
+        friends={data.settle_counterparties}
+      />
     </>
   );
 }

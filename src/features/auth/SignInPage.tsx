@@ -8,7 +8,9 @@ import { Field, Input } from "../../ui/primitives/Field";
 import { describedBy } from "../../ui/primitives/fieldIds";
 import { Icon } from "../../ui/primitives/Icon";
 import { AuthLayout } from "./AuthLayout";
-import { signInWithPassword } from "./authApi";
+import { GoogleMark } from "./GoogleMark";
+import { isGoogleEnabled, signInWithGoogle, signInWithPassword } from "./authApi";
+import { safeNextPath } from "./safeNext";
 import { useSession } from "./useSession";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -28,7 +30,7 @@ export function SignInPage() {
   const { status } = useSession();
   const location = useLocation();
   const navigate = useNavigate();
-  const from = (location.state as LocationState | null)?.from ?? "/";
+  const from = safeNextPath((location.state as LocationState | null)?.from);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -114,6 +116,30 @@ export function SignInPage() {
     }
   }
 
+  async function handleGoogleSignIn() {
+    if (pending) return;
+    setPending(true);
+    setErrors({});
+
+    try {
+      if (!(await isGoogleEnabled())) {
+        setErrors({
+          form: "Google sign-in isn't enabled in this environment yet. Use your email and password."
+        });
+        setPending(false);
+        return;
+      }
+
+      await signInWithGoogle(
+        `${window.location.origin}/auth/callback?next=${encodeURIComponent(from)}`
+      );
+    } catch (error) {
+      setErrors({ form: errorMessage(error) });
+      setPending(false);
+      requestAnimationFrame(() => errorRef.current?.focus());
+    }
+  }
+
   return (
     <AuthLayout formTitle="Sign in" formSupport="Pick up where your group left off.">
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
@@ -123,6 +149,20 @@ export function SignInPage() {
             <span>{errors.form}</span>
           </div>
         ) : null}
+
+        <button
+          className="auth__oauth"
+          type="button"
+          onClick={() => void handleGoogleSignIn()}
+          disabled={pending}
+        >
+          <GoogleMark />
+          <span>{pending ? "Opening Google…" : "Continue with Google"}</span>
+        </button>
+
+        <div className="auth__divider">
+          <span>or use email</span>
+        </div>
 
         <Field label="Email" htmlFor="signin-email" error={errors.email}>
           <Input
@@ -178,10 +218,6 @@ export function SignInPage() {
 
         <p className="auth__switch">
           New to BayadPo? <Link to="/signup">Create an account</Link>
-        </p>
-
-        <p className="auth__note auth__note--form">
-          Google sign-in isn't available yet. Use your email and password for now.
         </p>
 
         {import.meta.env.DEV ? (

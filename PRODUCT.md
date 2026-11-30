@@ -29,14 +29,14 @@ BayadPo is built around the group tab, not the individual budget: every expense 
 
 ## Capabilities and Constraints
 
-- Email/password authentication is in scope now. Google sign-in is deferred until credentials exist.
+- Email/password and Google sign-in are in scope. Google is enabled once provider credentials exist in Supabase. Apple sign-in is deferred until there is a native iOS need or proven demand.
 - Core MVP: friends, groups, invite links, expenses with equal/exact/percentage/share splits, multiple payers, balances, settle up, activity, and comments.
 - Invite links expire after 7 days. Only active members can read a group. Account-lookup errors must not expose group, expense, settlement, comment, or activity data.
 - Amounts are PHP only in the MVP. No multi-currency conversion. No money movement, card storage, or payment rails.
 - Expense edits use optimistic concurrency. Deleting an expense is a soft delete. Settlements can be undone.
 - The database is Supabase Postgres with RLS and security-definer RPCs. The browser only receives the anon key; the service-role key stays local to seeding.
 - Accessibility target: WCAG 2.2 AA for text and controls, 44px minimum targets, keyboard-complete flows, visible focus, reduced-motion support.
-- Open decisions: Google OAuth credentials; production email delivery; final privacy and retention copy.
+- Open decisions: Google OAuth credentials for staging/production; Apple sign-in; production email delivery; final privacy and retention copy.
 
 ## Brand Commitments
 

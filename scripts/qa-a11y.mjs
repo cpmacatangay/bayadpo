@@ -72,11 +72,37 @@ await page.goto(`${base}/settings`, { waitUntil: "networkidle" });
 await page.waitForTimeout(500);
 await scan("settings-1440");
 
+await page.goto(`${base}/friends`, { waitUntil: "networkidle" });
+await page.locator(".list-row__link").first().click();
+await page.getByRole("heading", { name: "Shared groups" }).waitFor();
+await page.waitForTimeout(400);
+await scan("friend-1440");
+
+await page.goto(`${base}/`, { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: /You're owed|You owe|All square/ }).waitFor();
+await page
+  .getByRole("link", { name: /Baguio Trip/ })
+  .first()
+  .click();
+await page.getByRole("heading", { name: "Who pays whom" }).waitFor();
+await page.waitForTimeout(400);
+await scan("group-1440");
+await page.locator(".expense-row__link").filter({ hasText: "Dinner" }).click();
+await page.getByRole("heading", { name: "Who owes what" }).waitFor();
+await page.waitForTimeout(400);
+await scan("expense-1440");
+
 await page.goto(`${base}/add`, { waitUntil: "networkidle" });
 await page.getByRole("heading", { name: "Add expense" }).waitFor();
 await page.getByText("Baguio Trip", { exact: true }).first().waitFor();
 await page.waitForTimeout(400);
 await scan("add-1440");
+await page.getByRole("tab", { name: "Percentages" }).click();
+await page.getByLabel("Percentage for Ada").fill("40");
+await page.getByLabel("Percentage for Ben").fill("30");
+await page.getByLabel("Percentage for Cy").fill("30");
+await page.waitForTimeout(300);
+await scan("add-percent-1440");
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${base}/`, { waitUntil: "networkidle" });

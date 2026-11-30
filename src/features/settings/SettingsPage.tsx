@@ -1,25 +1,63 @@
-import { useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
+import { errorMessage } from "../../lib/errors";
 import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { TILE_PALETTES } from "../../ui/people";
 import { PageHeader } from "../../ui/layout/PageHeader";
 import { Button } from "../../ui/primitives/Button";
+import { Field, Input } from "../../ui/primitives/Field";
 import { PersonAvatar } from "../../ui/primitives/PersonAvatar";
 import { useToast } from "../../ui/primitives/toastContext";
 import { useSession } from "../auth/useSession";
-
-function displayNameFor(metadataName: unknown, email?: string) {
-  if (typeof metadataName === "string" && metadataName.trim()) return metadataName.trim();
-  return email?.split("@")[0] ?? "Your account";
-}
+import { displayNameForUser } from "../auth/displayName";
+import { useDashboard } from "../dashboard/useDashboard";
+import { updateProfile } from "../profile/api";
+import { CloseAccountSheet } from "../profile/CloseAccountSheet";
+import { InstallSection } from "../pwa/InstallSection";
 
 export function SettingsPage() {
   useDocumentTitle("Settings · BayadPo");
   const { user, signOut } = useSession();
   const { toast } = useToast();
   const navigate = useNavigate();
-  const name = displayNameFor(user?.user_metadata?.display_name, user?.email);
+  const queryClient = useQueryClient();
+  const { data: dashboard } = useDashboard();
+  const profile = dashboard?.profile;
+  const sessionName = displayNameForUser(user);
+  const name = profile?.display_name ?? sessionName;
+  const [draftName, setDraftName] = useState(name);
+  const [nameError, setNameError] = useState<string | null>(null);
   const [signOutPending, setSignOutPending] = useState(false);
+  const [closeOpen, setCloseOpen] = useState(false);
+
+  useEffect(() => {
+    setDraftName(name);
+  }, [name]);
+
+  const updateMutation = useMutation({
+    mutationFn: updateProfile,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      toast("Name updated.");
+      setNameError(null);
+    },
+    onError: (error) => setNameError(errorMessage(error))
+  });
+
+  function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNameError(null);
+    if (!draftName.trim()) {
+      setNameError("Enter the name your friends should see.");
+      return;
+    }
+    if (draftName.trim().length > 50) {
+      setNameError("Use 50 characters or fewer.");
+      return;
+    }
+    updateMutation.mutate({ displayName: draftName.trim() });
+  }
 
   async function handleSignOut() {
     if (signOutPending) return;
@@ -53,6 +91,35 @@ export function SettingsPage() {
                 <p className="settings__email">{user?.email ?? "No email on this session"}</p>
               </div>
             </div>
+            <form className="settings__form" onSubmit={handleProfileSubmit} noValidate>
+              <Field
+                label="Display name"
+                htmlFor="settings-name"
+                hint="Your friends see this name on shared expenses."
+                error={nameError}
+              >
+                <Input
+                  id="settings-name"
+                  name="display_name"
+                  maxLength={50}
+                  value={draftName}
+                  onChange={(event) => {
+                    setDraftName(event.target.value);
+                    setNameError(null);
+                  }}
+                />
+              </Field>
+              <div>
+                <Button
+                  type="submit"
+                  isLoading={updateMutation.isPending}
+                  loadingLabel="Saving…"
+                  disabled={draftName.trim() === name || !draftName.trim()}
+                >
+                  Save name
+                </Button>
+              </div>
+            </form>
           </div>
         </div>
 
@@ -88,6 +155,39 @@ export function SettingsPage() {
 
         <div className="settings__section">
           <div className="settings__intro">
+            <h2 className="settings__title">App</h2>
+            <p className="settings__description">
+              Install BayadPo on this phone or computer for a full-screen tab.
+            </p>
+          </div>
+          <InstallSection />
+        </div>
+
+        <div className="settings__section">
+          <div className="settings__intro">
+            <h2 className="settings__title">Close account</h2>
+            <p className="settings__description">
+              Closing anonymizes your profile and removes you from active groups. Shared records
+              stay in place.
+            </p>
+          </div>
+          <div className="settings__panel">
+            <p className="settings__value">
+              Available when your balance is zero and you don't own a shared group.
+            </p>
+            <p className="settings__hint">
+              The close sheet shows exactly what still needs settling.
+            </p>
+            <div>
+              <Button variant="danger" onClick={() => setCloseOpen(true)}>
+                Close account
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <div className="settings__section">
+          <div className="settings__intro">
             <h2 className="settings__title">About</h2>
             <p className="settings__description">
               BayadPo is a shared expense ledger for friends, couples, and family.
@@ -101,6 +201,8 @@ export function SettingsPage() {
           </div>
         </div>
       </section>
+
+      <CloseAccountSheet open={closeOpen} onOpenChange={setCloseOpen} />
     </>
   );
 }

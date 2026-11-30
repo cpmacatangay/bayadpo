@@ -8,7 +8,8 @@ import { Field, Input } from "../../ui/primitives/Field";
 import { describedBy } from "../../ui/primitives/fieldIds";
 import { Icon } from "../../ui/primitives/Icon";
 import { AuthLayout } from "./AuthLayout";
-import { signUpWithPassword } from "./authApi";
+import { GoogleMark } from "./GoogleMark";
+import { isGoogleEnabled, signInWithGoogle, signUpWithPassword } from "./authApi";
 import { useSession } from "./useSession";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,6 +46,30 @@ export function SignUpPage() {
 
   if (status === "authenticated") {
     return <Navigate to="/" replace />;
+  }
+
+  async function handleGoogleSignIn() {
+    if (pending) return;
+    setPending(true);
+    setErrors({});
+
+    try {
+      if (!(await isGoogleEnabled())) {
+        setErrors({
+          form: "Google sign-in isn't enabled in this environment yet. Use your email and password."
+        });
+        setPending(false);
+        return;
+      }
+
+      await signInWithGoogle(
+        `${window.location.origin}/auth/callback?next=${encodeURIComponent("/")}`
+      );
+    } catch (error) {
+      setErrors({ form: errorMessage(error) });
+      setPending(false);
+      requestAnimationFrame(() => errorRef.current?.focus());
+    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -129,6 +154,20 @@ export function SignUpPage() {
           </div>
         ) : null}
 
+        <button
+          className="auth__oauth"
+          type="button"
+          onClick={() => void handleGoogleSignIn()}
+          disabled={pending}
+        >
+          <GoogleMark />
+          <span>{pending ? "Opening Google…" : "Continue with Google"}</span>
+        </button>
+
+        <div className="auth__divider">
+          <span>or use email</span>
+        </div>
+
         <Field label="Display name" htmlFor="signup-name" error={errors.displayName}>
           <Input
             ref={nameRef}
@@ -205,10 +244,6 @@ export function SignUpPage() {
 
         <p className="auth__switch">
           Already have an account? <Link to="/login">Sign in</Link>
-        </p>
-
-        <p className="auth__note auth__note--form">
-          Google sign-in isn't available yet. Use your email and password for now.
         </p>
       </form>
     </AuthLayout>

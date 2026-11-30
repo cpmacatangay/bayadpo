@@ -34,6 +34,39 @@ begin
 end;
 $$;
 
+create or replace function tests.create_user_with_metadata(
+  p_email text,
+  p_metadata jsonb,
+  p_id uuid default gen_random_uuid(),
+  p_provider text default 'google'
+)
+returns uuid
+language plpgsql
+as $$
+declare
+  v_id uuid := p_id;
+begin
+  insert into auth.users (
+    id, instance_id, aud, role, email, email_confirmed_at,
+    raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+  )
+  values (
+    v_id,
+    '00000000-0000-0000-0000-000000000000',
+    'authenticated',
+    'authenticated',
+    lower(p_email),
+    now(),
+    jsonb_build_object('provider', p_provider, 'providers', jsonb_build_array(p_provider)),
+    p_metadata,
+    now(),
+    now()
+  );
+
+  return v_id;
+end;
+$$;
+
 create or replace function tests.create_friendship(p_a uuid, p_b uuid)
 returns void
 language sql

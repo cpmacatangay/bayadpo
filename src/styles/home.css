@@ -734,3 +734,30 @@
     transform: none;
   }
 }
+
+/* Linked list rows */
+.list-row-item + .list-row-item {
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.list-row__link {
+  color: inherit;
+}
+
+.list-row__link:focus-visible {
+  border-radius: var(--radius-xs);
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list-row__link:hover .list-row__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+.list-row--muted {
+  opacity: 0.72;
+}

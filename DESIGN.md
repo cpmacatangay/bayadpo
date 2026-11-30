@@ -359,13 +359,42 @@ never carried by colour alone.
 
 ### Expense composer
 
-The **Add expense** screen is a working form, not a dialog: a white form card with the group context,
-description, cost, date, payer, and participant checkboxes, beside a sticky split preview on desktop.
-At 1100px and below it becomes one column, and the split preview moves **inside the form, before the
+The **Add expense** screen is a working form, not a dialog: a white form card with the group or
+direct-friend context, description, cost, date, category, notes, participant checkboxes, a paid-by
+editor for one or more payers, and the split method, beside a sticky split preview on desktop. At
+1100px and below it becomes one column, and the split preview moves **inside the form, before the
 actions**, so the payer can see each share before saving. The preview uses the same tabular money and
-pale person tiles as the home; the primary is **Add expense**, the secondary **Cancel**. Loading,
-empty (no groups), group-error, offline, pending, server-error, and success-toast states are all
-present. Equal split is the only method in this slice; the server remains authoritative.
+pale person tiles as the home; the primary is **Add expense** or **Save changes**, the secondary
+**Cancel**. Loading, empty (no groups or friends), group-error, offline, pending, server-error,
+stale-version, and success-toast states are present. Equal, exact, percentage, and share splits are
+supported; paid amounts must add up to the cost and the server remains authoritative.
+
+### Settle sheet and payment history
+
+The settle sheet uses the same bottom-sheet shell as the other overlays, capped at 560px on desktop
+and full-bleed on phone. It lists the people with an open balance, then the **pairwise** contexts
+(direct or a named group) with the direction written in words. The full outstanding amount is
+prefilled and the server rejects more than the actual pair owes. The simplified group view is a
+recommendation, not a settlement context: payments are recorded against the original pair. Payment
+history rows keep the amount, context, date, note, and an **Undo** action for either party.
+
+### Expense, friend, and group detail
+
+- **Expense detail:** total, paid/owed/net rows, repayments, history, comments, and edit/delete.
+- **Friend detail:** total, direct, and per-group balances, shared expenses, payment history, activity,
+  and a guarded remove action.
+- **Group detail:** balance hero, simplified/original switch, pairwise settle actions in the original
+  view, members, expenses, payment history, activity, invite, and owner settings.
+
+All detail pages use the white-card system, 24px rhythm, and the same pale person tiles. Lists are
+linked rows, not cards inside cards.
+
+### Social and settings
+
+Create group, add friend, add member, invite link, join preview, profile name, install, and
+account closure all use the same sheet or form patterns. Account closure is a gated sheet: it names
+the open balance or owned shared group that blocks it, requires the word CLOSE, and never implies
+that BayadPo can delete financial history.
 
 ### Menus, Dialogs, and Feedback
 

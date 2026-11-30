@@ -1,3 +1,7 @@
+import type { DashboardActivity } from "../dashboard/types";
+import type { ExpenseSummary } from "../expenses/types";
+import type { Settlement } from "../settlements/types";
+
 export type GroupMember = {
   user_id: string;
   display_name: string;
@@ -16,8 +20,19 @@ export type GroupSummary = {
   member_count: number;
 };
 
+export type GroupDebt = {
+  from_user_id: string;
+  to_user_id: string;
+  amount_minor: number;
+};
+
 export type GroupData = {
   group: GroupSummary;
   members: GroupMember[];
   my_net_minor: number;
+  original_debts: GroupDebt[];
+  simplified_debts: GroupDebt[];
+  expenses: ExpenseSummary[];
+  activity: DashboardActivity[];
+  settlements: Settlement[];
 };

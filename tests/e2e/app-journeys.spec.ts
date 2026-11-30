@@ -1,0 +1,211 @@
+import { expect, test, type Page } from "@playwright/test";
+
+test.describe.configure({ mode: "serial" });
+
+const email = "ada@bayadpo.test";
+const benEmail = "ben@bayadpo.test";
+const cyEmail = "cy@bayadpo.test";
+const password = "BayadPo123!";
+
+async function signIn(page: Page, target = "/", account = email) {
+  await page.goto("/login");
+  await page.locator("#signin-email").fill(account);
+  await page.locator("#signin-password").fill(password);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL((url) => new URL(url).pathname === "/", { timeout: 15_000 });
+  if (target !== "/") {
+    await page.goto(target, { waitUntil: "networkidle" });
+  }
+}
+
+test("the composer previews equal, exact, percent, and share splits", async ({ page }) => {
+  await signIn(page);
+  await page.getByRole("button", { name: "Add expense" }).click();
+  await expect(page).toHaveURL(/\/add/);
+
+  await page.locator("#expense-description").fill("Split method check");
+  await page.locator("#expense-cost").fill("1000");
+
+  const preview = page.locator(".expense-preview--aside");
+  await expect(preview).toContainText("₱333.34");
+
+  await page.getByRole("tab", { name: "Exact amounts" }).click();
+  await page.getByLabel("Exact share for Ada").fill("1000");
+  await page.getByLabel("Exact share for Ben").fill("0");
+  await page.getByLabel("Exact share for Cy").fill("0");
+  await expect(preview).toContainText("₱1,000.00");
+
+  await page.getByRole("tab", { name: "Percentages" }).click();
+  await page.getByLabel("Percentage for Ada").fill("33.33");
+  await page.getByLabel("Percentage for Ben").fill("33.33");
+  await page.getByLabel("Percentage for Cy").fill("33.34");
+  await expect(preview).toContainText("₱333.30");
+  await expect(preview).toContainText("₱333.40");
+
+  await page.getByRole("tab", { name: "Shares" }).click();
+  await page.getByLabel("Shares for Ada").fill("1");
+  await page.getByLabel("Shares for Ben").fill("2");
+  await page.getByLabel("Shares for Cy").fill("3");
+  await expect(preview).toContainText("₱166.67");
+  await expect(preview).toContainText("₱500.00");
+});
+
+test("the settle sheet lists the friend and the shared group balance", async ({ page }) => {
+  await signIn(page);
+  await page.getByRole("button", { name: "Record payment" }).click();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Record a payment" })).toBeVisible();
+  await expect(dialog.getByText("Who are you settling with?")).toBeVisible();
+
+  await dialog.locator(".settle-friend").filter({ hasText: "Ben" }).click();
+  await expect(dialog.locator(".settle-context").filter({ hasText: "Baguio Trip" })).toBeVisible();
+
+  await dialog.locator(".settle-context").filter({ hasText: "Baguio Trip" }).click();
+  await expect(dialog.getByText("Outstanding:")).toBeVisible();
+  await page.keyboard.press("Escape");
+});
+
+test("friend detail brings together groups, expenses, and payments", async ({ page }) => {
+  await signIn(page, "/friends");
+  await page.getByRole("link", { name: /Ben/ }).first().click();
+
+  await expect(page).toHaveURL(/\/friends\/[0-9a-f-]+$/);
+  await expect(page.getByRole("heading", { name: "Ben", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Shared groups" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Shared expenses" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Payment history" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Record payment" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText("Which balance?")).toBeVisible();
+  await expect(dialog.locator(".settle-context input[type='radio']").first()).toBeChecked();
+  await expect(dialog.locator("#settle-amount")).toHaveValue(/[1-9]/);
+  await page.keyboard.press("Escape");
+});
+
+test("group detail links to the expense record and its comments", async ({ page }) => {
+  await signIn(page);
+  await page
+    .getByRole("link", { name: /Baguio Trip/ })
+    .first()
+    .click();
+
+  await expect(page.getByRole("heading", { name: "Baguio Trip", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Members" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Payment history" })).toBeVisible();
+
+  await expect(page.locator(".expense-row__link").filter({ hasText: "Dinner" })).toBeVisible();
+  await page.locator(".expense-row__link").filter({ hasText: "Dinner" }).click();
+  await expect(page).toHaveURL(/\/expenses\/[0-9a-f-]+$/);
+  await expect(page.getByRole("heading", { name: "Who owes what" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Comments" })).toBeVisible();
+  await expect(page.getByText("I had the pasta.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Post comment" })).toBeVisible();
+});
+
+test("a full group journey creates, settles, comments, and cleans up", async ({
+  page,
+  browser
+}) => {
+  const groupName = `QA Trip ${Date.now()}`;
+  await signIn(page, "/friends");
+
+  await page.getByRole("link", { name: "New group" }).click();
+  await page.locator("#group-name").fill(groupName);
+  await page.locator("#group-members").fill(benEmail);
+  await page.getByRole("button", { name: "Create group" }).click();
+  await expect(page.getByRole("heading", { name: groupName, exact: true })).toBeVisible();
+  await expect(page.getByText("Ben", { exact: true }).first()).toBeVisible();
+  const groupUrl = page.url();
+
+  // A second member opens the group before the expense exists.
+  const benContext = await browser.newContext();
+  const benPage = await benContext.newPage();
+  await signIn(benPage, new URL(groupUrl).pathname, benEmail);
+  await expect(benPage.getByRole("heading", { name: groupName, exact: true })).toBeVisible();
+
+  await page.getByRole("link", { name: "Add expense" }).first().click();
+  await page.locator("#expense-description").fill("QA Equal Dinner");
+  await page.locator("#expense-cost").fill("300");
+  await page.getByRole("button", { name: "Add expense", exact: true }).last().click();
+  await expect(page).toHaveURL(/\/$/);
+
+  // The other member sees the save through the live refetch policy.
+  await expect(benPage.getByText("QA Equal Dinner").first()).toBeVisible({ timeout: 6_000 });
+
+  await page
+    .getByRole("link", { name: new RegExp(groupName) })
+    .first()
+    .click();
+  await expect(page.locator(".group-hero__label")).toHaveText("You're owed");
+  await expect(page.locator(".debt-row").filter({ hasText: "Ben" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Record payment" }).click();
+  const settle = page.getByRole("dialog");
+  await expect(settle.getByText("Outstanding:")).toBeVisible();
+  await settle.getByRole("button", { name: "Record payment" }).click();
+  await expect(page.locator(".group-hero__label")).toHaveText("All square");
+
+  await page.getByRole("button", { name: "Undo" }).click();
+  const undo = page.getByRole("dialog");
+  await undo.getByRole("button", { name: "Undo payment" }).click();
+  await expect(page.locator(".group-hero__label")).toHaveText("You're owed");
+
+  await page.getByRole("link", { name: /QA Equal Dinner/ }).click();
+  await page.locator("#comment-body").fill("QA comment");
+  await page.getByRole("button", { name: "Post comment" }).click();
+  await expect(page.getByText("QA comment")).toBeVisible();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  const deleteComment = page.getByRole("dialog");
+  await deleteComment.getByRole("button", { name: "Delete comment" }).click();
+  await expect(page.getByText("QA comment")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Delete expense" }).click();
+  const deleteExpense = page.getByRole("dialog");
+  await deleteExpense.getByRole("button", { name: "Delete expense" }).click();
+  await expect(page.getByText("No expenses yet. Add the first one.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Invite" }).first().click();
+  const inviteSheet = page.getByRole("dialog");
+  await inviteSheet.getByRole("button", { name: "Create invite link" }).click();
+  const inviteUrl = await inviteSheet.locator(".invite-link__value").innerText();
+  await inviteSheet.locator(".dialog__footer").getByRole("button", { name: "Close" }).click();
+
+  const cyContext = await browser.newContext();
+  const cyPage = await cyContext.newPage();
+  await signIn(cyPage, new URL(inviteUrl).pathname, cyEmail);
+  await cyPage.getByRole("button", { name: "Join group" }).click();
+  await expect(cyPage.getByRole("heading", { name: groupName, exact: true })).toBeVisible();
+  await cyContext.close();
+
+  await page.getByRole("button", { name: "Settings" }).click();
+  const settings = page.getByRole("dialog");
+  await settings.getByRole("button", { name: "Archive group" }).click();
+  const archive = page.getByRole("dialog").filter({ hasText: "The group leaves your tab" });
+  await archive.getByRole("button", { name: "Archive group" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("link", { name: new RegExp(groupName) })).toHaveCount(0);
+
+  await benContext.close();
+});
+
+test("settings updates the display name and explains closure gates", async ({ page }) => {
+  await signIn(page, "/settings");
+
+  await page.locator("#settings-name").fill("Ada Cruz");
+  await page.getByRole("button", { name: "Save name" }).click();
+  await expect(page.locator(".settings__name")).toHaveText("Ada Cruz");
+
+  await page.locator("#settings-name").fill("Ada");
+  await page.getByRole("button", { name: "Save name" }).click();
+  await expect(page.locator(".settings__name")).toHaveText("Ada");
+
+  await page.getByRole("button", { name: "Close account" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Close your account" })).toBeVisible();
+  await expect(dialog.getByText("Close these first")).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Close account" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+});

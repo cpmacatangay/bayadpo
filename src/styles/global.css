@@ -6,6 +6,7 @@
 @import "./home.css";
 @import "./expense.css";
 @import "./pages.css";
+@import "./detail.css";
 
 *,
 *::before,
@@ -186,6 +187,6 @@ textarea {
   }
 
   .skip-link {
-    transform: none;
+    transition: none;
   }
 }
