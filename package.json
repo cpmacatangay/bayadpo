@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:db": "npx supabase test db supabase/tests/money_vectors.test.sql supabase/tests/invariants.test.sql supabase/tests/access.test.sql",
     "seed:demo": "node --env-file=.env.local scripts/seed-demo.mjs"
   },
   "dependencies": {
