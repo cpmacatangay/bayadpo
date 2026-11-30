@@ -50,7 +50,7 @@ typography:
     fontSize: "46px"
     fontWeight: 600
     lineHeight: 1
-    letterSpacing: "-0.045em"
+    letterSpacing: "-0.04em"
   title:
     fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "28px"
@@ -116,7 +116,7 @@ typography:
     fontSize: "38px"
     fontWeight: 600
     lineHeight: 1
-    letterSpacing: "-0.045em"
+    letterSpacing: "-0.04em"
   lead-phone:
     fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "22px"
@@ -278,9 +278,9 @@ looks like a terminal.
 - **Home composition:** a two-column hero (balance ticket + settle next) over a lower row of groups
   and friends on the left and recent activity on the right. At 1100px the hero and lower row become
   one column. The home shows the latest four events; the Activity page carries the full latest feed.
-- **Secondary lists:** the Friends page is a 760px focused table so a short list does not stretch
-  across the canvas. The Activity page uses a wide feed with context and time columns; at 900px it
-  collapses to the compact two-line row.
+- **Secondary lists:** Friends and Activity use the standard 1120 canvas. Friends is a three-column
+  table; Activity is a wide feed with context and time columns, collapsing to the compact two-line
+  row at 900px.
 - **Auth:** a two-column split at 960px and above: a pale blue brand field and a 420px white form card.
   Below 960px the field becomes a top header and the example split is hidden so the form stays close
   to the first screen.
@@ -352,9 +352,10 @@ avatars, and 7px toast close controls.
 ### Signature: Split Line
 
 The **SplitLine** is the product's one custom component. A debtor and creditor sit on opposite sides
-of a single amount, with the direction written in words ("owes you" / "to pay"). The lead row uses the
-debtor's pale identity field, white avatar tiles, and a 26px tabular amount; secondary rows use the
-same geometry without a field. Direction is never carried by colour alone.
+of a single amount, with the direction written in words ("owes you" / "to pay"). The lead row is
+marked by a 2px ink top rule and a 26px tabular amount on the white panel; secondary rows use the
+same geometry. The avatars carry the pale person identity; the row itself stays white. Direction is
+never carried by colour alone.
 
 ### Menus, Dialogs, and Feedback
 

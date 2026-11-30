@@ -61,8 +61,7 @@
       "display": {
         "displayName": "Net Balance",
         "purpose": "The viewer's net position; the largest figure on the home."
-      },
-      "title": {
+      },      "title": {
         "displayName": "Page Title",
         "purpose": "The single h1 on each working screen."
       },
@@ -164,7 +163,7 @@
       "refersTo": "card",
       "description": "The white balance ticket that leads the home; one number, a breakdown, one primary action.",
       "html": "<section class=\"ds-balance\"><p class=\"ds-balance-label\">You're owed</p><p class=\"ds-balance-figure\">₱1,634<span>.01</span></p><p class=\"ds-balance-copy\">Ben and Cy owe you. Nothing to pay right now.</p><div class=\"ds-balance-actions\"><button class=\"ds-btn-primary\">Add expense</button></div></section>",
-      "css": ".ds-balance { padding: 24px; border-radius: 20px; background: var(--color-surface); font-family: var(--font-sans); color: var(--color-ink); } .ds-balance-label { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; } .ds-balance-figure { margin-top: 10px; font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; } .ds-balance-figure span { font-size: 0.56em; color: var(--color-muted); } .ds-balance-copy { margin-top: 8px; color: var(--color-ink-soft); font-size: 15px; } .ds-balance-actions { margin-top: 20px; }"
+      "css": ".ds-balance { padding: 24px; border-radius: 20px; background: var(--color-surface); font-family: var(--font-sans); color: var(--color-ink); } .ds-balance-label { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; } .ds-balance-figure { margin-top: 10px; font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; } .ds-balance-figure span { font-size: 0.56em; color: var(--color-muted); } .ds-balance-copy { margin-top: 8px; color: var(--color-ink-soft); font-size: 15px; } .ds-balance-actions { margin-top: 20px; }"
     },
     {
       "name": "Split Line",
@@ -172,7 +171,7 @@
       "refersTo": "card",
       "description": "The signature debt line: debtor, amount, creditor, direction in words.",
       "html": "<div class=\"ds-split\"><span class=\"ds-split-person\"><span class=\"ds-split-avatar\">B</span>Ben</span><span class=\"ds-split-middle\"><span class=\"ds-split-label\">owes you</span><strong>₱896.67</strong></span><span class=\"ds-split-person ds-split-right\"><span class=\"ds-split-avatar\">A</span>You</span></div>",
-      "css": ".ds-split { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 10px; padding: 14px; border-radius: 16px; background: var(--tile-green-bg, #d9f2e3); color: var(--tile-green-ink, #14533a); font-family: var(--font-sans); } .ds-split-person { display: inline-flex; min-width: 0; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; } .ds-split-right { justify-content: flex-end; } .ds-split-avatar { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 12px; background: #fff; color: inherit; font-size: 12px; font-weight: 600; } .ds-split-middle { display: grid; justify-items: center; gap: 2px; text-align: center; } .ds-split-label { font-size: 11px; font-weight: 500; } .ds-split-middle strong { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }"
+      "css": ".ds-split { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 10px; padding: 12px 0 10px; border-top: 2px solid var(--color-ink); background: transparent; color: var(--color-ink); font-family: var(--font-sans); } .ds-split-person { display: inline-flex; min-width: 0; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; } .ds-split-right { justify-content: flex-end; } .ds-split-avatar { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 12px; background: var(--tile-green-bg, #d9f2e3); color: var(--tile-green-ink, #14533a); font-size: 12px; font-weight: 600; } .ds-split-middle { display: grid; justify-items: center; gap: 2px; text-align: center; } .ds-split-label { font-size: 11px; font-weight: 500; } .ds-split-middle strong { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }"
     }
   ],
   "narrative": {

@@ -9,6 +9,10 @@ type ActivityItemProps = {
   wide?: boolean;
 };
 
+function lowerFirst(value: string) {
+  return value ? value.charAt(0).toLowerCase() + value.slice(1) : value;
+}
+
 export function ActivityItem({ activity, palette, wide = false }: ActivityItemProps) {
   const context = activity.group_name ?? "Direct";
   const time = new Date(activity.created_at);
@@ -17,20 +21,16 @@ export function ActivityItem({ activity, palette, wide = false }: ActivityItemPr
     ? undefined
     : formatManilaDateTime(activity.created_at);
   const startsWithActor = activity.summary.startsWith(`${activity.actor.display_name} `);
-  const contextLabel = startsWithActor ? context : `${activity.actor.display_name} · ${context}`;
+  const displaySummary = startsWithActor
+    ? activity.summary
+    : `${activity.actor.display_name} ${lowerFirst(activity.summary)}`;
 
   return (
     <li className={["activity-row", wide ? "activity-row--wide" : ""].filter(Boolean).join(" ")}>
       <PersonAvatar name={activity.actor.display_name} palette={palette} size="sm" />
       <div className="activity-row__copy">
-        <p className="activity-row__summary">{activity.summary}</p>
+        <p className="activity-row__summary">{displaySummary}</p>
         <p className="activity-row__meta">
-          {!startsWithActor ? (
-            <>
-              <span>{activity.actor.display_name}</span>
-              <span aria-hidden="true"> · </span>
-            </>
-          ) : null}
           {context}
           {timestamp ? (
             <>
@@ -42,7 +42,7 @@ export function ActivityItem({ activity, palette, wide = false }: ActivityItemPr
           ) : null}
         </p>
       </div>
-      {wide ? <span className="activity-row__context">{contextLabel}</span> : null}
+      {wide ? <span className="activity-row__context">{context}</span> : null}
       {wide && timestamp ? (
         <span className="activity-row__time">
           <time dateTime={activity.created_at} title={title}>

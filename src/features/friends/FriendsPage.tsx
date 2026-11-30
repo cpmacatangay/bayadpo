@@ -69,7 +69,7 @@ export function FriendsPage() {
           .join(" · ");
 
   return (
-    <div className="page-narrow">
+    <>
       <PageHeader title="Friends" subtitle="Everyone you split with directly or through a group." />
       <SectionCard title="All friends" meta={meta} bodyClassName="card__body--flush">
         {data.friends.length === 0 ? (
@@ -78,21 +78,29 @@ export function FriendsPage() {
             description="When you add a friend, your direct balances will show here."
           />
         ) : (
-          <ul className="list" aria-label="All friends">
-            {data.friends.map((friend) => (
-              <FriendRow
-                key={friend.user_id}
-                friend={friend}
-                wide
-                palette={
-                  palettes.get(friend.user_id) ??
-                  fallbackPersonPalette(friend.user_id, friend.display_name, viewer.id)
-                }
-              />
-            ))}
-          </ul>
+          <>
+            <div className="friend-table-head" aria-hidden="true">
+              <span />
+              <span>Friend</span>
+              <span>Shared groups</span>
+              <span>Balance</span>
+            </div>
+            <ul className="list" aria-label="All friends">
+              {data.friends.map((friend) => (
+                <FriendRow
+                  key={friend.user_id}
+                  friend={friend}
+                  wide
+                  palette={
+                    palettes.get(friend.user_id) ??
+                    fallbackPersonPalette(friend.user_id, friend.display_name, viewer.id)
+                  }
+                />
+              ))}
+            </ul>
+          </>
         )}
       </SectionCard>
-    </div>
+    </>
   );
 }

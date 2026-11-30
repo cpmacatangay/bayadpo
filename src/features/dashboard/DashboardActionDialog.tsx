@@ -8,14 +8,13 @@ type DashboardActionDialogProps = {
 const copy = {
   expense: {
     title: "Add an expense",
-    description:
-      "The expense composer is the next screen. This checkpoint keeps your tab read-only.",
-    body: "You can review every balance, group, friend, and event here now. Nothing will be saved."
+    description: "Expense entry is coming next. Nothing will be saved yet.",
+    body: "You can review every balance, group, friend, and event here now."
   },
   settle: {
     title: "Record a payment",
-    description: "The settle sheet is the next screen. This checkpoint keeps your tab read-only.",
-    body: "BayadPo records payments made outside the app. It never moves money itself."
+    description: "Payment recording is coming next. Nothing will be saved yet.",
+    body: "BayadPo records payments made outside the app. It never moves money."
   }
 } as const;
 

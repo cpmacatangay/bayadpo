@@ -66,18 +66,19 @@ export function BalanceTicket({ totals, friends, groupCount, onAddExpense }: Bal
       </div>
       <p className="balance-card__sentence">{sentence}</p>
 
-      <div className="balance-card__breakdown">
-        <div className="balance-card__stat">
-          <span className="balance-card__stat-label">To collect</span>
-          <Money minor={owed} size="md" tone={owed > 0 ? "positive" : "zero"} />
+      {groupCount > 0 ? (
+        <div className="balance-card__breakdown">
+          <div className="balance-card__stat">
+            <span className="balance-card__stat-label">To collect</span>
+            <Money minor={owed} size="md" tone={owed > 0 ? "positive" : "zero"} />
+          </div>
+          <div className="balance-card__stat">
+            <span className="balance-card__stat-label">To pay</span>
+            <Money minor={owing} size="md" tone={owing > 0 ? "default" : "zero"} />
+          </div>
+          <p className="balance-card__who">Across every group and friendship.</p>
         </div>
-        <div className="balance-card__stat">
-          <span className="balance-card__stat-label">To pay</span>
-          <Money minor={owing} size="md" tone={owing > 0 ? "default" : "zero"} />
-        </div>
-        <p className="balance-card__who">Across every group and friendship.</p>
-      </div>
-
+      ) : null}
       <div className="balance-card__actions">
         <Button onClick={onAddExpense} full>
           Add expense

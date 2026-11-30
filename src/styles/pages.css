@@ -41,11 +41,6 @@
   font-size: var(--text-sm);
 }
 
-.page-narrow {
-  width: 100%;
-  max-width: 760px;
-}
-
 .route-loading__line {
   display: block;
   width: 112px;

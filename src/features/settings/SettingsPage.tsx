@@ -65,7 +65,7 @@ export function SettingsPage() {
           </div>
           <div className="settings__panel">
             <p className="settings__value">PHP · Philippine pesos</p>
-            <p className="settings__hint">Fixed for the MVP. More currencies later.</p>
+            <p className="settings__hint">PHP only for now. More currencies later.</p>
           </div>
         </div>
 

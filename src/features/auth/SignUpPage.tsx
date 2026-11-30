@@ -177,7 +177,7 @@ export function SignUpPage() {
               type={showPassword ? "text" : "password"}
               name="password"
               autoComplete="new-password"
-              placeholder="At least 8 characters"
+              placeholder="Create a password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               aria-invalid={errors.password ? true : undefined}

@@ -41,6 +41,7 @@ test("the seeded home shows the live Baguio tab", async ({ page }) => {
   await expect(page.getByText("Baguio Trip", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Ben", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Recent activity" })).toBeVisible();
+  await expect(page.getByText(/Ada added Dessert/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Add expense" })).toBeVisible();
 });
 
@@ -58,6 +59,7 @@ test("bad credentials produce a recoverable error and keep the form", async ({ p
 test("sign out returns to the sign-in screen", async ({ page }) => {
   await signIn(page);
   await page.getByRole("button", { name: /Account menu for/ }).click();
+  await page.getByRole("menu").waitFor();
   await page.getByRole("menuitem", { name: "Sign out" }).click();
 
   await expect(page).toHaveURL(/\/login$/);

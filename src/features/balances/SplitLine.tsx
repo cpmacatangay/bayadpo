@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { TilePalette } from "../../ui/people";
 import { PersonAvatar } from "../../ui/primitives/PersonAvatar";
 import { Money } from "../../ui/primitives/Money";
@@ -18,19 +17,8 @@ type SplitLineProps = {
 };
 
 export function SplitLine({ debtor, creditor, amountMinor, label, lead = false }: SplitLineProps) {
-  const style = lead
-    ? ({
-        "--tile-bg": debtor.palette.bg,
-        "--tile-ink": debtor.palette.ink,
-        "--tile-line": debtor.palette.line
-      } as CSSProperties)
-    : undefined;
-
   return (
-    <div
-      className={["split-line", lead ? "split-line--lead" : ""].filter(Boolean).join(" ")}
-      style={style}
-    >
+    <div className={["split-line", lead ? "split-line--lead" : ""].filter(Boolean).join(" ")}>
       <div className="split-line__side">
         <PersonAvatar name={debtor.name} palette={debtor.palette} size={lead ? "md" : "sm"} />
         <span className="split-line__name">{debtor.label ?? debtor.name}</span>

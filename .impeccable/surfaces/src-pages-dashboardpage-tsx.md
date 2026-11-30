@@ -47,7 +47,9 @@ related_targets: ["route:/login","route:/signup"]
 
 **FORM**: Pastel consumer app sheet from the design-taste library, user-pinned; its dealt overview chart is replaced by the balance ticket + settle-next composition because this product's question is a payment, not a time series. The dealt icon rail is redrawn as a labelled sidebar so the product names itself and destinations stay legible. Position: the only direction considered after the user rejected the achromatic ledger.
 
-seed: none (unavailable)
+seed: none (pinned)
+
+Pin: The user chose **Pastel consumer** before the build; the direction sheet is seed 559498197 and the first-surface words are "balance ticket + settle-next split line". The roll was bypassed because the direction was pinned, not because a reference was unavailable.
 
 **FINISH**: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 

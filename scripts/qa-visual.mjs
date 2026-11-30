@@ -68,6 +68,10 @@ const loginMetrics = await measure("login-1440");
 
 await page.goto(`${base}/signup`, { waitUntil: "networkidle" });
 await shot("signup-1440", false);
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(`${base}/signup`, { waitUntil: "networkidle" });
+await shot("signup-390", true);
+await page.setViewportSize({ width: 1440, height: 900 });
 
 // Error state on sign in
 await page.goto(`${base}/login`, { waitUntil: "networkidle" });
@@ -76,6 +80,14 @@ await page.locator("#signin-password").fill("not-the-password");
 await page.getByRole("button", { name: "Sign in", exact: true }).click();
 await page.getByRole("alert").waitFor({ timeout: 10_000 });
 await shot("login-error-1440", false);
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(`${base}/login`, { waitUntil: "networkidle" });
+await page.locator("#signin-email").fill(email);
+await page.locator("#signin-password").fill("not-the-password");
+await page.getByRole("button", { name: "Sign in", exact: true }).click();
+await page.getByRole("alert").waitFor({ timeout: 10_000 });
+await shot("login-error-390", true);
+await page.setViewportSize({ width: 1440, height: 900 });
 
 // Sign in for the app surfaces
 await page.locator("#signin-password").fill(password);
@@ -91,12 +103,14 @@ const homeMetrics = await measure("home-1440");
 // Open the actions dialog to prove the button has a real state.
 await page.getByRole("button", { name: "Add expense" }).click();
 await page.getByRole("dialog").waitFor();
+await page.waitForTimeout(260);
 await shot("home-dialog-1440", false);
 await page.keyboard.press("Escape");
 
 // Account menu
 await page.getByRole("button", { name: /Account menu for/ }).click();
 await page.getByRole("menu").waitFor();
+await page.waitForTimeout(220);
 await shot("home-menu-1440", false);
 await page.keyboard.press("Escape");
 
@@ -104,6 +118,15 @@ await page.keyboard.press("Escape");
 await page.goto(`${base}/friends`, { waitUntil: "networkidle" });
 await page.waitForTimeout(500);
 await shot("friends-1440", true);
+await page.setViewportSize({ width: 768, height: 1024 });
+await page.goto(`${base}/friends`, { waitUntil: "networkidle" });
+await page.waitForTimeout(400);
+await shot("friends-768", true);
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(`${base}/friends`, { waitUntil: "networkidle" });
+await page.waitForTimeout(400);
+await shot("friends-390", true);
+await page.setViewportSize({ width: 1440, height: 900 });
 await page.goto(`${base}/activity`, { waitUntil: "networkidle" });
 await page.waitForTimeout(500);
 await shot("activity-1440", true);
