@@ -31,7 +31,7 @@ npm run dev
 Local Supabase prints the API URL and keys. Put them in `.env.local`:
 
 ```text
-VITE_SUPABASE_URL=http://127.0.0.1:54321
+VITE_SUPABASE_URL=http://127.0.0.1:55321
 VITE_SUPABASE_ANON_KEY=<local anon key>
 
 # Local-only, used by scripts/seed-demo.mjs. Never expose this in the browser.

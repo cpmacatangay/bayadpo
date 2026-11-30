@@ -32,7 +32,7 @@ npm run seed:demo
 Environment:
 
 ```text
-VITE_SUPABASE_URL=http://127.0.0.1:54321
+VITE_SUPABASE_URL=http://127.0.0.1:55321
 VITE_SUPABASE_ANON_KEY=<local anon key>
 SUPABASE_SERVICE_ROLE_KEY=<local service role key> # seed only, never in the browser
 ```
