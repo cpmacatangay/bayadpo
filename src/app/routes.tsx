@@ -26,6 +26,11 @@ const ActivityPage = lazy(() =>
 const SettingsPage = lazy(() =>
   import("../features/settings/SettingsPage").then((module) => ({ default: module.SettingsPage }))
 );
+const AddExpensePage = lazy(() =>
+  import("../features/expenses/AddExpensePage").then((module) => ({
+    default: module.AddExpensePage
+  }))
+);
 
 function PageFallback({ label = "Loading your tab" }: { label?: string }) {
   return (
@@ -69,6 +74,10 @@ export const router = createBrowserRouter([
           {
             path: "activity",
             element: withSuspense(<ActivityPage />, <PageFallback label="Loading activity" />)
+          },
+          {
+            path: "add",
+            element: withSuspense(<AddExpensePage />, <PageFallback label="Loading expense form" />)
           },
           {
             path: "settings",

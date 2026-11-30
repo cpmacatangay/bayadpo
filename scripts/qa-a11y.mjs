@@ -72,6 +72,12 @@ await page.goto(`${base}/settings`, { waitUntil: "networkidle" });
 await page.waitForTimeout(500);
 await scan("settings-1440");
 
+await page.goto(`${base}/add`, { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: "Add expense" }).waitFor();
+await page.getByText("Baguio Trip", { exact: true }).first().waitFor();
+await page.waitForTimeout(400);
+await scan("add-1440");
+
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${base}/`, { waitUntil: "networkidle" });
 await page.getByRole("heading", { name: /You're owed|You owe|All square/ }).waitFor();
@@ -80,7 +86,7 @@ await scan("home-390");
 
 await page.setViewportSize({ width: 1440, height: 900 });
 await page.goto(`${base}/`, { waitUntil: "networkidle" });
-await page.getByRole("button", { name: "Add expense" }).click();
+await page.getByRole("button", { name: "Record payment" }).click();
 await page.getByRole("dialog").waitFor();
 await scan("home-dialog-1440");
 

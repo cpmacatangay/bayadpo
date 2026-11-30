@@ -1,22 +1,9 @@
 import { formatMemberCount, formatRelativeTime } from "../../lib/format";
 import type { CSSProperties } from "react";
-import { TILE_PALETTES, initials, type TilePalette } from "../../ui/people";
+import { initials } from "../../ui/people";
 import type { DashboardGroup } from "../dashboard/types";
 import { Money } from "../../ui/primitives/Money";
-
-const typeLabel: Record<DashboardGroup["group_type"], string> = {
-  home: "Home",
-  trip: "Trip",
-  couple: "Couple",
-  other: "Group"
-};
-
-const typePalette: Record<DashboardGroup["group_type"], TilePalette> = {
-  home: TILE_PALETTES[2],
-  trip: TILE_PALETTES[1],
-  couple: TILE_PALETTES[3],
-  other: TILE_PALETTES[4]
-};
+import { groupTypeLabel, groupTypePalette } from "./groupStyle";
 
 function netCopy(netMinor: number) {
   if (netMinor > 0) return "You're owed";
@@ -25,7 +12,7 @@ function netCopy(netMinor: number) {
 }
 
 export function GroupRow({ group }: { group: DashboardGroup }) {
-  const palette = typePalette[group.group_type];
+  const palette = groupTypePalette[group.group_type];
   const copy = netCopy(group.my_net_minor);
   const tone = group.my_net_minor > 0 ? "positive" : group.my_net_minor < 0 ? "default" : "zero";
 
@@ -47,7 +34,7 @@ export function GroupRow({ group }: { group: DashboardGroup }) {
       <div className="list-row__copy">
         <span className="list-row__title">{group.name}</span>
         <span className="list-row__meta">
-          {typeLabel[group.group_type]} · {formatMemberCount(group.member_count)} ·{" "}
+          {groupTypeLabel[group.group_type]} · {formatMemberCount(group.member_count)} ·{" "}
           {formatRelativeTime(group.last_activity_at)}
         </span>
       </div>

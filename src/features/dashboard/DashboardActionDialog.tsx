@@ -1,16 +1,11 @@
 import { Dialog, DialogClose, DialogContent } from "../../ui/primitives/Dialog";
 
 type DashboardActionDialogProps = {
-  kind: "expense" | "settle" | null;
+  kind: "settle" | null;
   onOpenChange: (open: boolean) => void;
 };
 
 const copy = {
-  expense: {
-    title: "Add an expense",
-    description: "Expense entry is coming next. Nothing will be saved yet.",
-    body: "You can review every balance, group, friend, and event here now."
-  },
   settle: {
     title: "Record a payment",
     description: "Payment recording is coming next. Nothing will be saved yet.",

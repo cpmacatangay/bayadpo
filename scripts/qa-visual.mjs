@@ -100,8 +100,8 @@ await shot("home-1440", true);
 await shot("home-1440-viewport", false);
 const homeMetrics = await measure("home-1440");
 
-// Open the actions dialog to prove the button has a real state.
-await page.getByRole("button", { name: "Add expense" }).click();
+// Open the settle dialog to prove the button has a real state.
+await page.getByRole("button", { name: "Record payment" }).click();
 await page.getByRole("dialog").waitFor();
 await page.waitForTimeout(260);
 await shot("home-dialog-1440", false);
@@ -133,6 +133,23 @@ await shot("activity-1440", true);
 await page.goto(`${base}/settings`, { waitUntil: "networkidle" });
 await page.waitForTimeout(500);
 await shot("settings-1440", true);
+
+// Composer (read-only; do not save)
+await page.goto(`${base}/add`, { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: "Add expense" }).waitFor();
+await page.getByText("Baguio Trip", { exact: true }).first().waitFor();
+await page.locator("#expense-description").fill("Dinner at 50s");
+await page.locator("#expense-cost").fill("1240");
+await page.waitForTimeout(300);
+await shot("add-1440", true);
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(`${base}/add`, { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: "Add expense" }).waitFor();
+await page.locator("#expense-description").fill("Dinner at 50s");
+await page.locator("#expense-cost").fill("1240");
+await page.waitForTimeout(300);
+await shot("add-390", true);
+await page.setViewportSize({ width: 1440, height: 900 });
 
 // Empty state: intercept the dashboard payload so the layout is exercised without data.
 await page.route("**/rest/v1/rpc/get_dashboard", async (route) => {

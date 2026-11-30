@@ -122,7 +122,7 @@
 - [ ] T060 [US1] Create `src/features/expenses/PayerEditor.tsx` for single and multiple payers; require every payer to be a participant, every paid share to be `>= 0`, and `sum(paid_share_minor) = cost_minor`
 - [ ] T061 [US1] Create `src/features/expenses/ParticipantPicker.tsx`: active group members for a group expense or friends for a direct expense, at least 2 and at most 20, no duplicates, payer included
 - [ ] T062 [US1] Create `src/features/expenses/SplitPreview.tsx` for equal shares: show each person's paid, owed, and net amounts, plus the deterministic remainder order
-- [ ] T063 [US1] Wire `create_expense` with `split_method = 'equal'` in `src/features/expenses/api.ts`; invalidate `dashboard`, `group`, `expenses`, affected `friend`, and `activity` for the saver, and apply `liveQueryOptions` so other participants refresh within 2 seconds
+- [x] T063 [US1] Wire `create_expense` with `split_method = 'equal'` in `src/features/expenses/api.ts`; invalidate `dashboard`, `group`, `expenses`, affected `friend`, and `activity` for the saver, and apply `liveQueryOptions` so other participants refresh within 2 seconds
 - [ ] T064 [US1] Wire edit and soft delete with version checks in `src/features/expenses/api.ts` and `ExpenseDetailPage.tsx`; group expenses are editable by any active member, non-group expenses by the creator or a payer
 - [ ] T065 [US1] Add the stale-version dialog and reload flow in `src/features/expenses/StaleVersionDialog.tsx`
 - [ ] T066 [US1] Wire routes `/`, `/groups/:groupId`, `/expenses/:expenseId`, and `/add` in `src/app/routes.tsx`; the composer is a full-screen page on phone and a centered dialog on desktop

@@ -51,6 +51,38 @@ export function normalizeError(error: unknown): AppError {
     return new AppError("conflict", "That already exists.");
   }
 
+  const appCodes: AppErrorCode[] = [
+    "not_authenticated",
+    "not_found",
+    "forbidden",
+    "validation_failed",
+    "stale_version",
+    "conflict",
+    "invite_expired",
+    "balance_nonzero",
+    "limit_reached",
+    "rate_limited",
+    "internal"
+  ];
+  const appCode = candidate?.message as AppErrorCode | undefined;
+
+  if (appCode && appCodes.includes(appCode)) {
+    const defaults: Partial<Record<AppErrorCode, string>> = {
+      not_authenticated: "Please sign in again.",
+      not_found: "That record isn't available.",
+      forbidden: "You don't have access to that.",
+      validation_failed: "Some fields need attention.",
+      stale_version: "This record changed while you were editing. Load the latest version.",
+      conflict: "That already exists.",
+      invite_expired: "This invite has expired. Ask for a new link.",
+      balance_nonzero: "Settle the outstanding balance first.",
+      limit_reached: "This list is full.",
+      rate_limited: "Too many attempts. Wait a minute, then try again.",
+      internal: "Something went wrong. Please try again."
+    };
+    return new AppError(appCode, candidate?.details?.trim() || defaults[appCode] || message);
+  }
+
   return new AppError("internal", message);
 }
 

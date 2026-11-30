@@ -43,10 +43,15 @@ SUPABASE_SERVICE_ROLE_KEY=<local service role key> # seed only, never in the bro
 
 ## UI checkpoint
 
-The signed-in home, email/password auth, and read-only Friends, Activity, and Settings screens are
-built. The home reads `get_dashboard` and refreshes within two seconds while visible. Expense
-composition, settlement recording, group detail, and friend detail are the next surfaces; the
-Add expense and Record payment buttons say so instead of pretending to save.
+The signed-in home, email/password auth, read-only Friends, Activity, and Settings screens, and an
+equal-split **Add expense** composer are built. The home reads `get_dashboard` and refreshes within
+two seconds while visible. The composer reads `get_group`, previews the equal split, saves through
+`create_expense`, and invalidates the home, group, activity, and expense queries.
+
+The composer currently supports a group expense, one payer, all active group members as participants,
+and equal splitting. Exact, percentage, and share splits, multiple payers, direct friend expenses, the
+settle sheet, group detail, and friend detail are the next surfaces. **Record payment** still says so
+instead of pretending to save.
 
 `PRODUCT.md` holds product truth. `DESIGN.md` records the pastel-consumer visual system.
 

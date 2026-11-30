@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { normalizeError } from "../../lib/errors";
 import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { buildPersonPalettes, fallbackPersonPalette, type PersonRef } from "../../ui/people";
@@ -23,7 +23,8 @@ export function DashboardPage() {
   const { data, isPending, isError, error, refetch } = useDashboard();
   const { signOut } = useSession();
   const { toast } = useToast();
-  const [dialog, setDialog] = useState<"expense" | "settle" | null>(null);
+  const navigate = useNavigate();
+  const [dialog, setDialog] = useState<"settle" | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -117,7 +118,9 @@ export function DashboardPage() {
             totals={data.totals}
             friends={data.friends}
             groupCount={data.groups.length}
-            onAddExpense={() => setDialog("expense")}
+            onAddExpense={() =>
+              navigate(data.groups[0] ? `/add?groupId=${data.groups[0].id}` : "/add")
+            }
           />
 
           <SettleNext

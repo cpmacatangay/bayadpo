@@ -73,3 +73,17 @@ test("a member who owes sees the opposite money direction", async ({ page }) => 
   await expect(page.getByText("You owe Ada and Cy.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Settle up" })).toBeVisible();
 });
+
+test("the expense form previews an equal split without saving", async ({ page }) => {
+  await signIn(page);
+  await page.getByRole("button", { name: "Add expense" }).click();
+
+  await expect(page).toHaveURL(/\/add/);
+  await expect(page.getByRole("heading", { name: "Add expense" })).toBeVisible();
+  await page.locator("#expense-description").fill("Dinner at 50s");
+  await page.locator("#expense-cost").fill("1240");
+
+  await expect(page.getByRole("heading", { name: "Split preview" })).toBeVisible();
+  await expect(page.locator(".expense-preview--aside")).toContainText("₱1,240.00");
+  await expect(page.locator(".expense-preview--aside")).toContainText("₱413.34");
+});

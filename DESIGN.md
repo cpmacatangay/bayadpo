@@ -357,6 +357,16 @@ marked by a 2px ink top rule and a 26px tabular amount on the white panel; secon
 same geometry. The avatars carry the pale person identity; the row itself stays white. Direction is
 never carried by colour alone.
 
+### Expense composer
+
+The **Add expense** screen is a working form, not a dialog: a white form card with the group context,
+description, cost, date, payer, and participant checkboxes, beside a sticky split preview on desktop.
+At 1100px and below it becomes one column, and the split preview moves **inside the form, before the
+actions**, so the payer can see each share before saving. The preview uses the same tabular money and
+pale person tiles as the home; the primary is **Add expense**, the secondary **Cancel**. Loading,
+empty (no groups), group-error, offline, pending, server-error, and success-toast states are all
+present. Equal split is the only method in this slice; the server remains authoritative.
+
 ### Menus, Dialogs, and Feedback
 
 Menus open from their trigger with a 150ms 0.96 scale; dialogs use a centered 0.96 scale and a 180ms
