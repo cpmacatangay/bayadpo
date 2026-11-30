@@ -30,20 +30,20 @@
 
 **Purpose**: Create the BayadPo project and make the toolchain runnable.
 
-- [ ] T001 Create the Vite React TypeScript scaffold with `package.json` (`dev`, `build`, `preview`, `typecheck`, `lint`, `format`, `test`, `test:e2e`, `seed:demo`), `index.html`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `.gitignore`, and `README.md`
-- [ ] T002 Install runtime dependencies in `package.json`: `react@19`, `react-dom@19`, `react-router-dom@7`, `@tanstack/react-query@5`, `zod@3`, `@supabase/supabase-js@2`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-tabs`, `@radix-ui/react-toast`, and `@radix-ui/react-slot`
-- [ ] T003 Install development dependencies in `package.json`: `vite@7`, `@vitejs/plugin-react`, `typescript@5`, `eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `prettier`, `vitest@3`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, and `@playwright/test`
-- [ ] T004 Configure Vite, TypeScript, ESLint, and Prettier in `vite.config.ts`, `tsconfig*.json`, `eslint.config.js`, and `.prettierrc`
-- [ ] T005 Configure Vitest and Testing Library in `vitest.config.ts` and `tests/setup.ts`
-- [ ] T006 Configure Playwright in `playwright.config.ts` with a `webServer` entry, two browser profiles for two-user tests, and the system Google Chrome via `channel: 'chrome'` or `executablePath: '/usr/bin/google-chrome'` because Playwright's bundled Chromium installer does not support Ubuntu 26.04
-- [ ] T007 Create the source structure `src/app`, `src/domain/money`, `src/domain/balances`, `src/features`, `src/ui/primitives`, `src/ui/tokens`, `src/ui/layout`, `src/lib`, `src/styles`, `src/pages`, `supabase/migrations`, `supabase/tests`, `supabase/functions`, `tests/e2e`, and `tests/fixtures`
-- [ ] T008 Add `.env.example` with `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and a commented local-only `SUPABASE_SERVICE_ROLE_KEY` for seeding, plus validated client environment access in `src/lib/env.ts`
-- [ ] T009 Initialize the local Supabase project with `npx supabase init` and `supabase/config.jsonc`
-- [ ] T010 Add the Supabase client and generated-type placeholder in `src/lib/supabase.ts` and `src/lib/database.types.ts`
-- [ ] T011 Add the shared error mapper and query-key registry in `src/lib/errors.ts` and `src/lib/queryKeys.ts`
-- [ ] T012 Add the global CSS reset, design tokens, typography, and reduced-motion rules in `src/styles/global.css` and `src/ui/tokens/tokens.css`
-- [ ] T013 Add the app entry, providers, router skeleton, and error boundaries in `src/main.tsx`, `src/app/App.tsx`, `src/app/providers.tsx`, `src/app/ErrorBoundary.tsx`, and `src/app/RouteErrorBoundary.tsx`
-- [ ] T014 Write run, environment, migration, seed, and verification instructions in `README.md`, then initialize git with the first commit
+- [x] T001 Create the Vite React TypeScript scaffold with `package.json` (`dev`, `build`, `preview`, `typecheck`, `lint`, `format`, `test`, `test:e2e`, `seed:demo`), `index.html`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `.gitignore`, and `README.md`
+- [x] T002 Install runtime dependencies in `package.json`: `react@19`, `react-dom@19`, `react-router-dom@7`, `@tanstack/react-query@5`, `zod@3`, `@supabase/supabase-js@2`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-tabs`, `@radix-ui/react-toast`, and `@radix-ui/react-slot`
+- [x] T003 Install development dependencies in `package.json`: `vite@7`, `@vitejs/plugin-react`, `typescript@5`, `eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `prettier`, `vitest@3`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, and `@playwright/test`
+- [x] T004 Configure Vite, TypeScript, ESLint, and Prettier in `vite.config.ts`, `tsconfig*.json`, `eslint.config.js`, and `.prettierrc`
+- [x] T005 Configure Vitest and Testing Library in `vitest.config.ts` and `tests/setup.ts`
+- [x] T006 Configure Playwright in `playwright.config.ts` with a `webServer` entry, two browser profiles for two-user tests, and the system Google Chrome via `channel: 'chrome'` or `executablePath: '/usr/bin/google-chrome'` because Playwright's bundled Chromium installer does not support Ubuntu 26.04
+- [x] T007 Create the source structure `src/app`, `src/domain/money`, `src/domain/balances`, `src/features`, `src/ui/primitives`, `src/ui/tokens`, `src/ui/layout`, `src/lib`, `src/styles`, `src/pages`, `supabase/migrations`, `supabase/tests`, `supabase/functions`, `tests/e2e`, and `tests/fixtures`
+- [x] T008 Add `.env.example` with `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and a commented local-only `SUPABASE_SERVICE_ROLE_KEY` for seeding, plus validated client environment access in `src/lib/env.ts`
+- [x] T009 Initialize the local Supabase project with `npx supabase init` and `supabase/config.jsonc`
+- [x] T010 Add the Supabase client and generated-type placeholder in `src/lib/supabase.ts` and `src/lib/database.types.ts`
+- [x] T011 Add the shared error mapper and query-key registry in `src/lib/errors.ts` and `src/lib/queryKeys.ts`
+- [x] T012 Add the global CSS reset, design tokens, typography, and reduced-motion rules in `src/styles/global.css` and `src/ui/tokens/tokens.css`
+- [x] T013 Add the app entry, providers, router skeleton, and error boundaries in `src/main.tsx`, `src/app/App.tsx`, `src/app/providers.tsx`, `src/app/ErrorBoundary.tsx`, and `src/app/RouteErrorBoundary.tsx`
+- [x] T014 Write run, environment, migration, seed, and verification instructions in `README.md`, then initialize git with the first commit
 
 ---
 
