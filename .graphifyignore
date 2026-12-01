@@ -1,0 +1,10 @@
+node_modules/
+dist/
+graphify-out/
+playwright-report/
+test-results/
+.taste-skill/
+.supabase/
+.specify/
+.opencode/
+docs/rea/evidence/
