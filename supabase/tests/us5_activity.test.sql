@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(7);
+select plan(8);
 
 create temp table ctx (
   ada uuid,
@@ -117,6 +117,22 @@ select throws_ok(
   'P0001',
   'not_found',
   'a non-member cannot comment on the expense'
+);
+
+select tests.authenticate_as((select ada from ctx));
+select public.add_group_member((select group_id from ctx), 'cy@us5.test');
+select tests.reset_auth();
+
+select is(
+  (
+    select public.activity_json(id) ->> 'summary'
+    from public.activity_events
+    where type = 'member_joined'
+    order by id desc
+    limit 1
+  ),
+  'Ada added Cy to Activity group',
+  'an added member is named with the adder in the summary'
 );
 
 select * from finish();

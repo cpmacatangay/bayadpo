@@ -19,7 +19,7 @@ import { SplitLine } from "../balances/SplitLine";
 import { useDashboard } from "../dashboard/useDashboard";
 import { ExpenseRow } from "../expenses/ExpenseRow";
 import { SettlementHistory } from "../settlements/SettlementHistory";
-import { SettleSheet } from "../settlements/SettleSheet";
+import { SettleSheet, type SimplifiedHint } from "../settlements/SettleSheet";
 import type { SettleContext } from "../settlements/types";
 import { AddMemberSheet } from "./AddMemberSheet";
 import { removeGroupMember } from "./api";
@@ -40,6 +40,9 @@ export function GroupDetailPage() {
     "balances"
   );
   const [settleContext, setSettleContext] = useState<SettleContext | null>(null);
+  const [settleChoices, setSettleChoices] = useState<SettleContext[] | null>(null);
+  const [settleHint, setSettleHint] = useState<SimplifiedHint | null>(null);
+  const [settleOpen, setSettleOpen] = useState(false);
   const [addMemberOpen, setAddMemberOpen] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -131,7 +134,21 @@ export function GroupDetailPage() {
   const viewerDebts = settleDebts.filter(
     (debt) => debt.from_user_id === viewer.id || debt.to_user_id === viewer.id
   );
-  const firstViewerDebt = viewerDebts[0];
+
+  function contextFor(debt: {
+    from_user_id: string;
+    to_user_id: string;
+    amount_minor: number;
+  }): SettleContext {
+    return {
+      kind: "group",
+      group_id: group.id,
+      group_name: group.name,
+      from_user_id: debt.from_user_id,
+      to_user_id: debt.to_user_id,
+      amount_minor: debt.amount_minor
+    };
+  }
 
   function personFor(userId: string) {
     const member = memberMap.get(userId);
@@ -144,14 +161,21 @@ export function GroupDetailPage() {
   }
 
   function openSettle(debt: { from_user_id: string; to_user_id: string; amount_minor: number }) {
-    setSettleContext({
-      kind: "group",
-      group_id: group.id,
-      group_name: group.name,
-      from_user_id: debt.from_user_id,
-      to_user_id: debt.to_user_id,
-      amount_minor: debt.amount_minor
-    });
+    setSettleContext(contextFor(debt));
+    setSettleChoices(null);
+    setSettleHint(null);
+    setSettleOpen(true);
+  }
+
+  function openSettleChooser(hint: SimplifiedHint | null = null) {
+    setSettleContext(null);
+    setSettleHint(hint);
+    setSettleChoices(
+      viewerDebts
+        .map(contextFor)
+        .sort((a, b) => b.amount_minor - a.amount_minor)
+    );
+    setSettleOpen(true);
   }
 
   const myNet = data.my_net_minor;
@@ -164,8 +188,8 @@ export function GroupDetailPage() {
         subtitle={`${groupTypeLabel[group.group_type]} · ${formatMemberCount(group.member_count)}`}
         actions={
           <>
-            {firstViewerDebt ? (
-              <Button variant="secondary" onClick={() => openSettle(firstViewerDebt)}>
+            {viewerDebts.length > 0 ? (
+              <Button variant="secondary" onClick={() => openSettleChooser()}>
                 Record payment
               </Button>
             ) : null}
@@ -289,13 +313,6 @@ export function GroupDetailPage() {
                 ? "Simplified view nets everyone into the fewest transfers. It is a recommendation, not a payment record."
                 : "Original view shows every pairwise balance. Record payments from here."}
             </p>
-            {showSimplified ? (
-              <div className="debt-view-action">
-                <Button variant="secondary" size="sm" onClick={() => setShowSimplified(false)}>
-                  Switch to Original to settle
-                </Button>
-              </div>
-            ) : null}
             {debts.length === 0 ? (
               <p className="history-empty">Every balance in this group is settled.</p>
             ) : (
@@ -317,11 +334,31 @@ export function GroupDetailPage() {
                         }
                         lead={index === 0}
                       />
-                      {involved && !showSimplified ? (
+                      {involved ? (
                         <div className="debt-row__action">
-                          <Button variant="secondary" size="sm" onClick={() => openSettle(debt)}>
-                            Settle this
-                          </Button>
+                          {showSimplified ? (
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              onClick={() =>
+                                openSettleChooser({
+                                  otherName: personFor(
+                                    debt.from_user_id === viewer.id
+                                      ? debt.to_user_id
+                                      : debt.from_user_id
+                                  ).name,
+                                  amountMinor: debt.amount_minor,
+                                  viewerPays: debt.from_user_id === viewer.id
+                                })
+                              }
+                            >
+                              Settle actual debts
+                            </Button>
+                          ) : (
+                            <Button variant="secondary" size="sm" onClick={() => openSettle(debt)}>
+                              Settle this
+                            </Button>
+                          )}
                         </div>
                       ) : null}
                     </div>
@@ -487,11 +524,20 @@ export function GroupDetailPage() {
       </div>
 
       <SettleSheet
-        open={Boolean(settleContext)}
-        onOpenChange={(open) => !open && setSettleContext(null)}
+        open={settleOpen}
+        onOpenChange={(open) => {
+          setSettleOpen(open);
+          if (!open) {
+            setSettleContext(null);
+            setSettleChoices(null);
+            setSettleHint(null);
+          }
+        }}
         viewer={dashboard.profile}
         friends={dashboard.settle_counterparties}
         presetContext={settleContext}
+        scopedContexts={settleChoices}
+        simplifiedHint={settleHint}
       />
 
       {addMemberOpen ? <AddMemberSheet open onOpenChange={setAddMemberOpen} data={data} /> : null}

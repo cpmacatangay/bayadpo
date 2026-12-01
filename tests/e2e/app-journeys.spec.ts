@@ -105,6 +105,34 @@ test("group detail links to the expense record and its comments", async ({ page 
   await expect(page.getByRole("button", { name: "Post comment" })).toBeVisible();
 });
 
+test("settling in a group asks for the actual pairwise balance", async ({ page }) => {
+  await signIn(page);
+  await page.getByRole("link", { name: /Baguio Trip/ }).first().click();
+  await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
+
+  // The header no longer picks a counterparty for you.
+  await page.getByRole("button", { name: "Record payment" }).click();
+  let dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Record a payment" })).toBeVisible();
+  await expect(dialog.getByText("Which balance?")).toBeVisible();
+  await expect(dialog.locator(".settle-context--selected")).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: "Record payment" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+
+  // A simplified row explains itself instead of silently opening a different amount.
+  const row = page.locator(".debt-row").filter({ hasText: /you pay|pays you/ }).first();
+  await row.getByRole("button", { name: "Settle actual debts" }).click();
+  dialog = page.getByRole("dialog");
+  await expect(dialog.getByText(/Simplified view suggests/)).toBeVisible();
+  await expect(dialog.getByText("Which balance?")).toBeVisible();
+  await expect(dialog.locator(".settle-context--selected")).toHaveCount(0);
+
+  await dialog.locator(".settle-context").first().click();
+  await expect(dialog.getByRole("button", { name: "Record payment" })).toBeEnabled();
+  await page.keyboard.press("Escape");
+});
+
 test("a full group journey creates, settles, comments, and cleans up", async ({
   page,
   browser
@@ -144,6 +172,8 @@ test("a full group journey creates, settles, comments, and cleans up", async ({
 
   await page.getByRole("button", { name: "Record payment" }).click();
   const settle = page.getByRole("dialog");
+  await expect(settle.getByText("Which balance?")).toBeVisible();
+  await settle.locator(".settle-context").first().click();
   await expect(settle.getByText("Outstanding:")).toBeVisible();
   await settle.getByRole("button", { name: "Record payment" }).click();
   await expect(page.locator(".group-hero__label")).toHaveText("All square");

@@ -16,6 +16,12 @@ import { Sheet } from "../../ui/primitives/Sheet";
 import { Textarea } from "../../ui/primitives/Controls";
 import { useToast } from "../../ui/primitives/toastContext";
 
+export type SimplifiedHint = {
+  otherName: string;
+  amountMinor: number;
+  viewerPays: boolean;
+};
+
 type SettleSheetProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -23,6 +29,8 @@ type SettleSheetProps = {
   friends: DashboardCounterparty[];
   presetFriendId?: string | null;
   presetContext?: SettleContext | null;
+  scopedContexts?: SettleContext[] | null;
+  simplifiedHint?: SimplifiedHint | null;
 };
 
 function nameFor(context: SettleContext, viewerId: string, friends: DashboardCounterparty[]) {
@@ -36,7 +44,9 @@ export function SettleSheet({
   viewer,
   friends,
   presetFriendId = null,
-  presetContext = null
+  presetContext = null,
+  scopedContexts = null,
+  simplifiedHint = null
 }: SettleSheetProps) {
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -80,17 +90,21 @@ export function SettleSheet({
 
   const optionsQuery = useSettleOptions(friendId);
   const contexts = useMemo(
-    () => (presetContext ? [presetContext] : (optionsQuery.data?.contexts ?? [])),
-    [optionsQuery.data, presetContext]
+    () =>
+      presetContext
+        ? [presetContext]
+        : (scopedContexts ?? optionsQuery.data?.contexts ?? []),
+    [optionsQuery.data, presetContext, scopedContexts]
   );
 
   useEffect(() => {
-    if (!open || presetContext || autoSelected.current || contexts.length === 0) return;
+    if (!open || presetContext || scopedContexts || autoSelected.current || contexts.length === 0)
+      return;
     const first = contexts[0];
     autoSelected.current = true;
     setContextKey(`${first.kind}:${first.group_id ?? "direct"}`);
     setAmountMinor(first.amount_minor);
-  }, [contexts, open, presetContext]);
+  }, [contexts, open, presetContext, scopedContexts]);
 
   const selectedContext =
     contexts.find((context) => `${context.kind}:${context.group_id ?? "direct"}` === contextKey) ??
@@ -146,7 +160,9 @@ export function SettleSheet({
   const title = presetContext ? "Record this payment" : "Record a payment";
   const description = presetContext
     ? "This clears part or all of one balance. BayadPo records it; it never moves money."
-    : "Choose a balance, then record the payment you already made outside BayadPo.";
+    : scopedContexts
+      ? "Choose the actual balance this payment clears. The simplified group view is only a suggestion; BayadPo records payments against real pair debts."
+      : "Choose a balance, then record the payment you already made outside BayadPo.";
 
   return (
     <Sheet
@@ -178,7 +194,18 @@ export function SettleSheet({
           </p>
         ) : null}
 
-        {!presetContext && !presetFriendId ? (
+        {simplifiedHint ? (
+          <p className="settle-form__notice" role="note">
+            Simplified view suggests{" "}
+            {simplifiedHint.viewerPays
+              ? `you pay ${simplifiedHint.otherName}`
+              : `${simplifiedHint.otherName} pays you`}{" "}
+            <Money minor={simplifiedHint.amountMinor} size="sm" />. Payments are recorded against the
+            actual pairwise balances below, so choose the one that matches what you paid.
+          </p>
+        ) : null}
+
+        {!presetContext && !scopedContexts && !presetFriendId ? (
           <fieldset className="settle-form__group">
             <legend className="field__label">Who are you settling with?</legend>
             {openFriends.length === 0 ? (
@@ -218,18 +245,20 @@ export function SettleSheet({
           </fieldset>
         ) : null}
 
-        {friendId && !presetContext ? (
+        {!presetContext && (friendId || scopedContexts) ? (
           <fieldset className="settle-form__group">
             <legend className="field__label">Which balance?</legend>
-            {optionsQuery.isPending ? (
+            {!scopedContexts && optionsQuery.isPending ? (
               <p className="settle-form__empty">Loading balances…</p>
-            ) : optionsQuery.isError ? (
+            ) : !scopedContexts && optionsQuery.isError ? (
               <p className="form-error" role="alert">
                 {errorMessage(optionsQuery.error)}
               </p>
             ) : contexts.length === 0 ? (
               <p className="settle-form__empty">
-                There's no settleable balance with this friend right now.
+                {scopedContexts
+                  ? "There's no pairwise balance for you to settle in this group."
+                  : "There's no settleable balance with this friend right now."}
               </p>
             ) : (
               <div className="settle-contexts">
