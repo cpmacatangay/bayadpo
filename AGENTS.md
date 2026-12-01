@@ -2,10 +2,11 @@
 
 ## Environment
 
-- Canonical checkout: `/home/cpm/bayadpo` on WSL2 **Ubuntu 26.04**. Run commands directly from this
-  Linux directory with Linux paths.
-- Do **not** wrap commands in `wsl -d ...`, and do not introduce `C:\...` or `/mnt/c/...` paths.
-  Single Vite app, one package, no workspace or monorepo.
+- Canonical checkout: `C:\projects\bayadpo` on **Windows**. Run commands directly from this
+  directory with Windows paths; do not wrap them in `wsl -d ...` or refer to `/mnt/c/...`.
+- Local Supabase runs through Docker Desktop (`npx supabase start`). The stack keeps its database in
+  Docker volumes, so it survives checkout changes; `.env.local` holds the local URL and keys.
+- Single Vite app, one package, no workspace or monorepo.
 - Prefer the `edit`/`write` tools for file changes. Shell heredocs containing `"`, backticks, or
   `$` are error-prone; write the file with the file tools instead.
 - Do not run `npm run format` across the whole repo before a focused change; it reformats specs and

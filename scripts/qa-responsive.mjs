@@ -7,7 +7,11 @@ const widths = [360, 390, 412, 430, 1440];
 await mkdir(outDir, { recursive: true });
 
 const browser = await chromium.launch({
-  executablePath: "/usr/bin/google-chrome",
+  executablePath:
+    process.env.BAYADPO_CHROME ??
+    (process.platform === "win32"
+      ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      : "/usr/bin/google-chrome"),
   headless: true,
   args: ["--no-sandbox"]
 });

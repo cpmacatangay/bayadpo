@@ -6,7 +6,11 @@ const outDir = process.env.BAYADPO_OUT_DIR ?? ".taste-skill/mobile";
 await mkdir(outDir, { recursive: true });
 
 const browser = await chromium.launch({
-  executablePath: "/usr/bin/google-chrome",
+  executablePath:
+    process.env.BAYADPO_CHROME ??
+    (process.platform === "win32"
+      ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      : "/usr/bin/google-chrome"),
   headless: true,
   args: ["--no-sandbox"]
 });
