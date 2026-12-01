@@ -144,9 +144,11 @@ specs/                Spec Kit feature documents
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+This project has a knowledge graph at `graphify-out/` with god nodes, community structure, and
+cross-file relationships. The graphify skill and its OpenCode plugin are installed globally, not in
+this repo: `~/.config/opencode/skills/graphify/` and `~/.config/opencode/plugins/graphify.js`.
 
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+When the user types `/graphify`, use the installed graphify skill before doing anything else.
 
 Rules:
 
