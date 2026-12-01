@@ -1,7 +1,7 @@
 ---
 version: 1
-slug: "src-pages-dashboardpage-tsx"
-primary_target: "src/pages/DashboardPage.tsx"
+slug: "src-features-dashboard-dashboardpage-tsx"
+primary_target: "src/features/dashboard/DashboardPage.tsx"
 related_targets: ["route:/login","route:/signup"]
 ---
 
