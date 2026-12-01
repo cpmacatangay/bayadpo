@@ -38,6 +38,10 @@ function nameFor(context: SettleContext, viewerId: string, friends: DashboardCou
   return friends.find((friend) => friend.user_id === otherId)?.display_name ?? "this friend";
 }
 
+function contextKeyFor(context: SettleContext) {
+  return `${context.kind}:${context.group_id ?? "direct"}:${context.from_user_id}:${context.to_user_id}`;
+}
+
 export function SettleSheet({
   open,
   onOpenChange,
@@ -52,7 +56,7 @@ export function SettleSheet({
   const { toast } = useToast();
   const [friendId, setFriendId] = useState<string | null>(presetFriendId);
   const [contextKey, setContextKey] = useState<string | null>(
-    presetContext ? `${presetContext.kind}:${presetContext.group_id ?? "direct"}` : null
+    presetContext ? contextKeyFor(presetContext) : null
   );
   const [amountMinor, setAmountMinor] = useState<number | null>(null);
   const [settlementDate, setSettlementDate] = useState(todayManilaISO());
@@ -82,9 +86,7 @@ export function SettleSheet({
     setSettlementDate(todayManilaISO());
     setNote("");
     setFormError(null);
-    setContextKey(
-      presetContext ? `${presetContext.kind}:${presetContext.group_id ?? "direct"}` : null
-    );
+    setContextKey(presetContext ? contextKeyFor(presetContext) : null);
     autoSelected.current = Boolean(presetContext);
   }, [open, presetContext, presetFriendId]);
 
@@ -102,13 +104,12 @@ export function SettleSheet({
       return;
     const first = contexts[0];
     autoSelected.current = true;
-    setContextKey(`${first.kind}:${first.group_id ?? "direct"}`);
+    setContextKey(contextKeyFor(first));
     setAmountMinor(first.amount_minor);
   }, [contexts, open, presetContext, scopedContexts]);
 
   const selectedContext =
-    contexts.find((context) => `${context.kind}:${context.group_id ?? "direct"}` === contextKey) ??
-    null;
+    contexts.find((context) => contextKeyFor(context) === contextKey) ?? null;
 
   const mutation = useMutation({
     mutationFn: createSettlement,
@@ -263,7 +264,7 @@ export function SettleSheet({
             ) : (
               <div className="settle-contexts">
                 {contexts.map((context) => {
-                  const key = `${context.kind}:${context.group_id ?? "direct"}`;
+                  const key = contextKeyFor(context);
                   const otherName = nameFor(context, viewer.id, friends);
                   return (
                     <label

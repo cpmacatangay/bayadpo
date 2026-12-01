@@ -117,6 +117,16 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   await expect(dialog.getByText("Which balance?")).toBeVisible();
   await expect(dialog.locator(".settle-context--selected")).toHaveCount(0);
   await expect(dialog.getByRole("button", { name: "Record payment" })).toBeDisabled();
+
+  // Two balances exist; picking the second must select that person, not the first.
+  const contexts = dialog.locator(".settle-context");
+  await expect(contexts).toHaveCount(2);
+  await contexts.filter({ hasText: "Cy" }).click();
+  await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
+  await expect(dialog.locator(".settle-form__summary")).toContainText("Cy");
+  await expect(dialog.locator(".settle-form__summary")).not.toContainText("Ben");
+  await expect(dialog.locator("#settle-amount")).toHaveValue("737.33");
+  await expect(dialog.locator(".settle-form__hint")).toContainText("737.33");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 
@@ -129,6 +139,7 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   await expect(dialog.locator(".settle-context--selected")).toHaveCount(0);
 
   await dialog.locator(".settle-context").first().click();
+  await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
   await expect(dialog.getByRole("button", { name: "Record payment" })).toBeEnabled();
   await page.keyboard.press("Escape");
 });
