@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T10:30:00Z",
+  "generatedAt": "2026-12-01T15:06:23.801Z",
   "title": "Design System: BayadPo",
   "extensions": {
     "colorMeta": {
@@ -8,49 +8,541 @@
         "role": "neutral",
         "displayName": "Counter Grey",
         "canonical": "#f3f5f7",
-        "tonalRamp": ["#111416", "#1f2428", "#3c4349", "#5b646b", "#828c94", "#b4bdc4", "#dde3e8", "#f3f5f7"]
+        "tonalRamp": [
+          "#111416",
+          "#1f2428",
+          "#3c4349",
+          "#5b646b",
+          "#828c94",
+          "#b4bdc4",
+          "#dde3e8",
+          "#f3f5f7"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Receipt White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#cecece",
+          "#eeeeee"
+        ]
+      },
+      "surface-sunken": {
+        "role": "neutral",
+        "displayName": "Sunken Paper",
+        "canonical": "#f7f9fa",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262727",
+          "#444546",
+          "#656667",
+          "#88898a",
+          "#adaeaf",
+          "#cdcece",
+          "#edefef"
+        ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Receipt Ink",
         "canonical": "#1b1d1f",
-        "tonalRamp": ["#0b0c0d", "#1b1d1f", "#3d4145", "#5c6064", "#8a9299", "#b3bbc2", "#d9dfe4", "#f3f5f7"]
+        "tonalRamp": [
+          "#0b0c0d",
+          "#1b1d1f",
+          "#3d4145",
+          "#5c6064",
+          "#8a9299",
+          "#b3bbc2",
+          "#d9dfe4",
+          "#f3f5f7"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3d4145",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242729",
+          "#424549",
+          "#62676b",
+          "#858a8e",
+          "#abaeb2",
+          "#cbced1",
+          "#eceff1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5c6064",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242729",
+          "#424548",
+          "#63676a",
+          "#868a8d",
+          "#abaeb2",
+          "#cbced1",
+          "#eceff1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Ledger Line",
+        "canonical": "#e3e8ec",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242729",
+          "#424548",
+          "#63676a",
+          "#868a8d",
+          "#abaeb1",
+          "#cbced1",
+          "#eceff1"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Line",
+        "canonical": "#eef1f4",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#252728",
+          "#434547",
+          "#646669",
+          "#87898c",
+          "#acaeb0",
+          "#ccced0",
+          "#edeff0"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "#8a9299",
+        "tonalRamp": [
+          "#090c0e",
+          "#23272b",
+          "#40464b",
+          "#60676d",
+          "#838a90",
+          "#a8afb4",
+          "#c9ced3",
+          "#eaeff3"
+        ]
       },
       "accent": {
         "role": "primary",
         "displayName": "Cobalt Signal",
         "canonical": "#1d5fd6",
-        "tonalRamp": ["#071e42", "#0a2f63", "#0f418a", "#1655b4", "#1d5fd6", "#4d86e4", "#a7c9f4", "#e4f1ff"]
+        "tonalRamp": [
+          "#071e42",
+          "#0a2f63",
+          "#0f418a",
+          "#1655b4",
+          "#1d5fd6",
+          "#4d86e4",
+          "#a7c9f4",
+          "#e4f1ff"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Deep Cobalt Ink",
+        "canonical": "#0a3a80",
+        "tonalRamp": [
+          "#000827",
+          "#082450",
+          "#1f437c",
+          "#3865ab",
+          "#5d89cf",
+          "#88afed",
+          "#add0ff",
+          "#d3f0ff"
+        ]
+      },
+      "accent-field": {
+        "role": "primary",
+        "displayName": "Cobalt Field",
+        "canonical": "#eaf4ff",
+        "tonalRamp": [
+          "#080c0f",
+          "#22272c",
+          "#3f464d",
+          "#5f6770",
+          "#828a93",
+          "#a8afb7",
+          "#c8ced5",
+          "#eaeff5"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Cobalt Soft",
+        "canonical": "#e4f1ff",
+        "tonalRamp": [
+          "#070c10",
+          "#21272e",
+          "#3d464f",
+          "#5d6773",
+          "#808a96",
+          "#a6afb9",
+          "#c6cfd8",
+          "#e8eff7"
+        ]
       },
       "positive": {
         "role": "secondary",
         "displayName": "Quiet Green",
         "canonical": "#1f6b3a",
-        "tonalRamp": ["#071d0e", "#0f4a24", "#1f6b3a", "#2f8a4f", "#67b37f", "#9fd3b0", "#cfead8", "#e2f6e8"]
+        "tonalRamp": [
+          "#071d0e",
+          "#0f4a24",
+          "#1f6b3a",
+          "#2f8a4f",
+          "#67b37f",
+          "#9fd3b0",
+          "#cfead8",
+          "#e2f6e8"
+        ]
+      },
+      "positive-soft": {
+        "role": "secondary",
+        "displayName": "Quiet Green Wash",
+        "canonical": "#e2f6e8",
+        "tonalRamp": [
+          "#060d08",
+          "#1f2922",
+          "#3c4940",
+          "#5a6b60",
+          "#7e8e83",
+          "#a4b2a8",
+          "#c5d2c9",
+          "#e7f2ea"
+        ]
+      },
+      "positive-ink": {
+        "role": "secondary",
+        "displayName": "Quiet Green Ink",
+        "canonical": "#0f4a24",
+        "tonalRamp": [
+          "#001002",
+          "#0c2e17",
+          "#255031",
+          "#3f744d",
+          "#659770",
+          "#8fbb98",
+          "#b4d9bb",
+          "#d9f8df"
+        ]
+      },
+      "warning-soft": {
+        "role": "warning",
+        "displayName": "Warning Wash",
+        "canonical": "#fff1d6",
+        "tonalRamp": [
+          "#0f0a03",
+          "#2c2518",
+          "#4d4432",
+          "#70654e",
+          "#938872",
+          "#b7ad99",
+          "#d6cdbc",
+          "#f5eedf"
+        ]
+      },
+      "warning-ink": {
+        "role": "warning",
+        "displayName": "Warning Ink",
+        "canonical": "#5c3200",
+        "tonalRamp": [
+          "#180600",
+          "#3a1f04",
+          "#5f3c1b",
+          "#875b33",
+          "#aa7f59",
+          "#cca584",
+          "#e8c7aa",
+          "#ffe9d0"
+        ]
+      },
+      "danger": {
+        "role": "danger",
+        "displayName": "Danger Red",
+        "canonical": "#a21e2a",
+        "tonalRamp": [
+          "#260000",
+          "#500009",
+          "#7e1820",
+          "#af3439",
+          "#d55e5d",
+          "#f48c88",
+          "#ffb1ad",
+          "#ffd7d3"
+        ]
+      },
+      "danger-soft": {
+        "role": "danger",
+        "displayName": "Danger Wash",
+        "canonical": "#ffedf0",
+        "tonalRamp": [
+          "#0f090a",
+          "#2d2425",
+          "#4d4244",
+          "#706264",
+          "#938587",
+          "#b7aaac",
+          "#d6cacc",
+          "#f5eced"
+        ]
       },
       "tile-blue-bg": {
         "role": "identity",
         "displayName": "Blue Identity",
         "canonical": "#dcebff",
-        "tonalRamp": ["#123c78", "#23548f", "#3f73ad", "#6e9bca", "#9bbfe0", "#c0d8ef", "#dcebff", "#f2f8ff"]
+        "tonalRamp": [
+          "#123c78",
+          "#23548f",
+          "#3f73ad",
+          "#6e9bca",
+          "#9bbfe0",
+          "#c0d8ef",
+          "#dcebff",
+          "#f2f8ff"
+        ]
+      },
+      "tile-blue-ink": {
+        "role": "identity",
+        "displayName": "Blue Identity Ink",
+        "canonical": "#123c78",
+        "tonalRamp": [
+          "#000924",
+          "#0c254b",
+          "#244575",
+          "#3d66a3",
+          "#628ac7",
+          "#8cb0e5",
+          "#b0d0fe",
+          "#d6f0ff"
+        ]
       },
       "tile-green-bg": {
         "role": "identity",
         "displayName": "Green Identity",
         "canonical": "#d9f2e3",
-        "tonalRamp": ["#14533a", "#1d6c4a", "#368c64", "#62ab83", "#8dc8a6", "#b7e3c9", "#d9f2e3", "#f1fbf5"]
+        "tonalRamp": [
+          "#14533a",
+          "#1d6c4a",
+          "#368c64",
+          "#62ab83",
+          "#8dc8a6",
+          "#b7e3c9",
+          "#d9f2e3",
+          "#f1fbf5"
+        ]
+      },
+      "tile-green-ink": {
+        "role": "identity",
+        "displayName": "Green Identity Ink",
+        "canonical": "#14533a",
+        "tonalRamp": [
+          "#001006",
+          "#082e1f",
+          "#214f3b",
+          "#3c735a",
+          "#62977d",
+          "#8dbaa3",
+          "#b2d8c4",
+          "#d7f8e6"
+        ]
       },
       "tile-amber-bg": {
         "role": "identity",
         "displayName": "Amber Identity",
         "canonical": "#ffe8c9",
-        "tonalRamp": ["#6b3a00", "#8f5000", "#b36b12", "#d18e3d", "#e2ac66", "#f4d3a3", "#ffe8c9", "#fff8ee"]
+        "tonalRamp": [
+          "#6b3a00",
+          "#8f5000",
+          "#b36b12",
+          "#d18e3d",
+          "#e2ac66",
+          "#f4d3a3",
+          "#ffe8c9",
+          "#fff8ee"
+        ]
+      },
+      "tile-amber-ink": {
+        "role": "identity",
+        "displayName": "Amber Identity Ink",
+        "canonical": "#6b3a00",
+        "tonalRamp": [
+          "#190500",
+          "#3c1e00",
+          "#623a14",
+          "#8a592c",
+          "#af7d53",
+          "#d0a480",
+          "#ecc5a6",
+          "#ffe8cd"
+        ]
       },
       "tile-rose-bg": {
         "role": "identity",
         "displayName": "Rose Identity",
         "canonical": "#ffe0e6",
-        "tonalRamp": ["#6f1d30", "#8f2a41", "#b7445d", "#d2667e", "#e78fa4", "#f5c2cc", "#ffe0e6", "#fff5f7"]
+        "tonalRamp": [
+          "#6f1d30",
+          "#8f2a41",
+          "#b7445d",
+          "#d2667e",
+          "#e78fa4",
+          "#f5c2cc",
+          "#ffe0e6",
+          "#fff5f7"
+        ]
+      },
+      "tile-rose-ink": {
+        "role": "identity",
+        "displayName": "Rose Identity Ink",
+        "canonical": "#6f1d30",
+        "tonalRamp": [
+          "#1f0005",
+          "#44121d",
+          "#6e2c38",
+          "#9a4856",
+          "#bf6d79",
+          "#e097a0",
+          "#fbbac1",
+          "#ffdee4"
+        ]
+      },
+      "tile-plum-bg": {
+        "role": "identity",
+        "displayName": "Plum Identity",
+        "canonical": "#efdffb",
+        "tonalRamp": [
+          "#0e0812",
+          "#2b2331",
+          "#4b4053",
+          "#6d6077",
+          "#90839a",
+          "#b4a9bd",
+          "#d3c9db",
+          "#f3ebfa"
+        ]
+      },
+      "tile-plum-ink": {
+        "role": "identity",
+        "displayName": "Plum Identity Ink",
+        "canonical": "#51206b",
+        "tonalRamp": [
+          "#140120",
+          "#341645",
+          "#57326d",
+          "#7d4f99",
+          "#a073bd",
+          "#c39cdc",
+          "#e0bef7",
+          "#fee2ff"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink Hover",
+        "canonical": "#303438",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242729",
+          "#424549",
+          "#62676b",
+          "#858a8e",
+          "#abaeb2",
+          "#cbced1",
+          "#eceff2"
+        ]
+      },
+      "control-border-hover": {
+        "role": "neutral",
+        "displayName": "Control Border Hover",
+        "canonical": "#6f777e",
+        "tonalRamp": [
+          "#080c0e",
+          "#23272b",
+          "#40464b",
+          "#60676e",
+          "#838a91",
+          "#a8afb5",
+          "#c9cfd4",
+          "#eaeff3"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder Grey",
+        "canonical": "#6b7177",
+        "tonalRamp": [
+          "#090b0e",
+          "#23272a",
+          "#41464a",
+          "#61676c",
+          "#848a8f",
+          "#aaafb4",
+          "#caced3",
+          "#ebeff3"
+        ]
+      },
+      "control-border-soft": {
+        "role": "neutral",
+        "displayName": "Soft Control Border",
+        "canonical": "#ccd3d9",
+        "tonalRamp": [
+          "#090b0e",
+          "#23272a",
+          "#41464a",
+          "#61676c",
+          "#848a8f",
+          "#a9afb3",
+          "#caced2",
+          "#ebeff2"
+        ]
+      },
+      "on-ink-link": {
+        "role": "neutral",
+        "displayName": "On-Ink Link",
+        "canonical": "#cfe2ff",
+        "tonalRamp": [
+          "#060b15",
+          "#1d2735",
+          "#394659",
+          "#57677f",
+          "#7a8aa2",
+          "#a1afc4",
+          "#c2cfe1",
+          "#e5efff"
+        ]
+      },
+      "on-ink-muted": {
+        "role": "neutral",
+        "displayName": "On-Ink Muted",
+        "canonical": "#c9ced4",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#424549",
+          "#62666c",
+          "#858a8f",
+          "#abaeb3",
+          "#cbced2",
+          "#eceff2"
+        ]
       }
     },
     "typographyMeta": {
@@ -61,7 +553,8 @@
       "display": {
         "displayName": "Net Balance",
         "purpose": "The viewer's net position; the largest figure on the home."
-      },      "title": {
+      },
+      "title": {
         "displayName": "Page Title",
         "purpose": "The single h1 on each working screen."
       },
@@ -84,6 +577,34 @@
       "wordmark": {
         "displayName": "Wordmark",
         "purpose": "The BayadPo lockup only; not a running-text size."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Secondary emphasis inside cards and tickets."
+      },
+      "lead-strong": {
+        "displayName": "Lead Strong",
+        "purpose": "Hero-adjacent amounts in balance and settle cards."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, inputs, and list controls on desktop."
+      },
+      "control-mobile": {
+        "displayName": "Control Mobile",
+        "purpose": "16px control type on coarse pointers so iOS does not zoom."
+      },
+      "activity": {
+        "displayName": "Activity",
+        "purpose": "Dense activity and history rows."
+      },
+      "display-phone": {
+        "displayName": "Display Phone",
+        "purpose": "The net balance on a phone."
+      },
+      "lead-phone": {
+        "displayName": "Lead Phone",
+        "purpose": "Secondary emphasis on a phone."
       }
     },
     "shadows": [
@@ -123,13 +644,34 @@
         "name": "slow",
         "value": "240ms",
         "purpose": "Sheets and surface changes."
+      },
+      {
+        "name": "pop",
+        "value": "150ms",
+        "purpose": "Menus and small popovers opening from a trigger."
       }
     ],
     "breakpoints": [
-      { "name": "phone", "value": "640px" },
-      { "name": "tablet", "value": "900px" },
-      { "name": "nav-fold", "value": "1023px" },
-      { "name": "home-single-column", "value": "1100px" }
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "nav-fold",
+        "value": "1023px"
+      },
+      {
+        "name": "home-single-column",
+        "value": "1100px"
+      },
+      {
+        "name": "auth-split",
+        "value": "960px"
+      }
     ]
   },
   "components": [
@@ -172,11 +714,19 @@
       "description": "The signature debt line: debtor, amount, creditor, direction in words.",
       "html": "<div class=\"ds-split\"><span class=\"ds-split-person\"><span class=\"ds-split-avatar\">B</span>Ben</span><span class=\"ds-split-middle\"><span class=\"ds-split-label\">owes you</span><strong>₱896.67</strong></span><span class=\"ds-split-person ds-split-right\"><span class=\"ds-split-avatar\">A</span>You</span></div>",
       "css": ".ds-split { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 10px; padding: 12px 0 10px; border-top: 2px solid var(--color-ink); background: transparent; color: var(--color-ink); font-family: var(--font-sans); } .ds-split-person { display: inline-flex; min-width: 0; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; } .ds-split-right { justify-content: flex-end; } .ds-split-avatar { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 12px; background: var(--tile-green-bg, #d9f2e3); color: var(--tile-green-ink, #14533a); font-size: 12px; font-weight: 600; } .ds-split-middle { display: grid; justify-items: center; gap: 2px; text-align: center; } .ds-split-label { font-size: 11px; font-weight: 500; } .ds-split-middle strong { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "The desktop 240px sidebar; active row is a quiet sunken pill.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">Bayad<span>Po</span></span><a class=\"ds-nav-item ds-nav-active\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/></svg>Your tab</a><a class=\"ds-nav-item\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M2.5 21c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M17 15c2.8.3 4.5 2.3 4.5 5\"/></svg>Friends</a><a class=\"ds-nav-item\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h4l2.5-7 5 14 2.5-7h4\"/></svg>Activity</a><a class=\"ds-nav-item ds-nav-foot\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3.2\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.6.62 1.06 1.24 1.13H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.87Z\"/></svg>Settings</a></nav>",
+      "css": ".ds-nav { display: grid; gap: 4px; width: 240px; padding: 24px 16px; background: var(--color-surface); color: var(--color-ink); font-family: var(--font-sans); } .ds-nav-brand { padding: 0 12px 18px; font-size: 17px; font-weight: 600; letter-spacing: -0.04em; } .ds-nav-brand span { color: var(--color-accent); } .ds-nav-item { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--color-ink-soft); font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color 120ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav-item svg { width: 19px; height: 19px; flex: none; } .ds-nav-item:hover { background: var(--color-surface-sunken); } .ds-nav-active { background: var(--color-surface-sunken); color: var(--color-ink); } .ds-nav-foot { margin-top: 12px; }"
     }
   ],
   "narrative": {
     "northStar": "The Split Receipt",
-    "overview": "BayadPo is the tab you keep with your people: a white receipt on a cool pale counter, split cleanly between what you paid and what you still owe. The interface is flat, quiet, and exact. The money is the loudest thing on the screen, not the chrome. Pale identity tiles give every person a place, while ink and paper carry the structure.",
+    "overview": "BayadPo is the tab you keep with your people: a white receipt on a cool pale counter, split cleanly between what you paid and what you still owe. The interface is flat, quiet, and exact. The money is the loudest thing on the screen, not the chrome. Pale identity tiles give every person a place, while ink and paper carry the structure.\n\nThe system is deliberately consumer-first, not bank-first. It borrows the friendliness of a pastel wallet and the discipline of a ledger: one large radius, one typeface, one hundred percent of the typeface loaded, and no decorative dashboard furniture. The auth entry may be generous and brand-led; the working screens stay compact and scan first.",
     "keyCharacteristics": [
       "Flat white cards on a cool pale ground; shadows only on true overlays.",
       "Ink chrome, near-black primary actions, cobalt only on links, selection, focus, and data.",
