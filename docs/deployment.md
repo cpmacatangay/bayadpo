@@ -12,6 +12,7 @@ auto-deployed from a normal `main` push.
 | Name | Used by |
 | --- | --- |
 | `SUPABASE_ACCESS_TOKEN` | `supabase link`, `db push`, `functions deploy` |
+| `SUPABASE_PROJECT_REF` | `supabase link`, `functions deploy` |
 | `SUPABASE_DB_PASSWORD` | `supabase link`, `db push` |
 | `VITE_SUPABASE_URL` | production frontend build |
 | `VITE_SUPABASE_ANON_KEY` | production frontend build |
@@ -28,8 +29,8 @@ auto-deployed from a normal `main` push.
 ## Supabase Cloud
 
 1. Create the production project and copy its URL and publishable/anon key.
-2. Run the workflow once with an intentionally empty `v*` tag test, or run
-   `supabase link && supabase db push` locally against the project.
+2. Set the environment secrets and variables above, then run the workflow manually or push a `v*`
+   tag. You can also run `supabase link && supabase db push` locally against the project.
 3. Deploy the Edge Function: `supabase functions deploy delete-account --project-ref <ref>`.
    Supabase provides `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to
    functions automatically.
