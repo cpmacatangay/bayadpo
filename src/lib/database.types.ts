@@ -776,6 +776,7 @@ export type Database = {
           to_user_id: string;
         }[];
       };
+      is_active_user: { Args: { p_user: string }; Returns: boolean };
       is_friend_of: { Args: { p_a: string; p_b: string }; Returns: boolean };
       is_group_member: { Args: { p_group: string; p_user: string }; Returns: boolean };
       is_group_owner: { Args: { p_group: string; p_user: string }; Returns: boolean };

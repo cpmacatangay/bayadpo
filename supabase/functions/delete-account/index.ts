@@ -57,5 +57,8 @@ Deno.serve(async (request) => {
   });
   if (banError) return json({ error: "Your record closed, but the sign-in ban failed." }, 500);
 
+  const accessToken = authorization.replace(/^Bearer\s+/i, "");
+  await admin.auth.admin.signOut(accessToken, "global").catch(() => null);
+
   return json({ success: true });
 });

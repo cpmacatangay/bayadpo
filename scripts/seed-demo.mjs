@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { assertLocalSeedUrl } from "./seed-guard.mjs";
 
 const url = process.env.VITE_SUPABASE_URL;
 const anonKey = process.env.VITE_SUPABASE_ANON_KEY;
@@ -9,6 +10,8 @@ if (!url || !anonKey || !serviceKey) {
     "Set VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in .env.local."
   );
 }
+
+assertLocalSeedUrl(url);
 
 const admin = createClient(url, serviceKey, {
   auth: { autoRefreshToken: false, persistSession: false }

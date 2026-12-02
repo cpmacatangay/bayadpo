@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(11);
+select plan(12);
 
 create temp table ctx (
   ada uuid,
@@ -72,6 +72,19 @@ select
   ) as shared_id;
 
 grant select on owned_groups to authenticated;
+
+select tests.create_expense(
+  null,
+  (select ada from ctx),
+  'Direct closure',
+  1000,
+  'equal',
+  jsonb_build_array(
+    jsonb_build_object('user_id', (select ada from ctx), 'paid_share_minor', 500),
+    jsonb_build_object('user_id', (select ben from ctx), 'paid_share_minor', 500)
+  )
+);
+
 select tests.authenticate_as((select ada from ctx));
 
 select is(
@@ -117,6 +130,12 @@ select throws_ok(
   'P0001',
   'not_authenticated',
   'a closed profile cannot use RPCs with an old token'
+);
+
+select is(
+  (select count(*) from public.expenses),
+  0::bigint,
+  'a closed profile cannot read direct expenses'
 );
 
 select * from finish();
