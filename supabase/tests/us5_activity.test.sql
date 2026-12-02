@@ -123,6 +123,8 @@ select tests.authenticate_as((select ada from ctx));
 select public.add_group_member((select group_id from ctx), 'cy@us5.test');
 select tests.reset_auth();
 
+update public.profiles set display_name = 'Cy Renamed' where id = (select cy from ctx);
+
 select is(
   (
     select public.activity_json(id) ->> 'summary'
@@ -132,7 +134,7 @@ select is(
     limit 1
   ),
   'Ada added Cy to Activity group',
-  'an added member is named with the adder in the summary'
+  'the summary keeps the name from when the member joined'
 );
 
 select * from finish();
