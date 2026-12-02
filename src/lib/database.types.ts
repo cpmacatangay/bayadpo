@@ -796,6 +796,7 @@ export type Database = {
       };
       lock_group: { Args: { p_group: string }; Returns: undefined };
       lock_user_pair: { Args: { p_a: string; p_b: string }; Returns: undefined };
+      lock_user_pairs: { Args: { p_users: string[] }; Returns: undefined };
       non_group_pair_net: { Args: { p_a: string; p_b: string }; Returns: number };
       remove_friend: { Args: { p_user_id: string }; Returns: Json };
       remove_group_member: { Args: { p_group_id: string; p_user_id: string }; Returns: Json };
