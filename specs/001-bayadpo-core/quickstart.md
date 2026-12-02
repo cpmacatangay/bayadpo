@@ -7,12 +7,11 @@ tutorial. Run it from the BayadPo repository root.
 
 ## Prerequisites
 
-- Windows 11 with WSL2 or a native shell
+- Windows 11
 - Node.js 20 LTS and npm 10+
 - Docker Desktop (for local Supabase)
 - Supabase CLI (`npx supabase --version` or a global `supabase`)
-- Google Chrome for Linux, used by Playwright through `channel: 'chrome'` because the bundled
-  Chromium installer does not support Ubuntu 26.04
+- Google Chrome installed system-wide; Playwright uses `channel: 'chrome'`
 - Two browser profiles or one normal + one private window for two-user tests
 - No Splitwise account or API access is required for the app's own validation; the separate REA
   research plan requires the owner's own account with synthetic data
@@ -20,11 +19,11 @@ tutorial. Run it from the BayadPo repository root.
 ## Setup
 
 ```bash
-cd /home/cpm/bayadpo
+cd C:\projects\bayadpo
 npm install
 npx supabase start
 npx supabase db reset
-cp .env.example .env.local
+Copy-Item .env.example .env.local
 npm run dev
 ```
 

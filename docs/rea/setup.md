@@ -1,12 +1,13 @@
 # REA Capture Setup
 
 **Date**: 2026-11-30
-**Project**: `/home/cpm/bayadpo`
+**Project**: `C:\projects\bayadpo`
 
 ## Browser
 
-Playwright's bundled Chromium installer rejects Ubuntu 26.04. The capture browser is Google Chrome for
-Linux, installed from the official `.deb`:
+The current checkout uses the system Google Chrome on Windows through Playwright's
+`channel: "chrome"`. The original WSL capture setup installed Chrome for Linux from the official
+`.deb`:
 
 ```bash
 wget -O /tmp/google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb

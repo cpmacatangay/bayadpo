@@ -3,7 +3,7 @@
 **Date**: 2026-11-30
 **Account**: consenting owner's own Splitwise account
 **Data**: disposable `REA Test` group with synthetic members and amounts
-**Environment**: `/home/cpm/bayadpo/docs/rea/setup.md`
+**Environment**: `C:\projects\bayadpo\docs\rea\setup.md`
 
 This index references retained REA evidence by ID. It does not contain credentials, cookies, tokens,
 personal email addresses, or copied Splitwise assets.
