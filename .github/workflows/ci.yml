@@ -65,3 +65,16 @@ jobs:
           retention-days: 7
 
 
+
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Account-closure function tests
+        run: deno test --allow-all supabase/functions/delete-account/index_test.ts

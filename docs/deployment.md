@@ -73,6 +73,8 @@ These are environment or product decisions, not code:
 - Resend domain verification and production email templates.
 - Google OAuth production credentials and consent screen.
 - Privacy, retention, and account-closure copy.
+- Edge rate limits for auth and write-heavy RPCs.
 
-The 20-member / 500-expense performance check is tracked by T146; run the fixture before
-claiming production performance.
+The 20-member / 500-expense check is recorded in `docs/qa/performance-review.md`
+(dashboard p95 458 ms, group p95 71 ms on local Supabase). Re-run `npm run perf:fixture` after
+material query changes.

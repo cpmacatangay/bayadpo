@@ -37,7 +37,23 @@ No chunk triggers Vite's 500 kB warning. The earlier single 630 kB entry was cau
 - `dashboard_totals` for Ada: **8.3 ms** execution.
 
 Both are function scans over indexed tables. The current seed is small; the 20-member/500-expense
-fixture and p95 target measurement are still future work.
+fixture result is recorded below.
+
+## T146 fixture - 20 members / 500 expenses (2026-12-02)
+
+Command: `npm run perf:fixture` against local Supabase, 30 sequential samples per call.
+
+| Call | p50 | p95 | p99 | min | max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `get_dashboard` | 431.0 ms | 458.1 ms | 466.1 ms | 359.0 ms | 466.1 ms |
+| `get_group` | 44.1 ms | 70.8 ms | 81.9 ms | 33.8 ms | 81.9 ms |
+
+The dashboard is the hot path: one `get_dashboard` takes roughly a quarter of the 2-second polling
+interval at the planned ceiling. The dashboard now computes counterparty nets once per group instead
+of once per person; the remaining cost is the per-counterparty `is_friend_of`/shared-group reads and
+the group projections. This is usable for the current small-group target, but it is the first place to
+optimize if concurrent tabs grow. The fixture leaves a `Perf <timestamp>` group; run
+`npx supabase db reset && npm run seed:demo` afterwards.
 
 ## PWA
 

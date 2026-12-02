@@ -16,13 +16,23 @@ function json(body: unknown, status = 200) {
   });
 }
 
-Deno.serve(async (request) => {
+export type ClosureDeps = {
+  env?: (key: string) => string | undefined;
+  createClient?: typeof createClient;
+};
+
+export async function handleRequest(
+  request: Request,
+  deps: ClosureDeps = {}
+): Promise<Response> {
   if (request.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
 
-  const url = Deno.env.get("SUPABASE_URL");
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const env = deps.env ?? ((key: string) => Deno.env.get(key));
+  const makeClient = deps.createClient ?? createClient;
+  const url = env("SUPABASE_URL");
+  const anonKey = env("SUPABASE_ANON_KEY");
+  const serviceKey = env("SUPABASE_SERVICE_ROLE_KEY");
   const authorization = request.headers.get("Authorization");
 
   if (!url || !anonKey || !serviceKey) {
@@ -30,10 +40,10 @@ Deno.serve(async (request) => {
   }
   if (!authorization) return json({ error: "Please sign in again." }, 401);
 
-  const userClient = createClient(url, anonKey, {
+  const userClient = makeClient(url, anonKey, {
     global: { headers: { Authorization: authorization } }
   });
-  const admin = createClient(url, serviceKey, {
+  const admin = makeClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false }
   });
 
@@ -61,4 +71,6 @@ Deno.serve(async (request) => {
   await admin.auth.admin.signOut(accessToken, "global").catch(() => null);
 
   return json({ success: true });
-});
+}
+
+if (import.meta.main) Deno.serve((request) => handleRequest(request));
