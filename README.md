@@ -23,6 +23,12 @@ cp .env.example .env.local
 npm run dev
 ```
 
+## Deploy
+
+The production target is Cloudflare Pages + Supabase Cloud + Resend. The gated deploy
+workflow, required secrets, migration/Edge Function order, and release checklist are in
+[`docs/deployment.md`](docs/deployment.md). A normal `main` push does not deploy.
+
 Local-only seed:
 
 ```bash
