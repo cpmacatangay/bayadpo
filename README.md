@@ -163,5 +163,8 @@ The core MVP is complete: friends, groups, invites, group and direct expenses, e
 splits, multiple payers, balances, settlements with undo, activity, comments, profile settings, gated
 account closure, Google sign-in, and a PWA install shell. BayadPo records payments; it never moves money.
 
-Google sign-in is wired but needs provider credentials in each Supabase environment. Deferred: Apple
-sign-in, production email delivery, the 20-member performance fixture, and the manual screen-reader pass.
+Google sign-in is wired but needs provider credentials in each Supabase environment. The 20-member /
+500-expense fixture is measured locally ([`docs/qa/performance-review.md`](docs/qa/performance-review.md)).
+Deferred: Apple sign-in, production email delivery (Resend), live deployment provisioning, and the
+manual screen-reader/real-device pass. Deployment steps are in
+[`docs/deployment.md`](docs/deployment.md).
