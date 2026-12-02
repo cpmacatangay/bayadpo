@@ -675,6 +675,7 @@ export type Database = {
       can_read_activity_event: { Args: { p_event: number; p_user: string }; Returns: boolean };
       can_read_expense: { Args: { p_expense: string; p_user: string }; Returns: boolean };
       can_read_settlement: { Args: { p_settlement: string; p_user: string }; Returns: boolean };
+      close_account: { Args: Record<PropertyKey, never>; Returns: Json };
       compute_expense_shares: {
         Args: {
           p_cost: number;

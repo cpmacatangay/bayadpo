@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(14);
+select plan(18);
 
 create temp table ctx (
   ada uuid,
@@ -167,6 +167,26 @@ select is(
   jsonb_typeof(public.get_group(:'group_id'::uuid)),
   'object',
   'the new member can read the joined group'
+);
+
+select ok(
+  not has_function_privilege('anon', 'public.activity_json(bigint)', 'execute'),
+  'anonymous callers cannot execute the activity helper'
+);
+
+select ok(
+  not has_function_privilege('anon', 'public.expense_summary_json(uuid, uuid)', 'execute'),
+  'anonymous callers cannot execute the expense helper'
+);
+
+select ok(
+  not has_function_privilege('authenticated', 'public.expense_summary_json(uuid, uuid)', 'execute'),
+  'signed-in callers cannot execute the expense helper directly'
+);
+
+select ok(
+  has_function_privilege('anon', 'public.get_join_preview(text)', 'execute'),
+  'anonymous callers can still preview an invite'
 );
 
 select tests.reset_auth();

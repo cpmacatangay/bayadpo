@@ -64,6 +64,8 @@ select is(
   'Ada is owed ₱15 in the group'
 );
 
+select tests.reset_auth();
+
 select is(
   (
     select net_minor
@@ -97,6 +99,8 @@ select is(
   'the simplified recommendation is Cy pays Ada'
 );
 
+select tests.authenticate_as((select ada from ctx));
+
 select is(
   (
     select (context ->> 'amount_minor')::bigint
@@ -122,6 +126,8 @@ select lives_ok(
   'Cy can pay Ben against their original pairwise balance'
 );
 
+select tests.reset_auth();
+
 select is(
   (
     select net_minor
@@ -142,6 +148,8 @@ select is(
   1000::bigint,
   'the original pairwise debt reflects the partial payment'
 );
+
+select tests.authenticate_as((select cy from ctx));
 
 select lives_ok(
   format(
@@ -166,6 +174,8 @@ select lives_ok(
   ),
   'Ben can then pay Ada their pairwise balance'
 );
+
+select tests.reset_auth();
 
 select is(
   (

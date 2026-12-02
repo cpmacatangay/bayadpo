@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(8);
+select plan(11);
 
 create temp table ctx (
   ada uuid,
@@ -94,6 +94,29 @@ select is(
   (public.account_closure_status() ->> 'can_close')::boolean,
   true,
   'a clean account with only a solo group can close'
+);
+
+select is(
+  (public.close_account() ->> 'success')::boolean,
+  true,
+  'a clean account closes in one call'
+);
+
+select tests.reset_auth();
+
+select is(
+  (select deleted_at is not null from public.profiles where id = (select ada from ctx)),
+  true,
+  'closure anonymizes and marks the profile'
+);
+
+select tests.authenticate_as((select ada from ctx));
+
+select throws_ok(
+  $$select public.update_profile('Still here', null)$$,
+  'P0001',
+  'not_authenticated',
+  'a closed profile cannot use RPCs with an old token'
 );
 
 select * from finish();

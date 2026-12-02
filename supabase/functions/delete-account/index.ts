@@ -44,52 +44,13 @@ Deno.serve(async (request) => {
 
   if (userError || !user) return json({ error: "Please sign in again." }, 401);
 
-  const { data: status, error: statusError } = await userClient.rpc("account_closure_status");
-  if (statusError) {
-    return json({ error: statusError.message }, 400);
-  }
-  if (!status?.can_close) {
+  const { error: closureError } = await userClient.rpc("close_account");
+  if (closureError) {
     return json(
-      {
-        error:
-          "Close every balance and archive or hand over any shared group you own before closing your account.",
-        status
-      },
+      { error: closureError.details ?? closureError.message ?? "Could not close the account." },
       409
     );
   }
-
-  const now = new Date().toISOString();
-
-  const { error: archiveError } = await admin
-    .from("groups")
-    .update({ archived_at: now })
-    .eq("created_by", user.id)
-    .is("archived_at", null);
-  if (archiveError) return json({ error: "Could not archive your solo groups." }, 500);
-
-  const { error: membershipsError } = await admin
-    .from("group_members")
-    .update({ left_at: now })
-    .eq("user_id", user.id)
-    .is("left_at", null);
-  if (membershipsError) return json({ error: "Could not remove your memberships." }, 500);
-
-  const { error: friendsError } = await admin
-    .from("friendships")
-    .delete()
-    .or(`user_a.eq.${user.id},user_b.eq.${user.id}`);
-  if (friendsError) return json({ error: "Could not remove your friendships." }, 500);
-
-  const { error: profileError } = await admin
-    .from("profiles")
-    .update({
-      display_name: "Former member",
-      avatar_url: null,
-      deleted_at: now
-    })
-    .eq("id", user.id);
-  if (profileError) return json({ error: "Could not close your profile." }, 500);
 
   const { error: banError } = await admin.auth.admin.updateUserById(user.id, {
     ban_duration: "876000h"

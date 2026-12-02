@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(6);
+select plan(7);
 
 create temp table ctx (
   ada uuid,
@@ -43,7 +43,7 @@ set expense_id = tests.create_expense(
 
 grant select on ctx to authenticated;
 
-select tests.authenticate_as((select ada from ctx));
+select tests.reset_auth();
 
 select is(
   (select net_minor from public.group_net((select group_id from ctx)) where user_id = (select ada from ctx)),
@@ -83,6 +83,19 @@ select is(
   (select count(*) from public.expenses where group_id = (select group_id from ctx)),
   1::bigint,
   'the expense is attached to the group'
+);
+
+select tests.authenticate_as((select ada from ctx));
+
+select throws_ok(
+  format(
+    'select public.update_expense(%L, 99, %L::jsonb)',
+    (select expense_id from ctx),
+    '{}'
+  ),
+  'P0001',
+  'stale_version',
+  'an old version cannot overwrite a newer expense'
 );
 
 select * from finish();
