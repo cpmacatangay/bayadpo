@@ -93,7 +93,7 @@ specs/                Spec Kit feature documents
   `env(safe-area-inset-*)` mobile patterns.
 - `src/ui/layout/` owns the shell and navigation; `src/ui/primitives/` owns low-level components.
   Use the existing `<Icon />` primitive instead of adding an icon library or inline SVGs.
-- `supabase/migrations/` is ordered; the current head is `0026`. `supabase/functions/delete-account/`
+- `supabase/migrations/` is ordered; the current head is `0027`. `supabase/functions/delete-account/`
   is the gated account-closure Edge Function.
 - `supabase/tests/` uses `helpers.sql` for users, groups, expenses, and auth impersonation. Follow
   those patterns instead of inserting auth rows by hand.

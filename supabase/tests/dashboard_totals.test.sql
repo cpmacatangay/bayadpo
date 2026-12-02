@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(4);
+select plan(6);
 
 create temp table ctx (
   ada uuid,
@@ -76,6 +76,28 @@ select is(
   (public.get_dashboard() -> 'totals' ->> 'net_minor')::bigint,
   7166::bigint,
   'the dashboard totals match the balance function'
+);
+
+select tests.reset_auth();
+
+select is(
+  (
+    select net_minor
+    from public.dashboard_counterparty_nets((select ada from ctx))
+    where other_id = (select ben from ctx)
+  ),
+  public.friend_net((select ada from ctx), (select ben from ctx)),
+  'the set-based net matches friend_net for a friend'
+);
+
+select is(
+  (
+    select net_minor
+    from public.dashboard_counterparty_nets((select ada from ctx))
+    where other_id = (select cy from ctx)
+  ),
+  public.friend_net((select ada from ctx), (select cy from ctx)),
+  'the set-based net matches friend_net for a group-only member'
 );
 
 select * from finish();

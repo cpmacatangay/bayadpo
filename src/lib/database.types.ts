@@ -711,6 +711,13 @@ export type Database = {
         };
         Returns: Json;
       };
+      dashboard_counterparty_nets: {
+        Args: { p_user: string };
+        Returns: {
+          net_minor: number;
+          other_id: string;
+        }[];
+      };
       dashboard_totals: {
         Args: { p_user: string };
         Returns: {
