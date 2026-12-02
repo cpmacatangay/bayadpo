@@ -799,7 +799,6 @@ export type Database = {
       remove_friend: { Args: { p_user_id: string }; Returns: Json };
       remove_group_member: { Args: { p_group_id: string; p_user_id: string }; Returns: Json };
       require_auth: { Args: Record<PropertyKey, never>; Returns: string };
-      set_group_simplify: { Args: { p_group_id: string; p_simplify: boolean }; Returns: Json };
       settlement_json: { Args: { p_settlement: string }; Returns: Json };
       shares_expense_with: { Args: { p_a: string; p_b: string }; Returns: boolean };
       shares_group_with: { Args: { p_a: string; p_b: string }; Returns: boolean };

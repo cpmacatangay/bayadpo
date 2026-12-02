@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(11);
+select plan(12);
 
 create temp table ctx (
   ada uuid,
@@ -171,6 +171,23 @@ select throws_ok(
   'P0001',
   'balance_nonzero',
   'a friend with an open direct balance cannot be removed'
+);
+
+select tests.authenticate_as((select ada from ctx));
+
+create temp table archived_invite as
+select public.create_group_invite((select group_id from ctx)) ->> 'token' as token;
+
+grant select on archived_invite to authenticated;
+
+select public.archive_group((select group_id from ctx));
+select tests.authenticate_as((select cy from ctx));
+
+select throws_ok(
+  format('select public.accept_group_invite(%L)', (select token from archived_invite)),
+  'P0001',
+  'invite_expired',
+  'archiving a group revokes its open invites'
 );
 
 select * from finish();
