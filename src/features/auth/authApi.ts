@@ -4,38 +4,50 @@ import { requireSupabaseEnv } from "../../lib/env";
 import { supabase } from "../../lib/supabase";
 import { authErrorMessage } from "./authErrors";
 
-let googleEnabled: boolean | null = null;
+export type AuthProviders = {
+  google: boolean;
+  email: boolean;
+};
+
+let providersPromise: Promise<AuthProviders> | null = null;
 
 /** Supabase exposes enabled providers at /auth/v1/settings. Cache per session. */
-export async function isGoogleEnabled(): Promise<boolean> {
-  if (googleEnabled !== null) return googleEnabled;
+export function getAuthProviders(): Promise<AuthProviders> {
+  if (providersPromise) return providersPromise;
 
-  const { supabaseUrl, supabaseAnonKey } = requireSupabaseEnv();
-  let response: Response;
+  providersPromise = (async () => {
+    const { supabaseUrl, supabaseAnonKey } = requireSupabaseEnv();
+    let response: Response;
 
-  try {
-    response = await fetch(`${supabaseUrl}/auth/v1/settings`, {
-      headers: {
-        apikey: supabaseAnonKey,
-        Authorization: `Bearer ${supabaseAnonKey}`
-      }
-    });
-  } catch {
-    throw new AppError("offline", "You're offline. Reconnect, then try Google sign-in.");
-  }
+    try {
+      response = await fetch(`${supabaseUrl}/auth/v1/settings`, {
+        headers: {
+          apikey: supabaseAnonKey,
+          Authorization: `Bearer ${supabaseAnonKey}`
+        }
+      });
+    } catch {
+      throw new AppError("offline", "You're offline. Reconnect, then try again.");
+    }
 
-  if (!response.ok) {
-    throw new AppError(
-      "internal",
-      "We couldn't check Google sign-in just now. Use your email and password."
-    );
-  }
+    if (!response.ok) {
+      throw new AppError("internal", "We couldn't check the sign-in options just now. Try again.");
+    }
 
-  const settings = (await response.json()) as {
-    external?: Record<string, boolean>;
-  };
-  googleEnabled = settings.external?.google === true;
-  return googleEnabled;
+    const settings = (await response.json()) as {
+      external?: Record<string, boolean>;
+    };
+
+    return {
+      google: settings.external?.google === true,
+      email: settings.external?.email !== false
+    };
+  })().catch((error) => {
+    providersPromise = null;
+    throw error;
+  });
+
+  return providersPromise;
 }
 
 export async function signInWithGoogle(redirectTo: string): Promise<void> {

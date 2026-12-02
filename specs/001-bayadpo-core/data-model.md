@@ -57,9 +57,11 @@ One row per auth user. Created by a trigger on `auth.users`.
 | `created_at` | timestamptz | not null default `now()` |
 | `updated_at` | timestamptz | not null default `now()` |
 
-Account closure is a soft delete: the profile is anonymized to `Former member` and the auth user is
-banned from signing in again. The row remains so historical expenses and settlements keep a valid
-reference. The auth user is not hard-deleted in the MVP.
+Account closure is a soft delete of the profile: it is anonymized to `Former member` and
+`deleted_at` is set. The Edge Function then hard-deletes the auth user, which removes
+`auth.identities` and the Google profile data. Migration `0032_detach_closed_profiles.sql` drops the
+`profiles.id → auth.users.id` foreign key so the anonymized profile can outlive the auth user.
+Historical expenses and settlements keep a valid reference.
 
 Indexes: `(lower(display_name))` for friend search is not needed in the MVP; friends are added by exact
 email through `auth.users`.
@@ -496,9 +498,9 @@ recorded.
 
 **Invite**: `active` → `accepted` | `revoked` | `expired`. Only `active` invites can be accepted.
 
-**Profile**: `active` → `closed` (`deleted_at` set, display name anonymized, auth user banned). Closed
-profiles remain as historical references but cannot sign in, be added to groups, or be selected for new
-expenses.
+**Profile**: `active` → `closed` (`deleted_at` set, display name anonymized, auth user and Google
+identity deleted). Closed profiles keep their ledger key for counterpart balances and remain as
+historical references, but cannot sign in, be added to groups, or be selected for new expenses.
 
 ## Seed data
 

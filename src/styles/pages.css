@@ -31,6 +31,19 @@
   margin-top: 24px;
 }
 
+.privacy__section {
+  margin-top: 24px;
+}
+
+.privacy__section .settings__description {
+  margin-top: 6px;
+}
+
+.privacy a {
+  color: var(--color-accent-ink);
+  text-decoration: underline;
+}
+
 .route-loading {
   display: grid;
   min-height: 220px;

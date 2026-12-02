@@ -53,7 +53,7 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
       open={open}
       onOpenChange={onOpenChange}
       title="Close your account"
-      description="This anonymizes your profile and removes you from active groups. It cannot be undone."
+      description="This anonymizes your profile, removes you from active groups, and deletes your sign-in. It cannot be undone."
       footer={
         <>
           <Button variant="secondary" onClick={() => onOpenChange(false)}>
@@ -147,8 +147,9 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
             )}
 
             <p className="page-note">
-              Closing removes friendships and active memberships, archives solo groups, and bans the
-              sign-in. Shared expenses and settlements stay in the record as “Former member”.
+              Closing removes friendships and active memberships, archives solo groups, and deletes
+              your sign-in and Google profile data. Shared expenses and settlements stay in the
+              record as “Former member”.
             </p>
           </>
         ) : null}

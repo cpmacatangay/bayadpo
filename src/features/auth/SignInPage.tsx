@@ -9,8 +9,9 @@ import { describedBy } from "../../ui/primitives/fieldIds";
 import { Icon } from "../../ui/primitives/Icon";
 import { AuthLayout } from "./AuthLayout";
 import { GoogleMark } from "./GoogleMark";
-import { isGoogleEnabled, signInWithGoogle, signInWithPassword } from "./authApi";
+import { getAuthProviders, signInWithGoogle, signInWithPassword } from "./authApi";
 import { safeNextPath } from "./safeNext";
+import { useAuthProviders } from "./useAuthProviders";
 import { useSession } from "./useSession";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,6 +41,8 @@ export function SignInPage() {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
+  const providers = useAuthProviders();
+  const showEmail = providers.data?.email ?? !import.meta.env.PROD;
 
   useEffect(() => {
     if (!import.meta.env.DEV) return;
@@ -122,9 +125,12 @@ export function SignInPage() {
     setErrors({});
 
     try {
-      if (!(await isGoogleEnabled())) {
+      const options = await getAuthProviders();
+      if (!options.google) {
         setErrors({
-          form: "Google sign-in isn't enabled in this environment yet. Use your email and password."
+          form: showEmail
+            ? "Google sign-in isn't enabled in this environment yet. Use your email and password."
+            : "Google sign-in isn't available right now. Try again in a moment."
         });
         setPending(false);
         return;
@@ -160,82 +166,91 @@ export function SignInPage() {
           <span>{pending ? "Opening Google…" : "Continue with Google"}</span>
         </button>
 
-        <div className="auth__divider">
-          <span>or use email</span>
-        </div>
+        {showEmail ? (
+          <>
+            <div className="auth__divider">
+              <span>or use email</span>
+            </div>
 
-        <Field label="Email" htmlFor="signin-email" error={errors.email}>
-          <Input
-            ref={emailRef}
-            id="signin-email"
-            type="email"
-            name="email"
-            autoComplete="email"
-            inputMode="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            placeholder="you@bayadpo.ph"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            aria-invalid={errors.email ? true : undefined}
-            aria-describedby={describedBy("signin-email", { error: Boolean(errors.email) })}
-            disabled={pending}
-          />
-        </Field>
+            <Field label="Email" htmlFor="signin-email" error={errors.email}>
+              <Input
+                ref={emailRef}
+                id="signin-email"
+                type="email"
+                name="email"
+                autoComplete="email"
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="you@bayadpo.ph"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={describedBy("signin-email", { error: Boolean(errors.email) })}
+                disabled={pending}
+              />
+            </Field>
 
-        <Field label="Password" htmlFor="signin-password" error={errors.password}>
-          <div className="input-wrap">
-            <Input
-              ref={passwordRef}
-              id="signin-password"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              autoComplete="current-password"
-              placeholder="Your password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              aria-invalid={errors.password ? true : undefined}
-              aria-describedby={describedBy("signin-password", {
-                error: Boolean(errors.password)
-              })}
-              disabled={pending}
-            />
-            <button
-              className="input-wrap__action"
-              type="button"
-              onClick={() => setShowPassword((visible) => !visible)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              aria-pressed={showPassword}
-            >
-              <Icon name={showPassword ? "eye-off" : "eye"} size={18} />
-            </button>
-          </div>
-        </Field>
+            <Field label="Password" htmlFor="signin-password" error={errors.password}>
+              <div className="input-wrap">
+                <Input
+                  ref={passwordRef}
+                  id="signin-password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  autoComplete="current-password"
+                  placeholder="Your password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  aria-invalid={errors.password ? true : undefined}
+                  aria-describedby={describedBy("signin-password", {
+                    error: Boolean(errors.password)
+                  })}
+                  disabled={pending}
+                />
+                <button
+                  className="input-wrap__action"
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                >
+                  <Icon name={showPassword ? "eye-off" : "eye"} size={18} />
+                </button>
+              </div>
+            </Field>
 
-        <Button type="submit" full isLoading={pending} loadingLabel="Signing in…">
-          Sign in
-        </Button>
+            <Button type="submit" full isLoading={pending} loadingLabel="Signing in…">
+              Sign in
+            </Button>
 
-        <p className="auth__switch">
-          New to BayadPo? <Link to="/signup">Create an account</Link>
-        </p>
+            <p className="auth__switch">
+              New to BayadPo?{" "}
+              <Link to="/signup" state={{ from }}>
+                Create an account
+              </Link>
+            </p>
 
-        {import.meta.env.DEV ? (
-          <div className="auth__demo">
-            <span>
-              Local demo
-              <span className="auth__demo-detail">ada@bayadpo.test · BayadPo123!</span>
-            </span>
-            <button
-              type="button"
-              className="auth__demo-action"
-              onClick={handleDemoSignIn}
-              disabled={pending}
-            >
-              Sign in as Ada
-            </button>
-          </div>
-        ) : null}
+            {import.meta.env.DEV ? (
+              <div className="auth__demo">
+                <span>
+                  Local demo
+                  <span className="auth__demo-detail">ada@bayadpo.test · BayadPo123!</span>
+                </span>
+                <button
+                  type="button"
+                  className="auth__demo-action"
+                  onClick={handleDemoSignIn}
+                  disabled={pending}
+                >
+                  Sign in as Ada
+                </button>
+              </div>
+            ) : null}
+          </>
+        ) : (
+          <p className="page-note">BayadPo uses your Google account for sign-in.</p>
+        )}
       </form>
     </AuthLayout>
   );

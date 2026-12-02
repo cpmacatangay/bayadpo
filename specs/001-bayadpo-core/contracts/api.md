@@ -507,14 +507,16 @@ friendship, and:
   the group or remove the other members first (ownership transfer is deferred);
 - when both checks pass, sets `profiles.deleted_at`, anonymizes the display name to `Former member`,
   removes friendships and active group memberships, archives any group where the caller was the only
-  active member, and bans the auth user from signing in again;
+  active member, and deletes the auth user;
+- deletes `auth.identities` with the auth user, removing the Google email, name, and avatar;
 - leaves historical expenses and settlements attributed to the closed profile, shown as
   `Former member` to readers who can already see those records;
 - returns `{ "success": true }`.
 
-The service-role key exists only in this function's environment, never in the client bundle. The auth
-user is not hard-deleted in the MVP, which keeps historical attribution valid and avoids cascading
-foreign-key failures.
+The service-role key exists only in this function's environment, never in the client bundle. The
+profile row is kept so historical attribution stays valid; migration `0032_detach_closed_profiles.sql`
+drops the profile→auth foreign key to allow the auth user deletion. If the auth deletion fails, the
+function falls back to banning the user and revoking the session.
 
 ## Access matrix
 

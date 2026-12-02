@@ -49,8 +49,6 @@ describe("authErrorMessage", () => {
       message: "provider is not enabled",
       code: "validation_failed"
     });
-    expect(error.message).toBe(
-      "Google sign-in isn't available right now. Use your email and password instead."
-    );
+    expect(error.message).toBe("Google sign-in isn't available right now. Try again in a moment.");
   });
 });

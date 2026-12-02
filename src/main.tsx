@@ -2,7 +2,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/manrope/wght.css";
 import { App } from "./app/App";
+import { initMonitoring } from "./lib/monitoring";
 import "./styles/global.css";
+
+initMonitoring();
 
 const root = document.getElementById("root");
 

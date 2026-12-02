@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { errorMessage } from "../../lib/errors";
 import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { TILE_PALETTES } from "../../ui/people";
@@ -197,6 +197,9 @@ export function SettingsPage() {
             <p className="settings__value">Version 0.1.0</p>
             <p className="settings__hint">
               Asia/Manila · PHP · BayadPo records payments; it never moves money.
+            </p>
+            <p className="settings__hint">
+              <Link to="/privacy">Privacy and retention</Link>
             </p>
           </div>
         </div>

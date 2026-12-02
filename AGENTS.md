@@ -93,7 +93,7 @@ specs/                Spec Kit feature documents
   `env(safe-area-inset-*)` mobile patterns.
 - `src/ui/layout/` owns the shell and navigation; `src/ui/primitives/` owns low-level components.
   Use the existing `<Icon />` primitive instead of adding an icon library or inline SVGs.
-- `supabase/migrations/` is ordered; the current head is `0031`. `supabase/functions/delete-account/`
+- `supabase/migrations/` is ordered; the current head is `0032`. `supabase/functions/delete-account/`
   is the gated account-closure Edge Function.
 - `supabase/tests/` uses `helpers.sql` for users, groups, expenses, and auth impersonation. Follow
   those patterns instead of inserting auth rows by hand.
@@ -119,9 +119,11 @@ specs/                Spec Kit feature documents
 
 ## Auth, mobile, PWA
 
-- Supabase Auth: email/password + Google. Google needs provider credentials in each Supabase
-  environment; local Supabase usually has none and the UI shows a friendly fallback. Demo email
-  accounts always work locally.
+- Supabase Auth is **Google-only in production**. The email provider is disabled there; email/password
+  stays enabled in local Supabase for the demo accounts and E2E. The UI reads `/auth/v1/settings`
+  and hides the email form when `external.email` is false. Google needs provider credentials in
+  each Supabase environment; local Supabase usually has none and the UI shows a friendly fallback.
+  Demo email accounts always work locally.
 - OAuth uses PKCE and `/auth/callback`; only same-site `next` paths are accepted. Keep the callback
   outside `RequireAuth`.
 - The app is mobile-first: 16px form controls on coarse pointers, safe-area padding, bottom nav,
@@ -139,7 +141,8 @@ specs/                Spec Kit feature documents
 - `.github/workflows/ci.yml` runs typecheck, lint, unit, build, pgTAP, and Playwright; it starts
   Supabase, writes `.env.local`, and seeds the demo.
 - No deployment provider is configured in the repo. The agreed target is Cloudflare Pages +
-  Supabase Cloud + Resend; Apple login, R2, Clerk, Neon, and Vercel are deferred.
+  Supabase Cloud with Google-only sign-in; Apple login, R2, Clerk, Neon, and Vercel are deferred.
+  Resend is not needed while production sign-in is Google-only.
 - BayadPo records payments; it never moves money. No receipts, search, exports, notifications,
   payment rails, or native screens in this scope unless the user explicitly expands it.
 

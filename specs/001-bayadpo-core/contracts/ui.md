@@ -44,7 +44,8 @@
 ### 1. Sign in / Sign up
 
 - BayadPo mark and a one-line value statement.
-- **Continue with Google** primary; email/password form secondary.
+- **Continue with Google** is the production sign-in. The email/password form is shown only when
+  Supabase reports the email provider enabled (local demo and E2E).
 - Inline field errors, a disabled submit while pending, and a recoverable error message.
 - Link between sign-in and sign-up.
 - No marketing carousel, no social proof, no Splitwise references.

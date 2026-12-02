@@ -280,7 +280,7 @@
 - [x] T138 [US6] Create `src/pages/SettingsPage.tsx` with profile form, read-only email, PHP currency note, and sign-out
 - [x] T139 [US6] Add the owner-only simplify default control in `src/features/groups/GroupSettingsSheet.tsx`, including the local view switch behavior
 - [x] T140 [US6] Create `src/features/profile/CloseAccountSheet.tsx`: explain the balance and group-owner gates; call the Edge Function; sign out on success
-- [x] T141 [US6] Create `supabase/functions/delete-account/index.ts`: verify JWT, compute net, block a non-zero balance or ownership of an active group with other members, anonymize to `Former member`, remove friendships and active memberships, archive solo groups, ban the auth user, return success
+- [x] T141 [US6] Create `supabase/functions/delete-account/index.ts`: verify JWT, compute net, block a non-zero balance or ownership of an active group with other members, anonymize to `Former member`, remove friendships and active memberships, archive solo groups, delete the auth user, return success
 - [ ] T142 [US6] Verify settings at 360px and 1440px; run quickstart scenario 7 (account closure) and update `quickstart.md`
 
 **Checkpoint**: Profile and group preferences persist; account closure cannot orphan a balance or a group.

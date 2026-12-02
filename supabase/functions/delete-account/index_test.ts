@@ -17,9 +17,10 @@ function request(token = "access-token", method = "POST") {
 function fakeClients(options: {
   userError?: { message: string } | null;
   rpcError?: { message: string; details?: string } | null;
+  deleteError?: { message: string } | null;
   banError?: { message: string } | null;
 } = {}) {
-  const calls = { signOut: [] as string[], ban: [] as string[] };
+  const calls = { signOut: [] as string[], ban: [] as string[], deleted: [] as string[] };
   const userClient = {
     auth: {
       getUser: async () => ({
@@ -32,6 +33,10 @@ function fakeClients(options: {
   const admin = {
     auth: {
       admin: {
+        deleteUser: async (id: string) => {
+          calls.deleted.push(id);
+          return { error: options.deleteError ?? null };
+        },
         updateUserById: async (id: string) => {
           calls.ban.push(id);
           return { error: options.banError ?? null };
@@ -71,7 +76,7 @@ Deno.test("closure returns 409 with the RPC message", async () => {
   if (body.error !== "Close these first") throw new Error(`unexpected error: ${body.error}`);
 });
 
-Deno.test("closure bans and revokes sessions after success", async () => {
+Deno.test("closure deletes the auth identity after success", async () => {
   const fake = fakeClients();
   const response = await handleRequest(request(), { env, createClient: fake.createClient });
   const body = await response.json();
@@ -79,6 +84,19 @@ Deno.test("closure bans and revokes sessions after success", async () => {
   if (response.status !== 200 || body.success !== true) {
     throw new Error(`unexpected response: ${response.status} ${JSON.stringify(body)}`);
   }
-  if (fake.calls.ban[0] !== "user-1") throw new Error("the user was not banned");
+  if (fake.calls.deleted[0] !== "user-1") throw new Error("the auth user was not deleted");
+  if (fake.calls.ban.length !== 0) throw new Error("a successful closure should not need a ban");
+});
+
+Deno.test("closure falls back to a ban when identity deletion fails", async () => {
+  const fake = fakeClients({ deleteError: { message: "delete failed" } });
+  const response = await handleRequest(request(), { env, createClient: fake.createClient });
+  const body = await response.json();
+
+  if (response.status !== 500) throw new Error(`expected 500, got ${response.status}`);
+  if (fake.calls.ban[0] !== "user-1") throw new Error("the fallback ban was not applied");
   if (fake.calls.signOut[0] !== "access-token") throw new Error("the session was not revoked");
+  if (!String(body.error).includes("cleanup")) {
+    throw new Error(`unexpected error message: ${body.error}`);
+  }
 });

@@ -201,9 +201,9 @@ persist and affect what other members see.
 
 **Identity and access**
 
-- **FR-001**: The system MUST allow a person to create an account and sign in with email/password.
-  Google sign-in is deferred from the first build and MUST be addable later without changing the
-  profile model.
+- **FR-001**: The system MUST allow a person to create an account and sign in with Google. Email/password
+  is local-only for demo data and E2E tests; the profile model is shared by both. The production
+  Supabase project disables the email provider.
 - **FR-002**: The system MUST create a profile on first sign-in with a display name, a default currency
   of PHP, and a locale of en-PH.
 - **FR-003**: The system MUST allow a person to sign out.

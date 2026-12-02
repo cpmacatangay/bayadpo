@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { AuthLoadingScreen } from "../../app/RequireAuth";
 import { errorMessage } from "../../lib/errors";
 import { useDocumentTitle } from "../../lib/useDocumentTitle";
@@ -9,7 +9,9 @@ import { describedBy } from "../../ui/primitives/fieldIds";
 import { Icon } from "../../ui/primitives/Icon";
 import { AuthLayout } from "./AuthLayout";
 import { GoogleMark } from "./GoogleMark";
-import { isGoogleEnabled, signInWithGoogle, signUpWithPassword } from "./authApi";
+import { getAuthProviders, signInWithGoogle, signUpWithPassword } from "./authApi";
+import { safeNextPath } from "./safeNext";
+import { useAuthProviders } from "./useAuthProviders";
 import { useSession } from "./useSession";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -26,6 +28,10 @@ export function SignUpPage() {
   useDocumentTitle("Create an account · BayadPo");
   const { status } = useSession();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = safeNextPath((location.state as { from?: string } | null)?.from);
+  const providers = useAuthProviders();
+  const showEmail = providers.data?.email ?? !import.meta.env.PROD;
 
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
@@ -45,7 +51,7 @@ export function SignUpPage() {
   }
 
   if (status === "authenticated") {
-    return <Navigate to="/" replace />;
+    return <Navigate to={from} replace />;
   }
 
   async function handleGoogleSignIn() {
@@ -54,16 +60,19 @@ export function SignUpPage() {
     setErrors({});
 
     try {
-      if (!(await isGoogleEnabled())) {
+      const options = await getAuthProviders();
+      if (!options.google) {
         setErrors({
-          form: "Google sign-in isn't enabled in this environment yet. Use your email and password."
+          form: showEmail
+            ? "Google sign-in isn't enabled in this environment yet. Use your email and password."
+            : "Google sign-in isn't available right now. Try again in a moment."
         });
         setPending(false);
         return;
       }
 
       await signInWithGoogle(
-        `${window.location.origin}/auth/callback?next=${encodeURIComponent("/")}`
+        `${window.location.origin}/auth/callback?next=${encodeURIComponent(from)}`
       );
     } catch (error) {
       setErrors({ form: errorMessage(error) });
@@ -164,86 +173,95 @@ export function SignUpPage() {
           <span>{pending ? "Opening Google…" : "Continue with Google"}</span>
         </button>
 
-        <div className="auth__divider">
-          <span>or use email</span>
-        </div>
+        {showEmail ? (
+          <>
+            <div className="auth__divider">
+              <span>or use email</span>
+            </div>
 
-        <Field label="Display name" htmlFor="signup-name" error={errors.displayName}>
-          <Input
-            ref={nameRef}
-            id="signup-name"
-            type="text"
-            name="name"
-            autoComplete="name"
-            placeholder="Ada"
-            value={displayName}
-            onChange={(event) => setDisplayName(event.target.value)}
-            aria-invalid={errors.displayName ? true : undefined}
-            aria-describedby={describedBy("signup-name", { error: Boolean(errors.displayName) })}
-            disabled={pending}
-          />
-        </Field>
+            <Field label="Display name" htmlFor="signup-name" error={errors.displayName}>
+              <Input
+                ref={nameRef}
+                id="signup-name"
+                type="text"
+                name="name"
+                autoComplete="name"
+                placeholder="Ada"
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                aria-invalid={errors.displayName ? true : undefined}
+                aria-describedby={describedBy("signup-name", { error: Boolean(errors.displayName) })}
+                disabled={pending}
+              />
+            </Field>
 
-        <Field label="Email" htmlFor="signup-email" error={errors.email}>
-          <Input
-            ref={emailRef}
-            id="signup-email"
-            type="email"
-            name="email"
-            autoComplete="email"
-            inputMode="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            placeholder="you@bayadpo.ph"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            aria-invalid={errors.email ? true : undefined}
-            aria-describedby={describedBy("signup-email", { error: Boolean(errors.email) })}
-            disabled={pending}
-          />
-        </Field>
+            <Field label="Email" htmlFor="signup-email" error={errors.email}>
+              <Input
+                ref={emailRef}
+                id="signup-email"
+                type="email"
+                name="email"
+                autoComplete="email"
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="you@bayadpo.ph"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={describedBy("signup-email", { error: Boolean(errors.email) })}
+                disabled={pending}
+              />
+            </Field>
 
-        <Field
-          label="Password"
-          htmlFor="signup-password"
-          hint={`Use at least ${MIN_PASSWORD_LENGTH} characters.`}
-          error={errors.password}
-        >
-          <div className="input-wrap">
-            <Input
-              ref={passwordRef}
-              id="signup-password"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              autoComplete="new-password"
-              placeholder="Create a password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              aria-invalid={errors.password ? true : undefined}
-              aria-describedby={describedBy("signup-password", {
-                hint: true,
-                error: Boolean(errors.password)
-              })}
-              disabled={pending}
-            />
-            <button
-              className="input-wrap__action"
-              type="button"
-              onClick={() => setShowPassword((visible) => !visible)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              aria-pressed={showPassword}
+            <Field
+              label="Password"
+              htmlFor="signup-password"
+              hint={`Use at least ${MIN_PASSWORD_LENGTH} characters.`}
+              error={errors.password}
             >
-              <Icon name={showPassword ? "eye-off" : "eye"} size={18} />
-            </button>
-          </div>
-        </Field>
+              <div className="input-wrap">
+                <Input
+                  ref={passwordRef}
+                  id="signup-password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  autoComplete="new-password"
+                  placeholder="Create a password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  aria-invalid={errors.password ? true : undefined}
+                  aria-describedby={describedBy("signup-password", {
+                    hint: true,
+                    error: Boolean(errors.password)
+                  })}
+                  disabled={pending}
+                />
+                <button
+                  className="input-wrap__action"
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                >
+                  <Icon name={showPassword ? "eye-off" : "eye"} size={18} />
+                </button>
+              </div>
+            </Field>
 
-        <Button type="submit" full isLoading={pending} loadingLabel="Creating account…">
-          Create account
-        </Button>
+            <Button type="submit" full isLoading={pending} loadingLabel="Creating account…">
+              Create account
+            </Button>
+          </>
+        ) : (
+          <p className="page-note">Use your Google account to start your tab.</p>
+        )}
 
         <p className="auth__switch">
-          Already have an account? <Link to="/login">Sign in</Link>
+          Already have an account?{" "}
+          <Link to="/login" state={{ from }}>
+            Sign in
+          </Link>
         </p>
       </form>
     </AuthLayout>

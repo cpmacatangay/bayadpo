@@ -17,6 +17,9 @@ const OAuthCallbackPage = lazy(() =>
     default: module.OAuthCallbackPage
   }))
 );
+const PrivacyPage = lazy(() =>
+  import("../features/legal/PrivacyPage").then((module) => ({ default: module.PrivacyPage }))
+);
 const DashboardPage = lazy(() =>
   import("../features/dashboard/DashboardPage").then((module) => ({
     default: module.DashboardPage
@@ -94,6 +97,11 @@ export const router = createBrowserRouter([
   {
     path: "/auth/callback",
     element: withSuspense(<OAuthCallbackPage />, <AuthLoadingScreen label="Finishing sign in" />),
+    errorElement: <RouteErrorBoundary />
+  },
+  {
+    path: "/privacy",
+    element: withSuspense(<PrivacyPage />, <AuthLoadingScreen label="Loading privacy" />),
     errorElement: <RouteErrorBoundary />
   },
   {

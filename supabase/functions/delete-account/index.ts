@@ -1,5 +1,6 @@
-// Account closure for BayadPo. No money moves; this only anonymizes a person
-// after they have no open balance and own no active group with other members.
+// Account closure for BayadPo. No money moves; this anonymizes the profile and
+// removes the auth identity after the person has no open balance and owns no
+// active group with other members.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -62,13 +63,23 @@ export async function handleRequest(
     );
   }
 
-  const { error: banError } = await admin.auth.admin.updateUserById(user.id, {
-    ban_duration: "876000h"
-  });
-  if (banError) return json({ error: "Your record closed, but the sign-in ban failed." }, 500);
+  const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
+  if (deleteError) {
+    const { error: banError } = await admin.auth.admin.updateUserById(user.id, {
+      ban_duration: "876000h"
+    });
+    const accessToken = authorization.replace(/^Bearer\s+/i, "");
+    await admin.auth.admin.signOut(accessToken, "global").catch(() => null);
 
-  const accessToken = authorization.replace(/^Bearer\s+/i, "");
-  await admin.auth.admin.signOut(accessToken, "global").catch(() => null);
+    return json(
+      {
+        error: banError
+          ? "Your record closed, but the sign-in cleanup failed."
+          : "Your record closed, but the sign-in cleanup is incomplete."
+      },
+      500
+    );
+  }
 
   return json({ success: true });
 }

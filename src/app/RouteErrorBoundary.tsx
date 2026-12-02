@@ -1,10 +1,16 @@
+import { useEffect } from "react";
 import { isRouteErrorResponse, Link, useRouteError } from "react-router-dom";
+import { reportError } from "../lib/monitoring";
 import { StandalonePage } from "../ui/layout/StandalonePage";
 import { Button } from "../ui/primitives/Button";
 
 export function RouteErrorBoundary() {
   const error = useRouteError();
   const notFound = isRouteErrorResponse(error) && error.status === 404;
+
+  useEffect(() => {
+    if (!notFound) reportError(error);
+  }, [error, notFound]);
 
   return (
     <StandalonePage

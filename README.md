@@ -8,8 +8,9 @@ This repository is being built with Spec Kit. The current feature is
 
 ## Stack
 
-- React 19, Vite 7, TypeScript, React Router 7, TanStack Query 5, Zod
-- Supabase Auth (email/password and Google), Postgres, RLS, security-definer RPCs
+- React 19, Vite 7, TypeScript, React Router 7, TanStack Query 5
+- Supabase Auth (Google in production; email/password local-only), Postgres, RLS, security-definer
+  RPCs
 - Custom CSS tokens with Radix primitives
 - Vitest, Testing Library, Playwright (system Google Chrome), pgTAP
 
@@ -25,9 +26,10 @@ npm run dev
 
 ## Deploy
 
-The production target is Cloudflare Pages + Supabase Cloud + Resend. The gated deploy
-workflow, required secrets, migration/Edge Function order, and release checklist are in
-[`docs/deployment.md`](docs/deployment.md). A normal `main` push does not deploy.
+The production target is Cloudflare Pages + Supabase Cloud with Google-only sign-in. The gated
+deploy workflow, required secrets, account-creation steps, migration/Edge Function order, and
+release checklist are in [`docs/deployment.md`](docs/deployment.md) and
+[`docs/production-setup.md`](docs/production-setup.md). A normal `main` push does not deploy.
 
 Local-only seed:
 
@@ -44,12 +46,16 @@ Environment:
 ```text
 VITE_SUPABASE_URL=http://127.0.0.1:55321
 VITE_SUPABASE_ANON_KEY=<local anon key>
+VITE_SENTRY_DSN=<optional production Sentry DSN>
 SUPABASE_SERVICE_ROLE_KEY=<local service role key> # seed only, never in the browser
 ```
 
 ## Sign-in
 
-Local demo accounts are the fastest path:
+Production uses **Google sign-in only**. Supabase has the email provider disabled there, and the UI
+reads `/auth/v1/settings` so the email form disappears when `external.email` is false.
+
+Local Supabase keeps email/password enabled for the demo accounts and E2E tests:
 
 ```text
 ada@bayadpo.test / BayadPo123!
@@ -57,8 +63,7 @@ ben@bayadpo.test / BayadPo123!
 cy@bayadpo.test / BayadPo123!
 ```
 
-The sign-in and sign-up screens also show **Continue with Google**. Google works once the
-provider is configured in Supabase:
+To enable Google in an environment:
 
 1. Create a Google Cloud OAuth web client.
 2. Add the app origin as an authorized JavaScript origin.
@@ -66,9 +71,12 @@ provider is configured in Supabase:
 4. Put the client ID and secret into Supabase Auth → Providers → Google.
 5. Add the app origin plus `/auth/callback` to Supabase Auth → URL Configuration.
 
-Local Supabase usually has no Google credentials. The button is still rendered; clicking it
-shows a friendly “Google sign-in isn't available right now” error instead of leaving the app.
-Use the demo email accounts locally, or add Google credentials to the local Supabase config.
+Local Supabase usually has no Google credentials. The button is still rendered; clicking it shows a
+friendly “Google sign-in isn't available right now” error instead of leaving the app. Use the demo
+email accounts locally, or add Google credentials to the local Supabase config.
+
+Invite links keep their return path through Google: a signed-out visitor opens `/join/<token>`, signs
+in, and lands back on the invite instead of an empty dashboard.
 
 Apple sign-in is not enabled yet. It is planned for the native-iOS milestone.
 
@@ -90,7 +98,8 @@ instructions.
 
 The signed-in product now includes:
 
-- Email/password auth, Google sign-in, session restore, route guard, sign-out, and post-login return.
+- Google sign-in in production; email/password stays local for demo and E2E. Session restore, route
+  guard, sign-out, and post-login return.
 - A live home with the balance ticket, settle-next split lines, groups, friends, and recent activity.
 - Friends and friend detail: total, direct, and per-group balances; shared expenses; payment history;
   activity; add friend; remove friend when settled.
@@ -116,7 +125,7 @@ are in [`docs/qa/`](docs/qa/).
 - `src/domain/money` holds the deterministic centavo allocators shared with the database rules.
 - `supabase/migrations` holds identity, groups, expenses, settlements, activity, RLS, RPCs, grants,
   comments, and account-closure gates.
-- `supabase/tests` holds 127 pgTAP assertions; `tests/e2e` holds the auth and product journeys.
+- `supabase/tests` holds 142 pgTAP assertions; `tests/e2e` holds the auth and product journeys.
 - `scripts/qa-*.mjs` capture screenshots, axe reports, and responsive measurements.
 
 ## Verify
@@ -161,10 +170,13 @@ assets, or trade dress is used.
 
 The core MVP is complete: friends, groups, invites, group and direct expenses, equal/exact/percentage/share
 splits, multiple payers, balances, settlements with undo, activity, comments, profile settings, gated
-account closure, Google sign-in, and a PWA install shell. BayadPo records payments; it never moves money.
+account closure, Google sign-in, a public privacy page, and a PWA install shell. BayadPo records
+payments; it never moves money.
 
-Google sign-in is wired but needs provider credentials in each Supabase environment. The 20-member /
-500-expense fixture is measured locally ([`docs/qa/performance-review.md`](docs/qa/performance-review.md)).
-Deferred: Apple sign-in, production email delivery (Resend), live deployment provisioning, and the
-manual screen-reader/real-device pass. Deployment steps are in
+Production sign-in is Google-only; email/password remains local for the demo and E2E. Google needs
+provider credentials and a consent screen in each production environment. The 20-member / 500-expense
+fixture is measured locally ([`docs/qa/performance-review.md`](docs/qa/performance-review.md)).
+Deferred: Apple sign-in, live deployment provisioning, Sentry/uptime accounts, iOS device validation,
+and the manual Android screen-reader pass. Setup and deployment steps are in
+[`docs/production-setup.md`](docs/production-setup.md) and
 [`docs/deployment.md`](docs/deployment.md).

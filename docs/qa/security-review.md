@@ -1,6 +1,6 @@
 # Security Review
 
-Date: 2026-11-30
+Date: 2026-12-03
 
 ## Access model
 
@@ -18,7 +18,7 @@ Date: 2026-11-30
 
 ## Tests
 
-`npm run test:db` runs **127 pgTAP assertions** across thirteen files:
+`npm run test:db` runs **142 pgTAP assertions** across thirteen files:
 
 - Money vectors and split invariants.
 - Participant, member, settlement, version, and soft-delete invariants.
@@ -40,24 +40,39 @@ Date: 2026-11-30
 
 ## Google sign-in
 
-- Google is configured as a Supabase OAuth provider. The browser only receives the public Supabase
-  URL and anon key; the Google client secret stays in Supabase.
+- Production uses Google sign-in only. The Supabase email provider is disabled; email/password
+  remains enabled in local Supabase for the demo accounts and E2E tests.
+- The browser only receives the public Supabase URL and anon key; the Google client secret stays in
+  Supabase.
+- The app reads `/auth/v1/settings` and hides the email form when `external.email` is false. In
+  production the Google-only layout is the default until the settings resolve.
 - The app redirects through `/auth/callback`, which only accepts same-site `next` paths.
 - The profile trigger reads `display_name`, `full_name`, `name`, `preferred_username`, and the
   HTTPS `avatar_url`/`picture` metadata.
-- Google provider credentials still need to be added to each Supabase environment. The UI button is
-  present; without credentials it shows a friendly fallback instead of pretending to sign in.
+- Google provider credentials still need to be added to each Supabase environment. Without them the
+  button shows a friendly fallback instead of pretending to sign in.
+- Supabase Auth rate limits are the abuse control. Turnstile is not used because there is no
+  password form in production.
 
-## account closure
+## Account closure
 
 `account_closure_status` blocks closure when the net balance is non-zero or the person owns an
 active group with other members. The `delete-account` Edge Function re-checks the gate, removes
 friendships and active memberships, archives solo groups, anonymizes the profile to “Former member”,
-and bans the auth user. It has not been executed against the demo data because that would destroy
-the local seed; the gate is covered by pgTAP and the UI blocker state is covered by Playwright.
+and then deletes the auth user. Migration `0032_detach_closed_profiles.sql` drops the
+`profiles.id → auth.users.id` foreign key so the anonymized profile can outlive the auth user.
+Deleting the auth user also removes `auth.identities`, including the Google name, email, and avatar.
+If deletion fails, the function falls back to a 100-year ban and revokes the session.
+
+The closure gate is covered by pgTAP; the Edge Function paths (delete and fallback ban) are covered
+by Deno tests. It has not been executed against the demo data because that would destroy the local
+seed.
 
 ## Known gaps
 
-- Production email confirmation and password recovery delivery are not configured.
-- Google OAuth remains deferred until credentials exist.
-- The privacy and retention copy is still a product/legal decision.
+- Production email confirmation and password recovery are intentionally absent. Sign-in is Google
+  only.
+- Google OAuth credentials and the consent screen still need to be configured.
+- The privacy and retention copy is a draft pending owner review.
+- Sentry and the uptime monitor need accounts and DSNs.
+- iOS PWA installation and VoiceOver remain unverified; the device pass covers Android only.

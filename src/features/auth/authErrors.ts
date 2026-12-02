@@ -59,7 +59,7 @@ export function authErrorMessage(error: unknown): AppError {
   if (/provider is not enabled|unsupported provider|provider.*not.*enabled/i.test(message)) {
     return new AppError(
       "forbidden",
-      "Google sign-in isn't available right now. Use your email and password instead."
+      "Google sign-in isn't available right now. Try again in a moment."
     );
   }
 

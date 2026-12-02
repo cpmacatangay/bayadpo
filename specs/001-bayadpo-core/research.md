@@ -23,6 +23,11 @@ provider, not a new identity model.
 - **Custom auth**: rejected; password hashing, session rotation, and OAuth are not differentiators.
 - **Magic links only**: rejected; they depend on reliable email delivery and add a step at the table.
 
+**Update 2026-12-03**: Production sign-in is now **Google-only**. The Supabase email provider is
+disabled in production; email/password remains enabled in local Supabase for the demo accounts and
+E2E tests. The earlier Google-only rejection above is kept as historical context. The owner accepted
+the tradeoff that friends without a Google account cannot join in production.
+
 ## 2. Friendships and non-group expenses
 
 **Decision**: A friendship is a canonical pair of existing profiles with a unique constraint. Adding a

@@ -16,12 +16,12 @@ function callbackError(search: string, hash: string) {
 
   if (!description) return null;
   if (code === "access_denied") {
-    return "Google sign-in was cancelled. You can try again or use your email and password.";
+    return "Google sign-in was cancelled. You can try again.";
   }
   if (/provider is not enabled|unsupported provider/i.test(description)) {
-    return "Google sign-in isn't configured yet. Use your email and password for now.";
+    return "Google sign-in isn't configured yet. Try again later.";
   }
-  return "We couldn't complete Google sign-in. Try again, or use your email and password.";
+  return "We couldn't complete Google sign-in. Try again.";
 }
 
 export function OAuthCallbackPage() {

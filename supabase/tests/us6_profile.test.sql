@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(12);
+select plan(13);
 
 create temp table ctx (
   ada uuid,
@@ -136,6 +136,15 @@ select is(
   (select count(*) from public.expenses),
   0::bigint,
   'a closed profile cannot read direct expenses'
+);
+
+select tests.reset_auth();
+delete from auth.users where id = (select ada from ctx);
+
+select is(
+  (select deleted_at is not null from public.profiles where id = (select ada from ctx)),
+  true,
+  'the anonymized profile survives auth-user deletion'
 );
 
 select * from finish();

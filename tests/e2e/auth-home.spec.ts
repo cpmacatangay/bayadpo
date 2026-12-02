@@ -76,11 +76,63 @@ test("Google sign-in gives a recoverable message when the provider is off", asyn
   await expect(page).toHaveURL(/\/login$/);
 });
 
+test("an invite keeps the join path through Google", async ({ page }) => {
+  await page.route("**/auth/v1/settings", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ external: { google: true, email: false } })
+    });
+  });
+
+  let authorizeUrl = "";
+  await page.route("**/auth/v1/authorize**", async (route) => {
+    authorizeUrl = route.request().url();
+    await route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<html><body>Google redirect</body></html>"
+    });
+  });
+
+  await page.goto("/join/fake-token");
+  await expect(page).toHaveURL(/\/login$/);
+  await page.getByRole("button", { name: "Continue with Google" }).click();
+
+  await expect.poll(() => authorizeUrl).toContain("provider=google");
+  const redirect = new URL(authorizeUrl).searchParams.get("redirect_to") ?? "";
+  expect(decodeURIComponent(redirect)).toContain("next=/join/fake-token");
+});
+
+test("email sign-in is hidden when the project is Google-only", async ({ page }) => {
+  await page.route("**/auth/v1/settings", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ external: { google: true, email: false } })
+    });
+  });
+
+  await page.goto("/login");
+
+  await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
+  await expect(page.locator("#signin-email")).toHaveCount(0);
+  await expect(page.getByText("BayadPo uses your Google account for sign-in.")).toBeVisible();
+});
+
 test("the OAuth callback recovers when the link has no code", async ({ page }) => {
   await page.goto("/auth/callback");
 
   await expect(page.getByRole("heading", { name: "We couldn't finish signing in." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to sign in" })).toBeVisible();
+});
+
+test("the public privacy page states the retention rule", async ({ page }) => {
+  await page.goto("/privacy");
+
+  await expect(page.getByRole("heading", { name: "Privacy and retention" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Retention and account closure" })).toBeVisible();
+  await expect(page.getByText("deleted")).toBeVisible();
 });
 
 test("the seeded home shows the live Baguio tab", async ({ page }) => {
