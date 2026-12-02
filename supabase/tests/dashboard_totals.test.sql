@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(3);
+select plan(4);
 
 create temp table ctx (
   ada uuid,
@@ -68,6 +68,14 @@ select is(
   (select owing_minor from public.dashboard_totals((select ada from ctx))),
   0::bigint,
   'dashboard owing total stays zero when Ada is only owed'
+);
+
+select tests.authenticate_as((select ada from ctx));
+
+select is(
+  (public.get_dashboard() -> 'totals' ->> 'net_minor')::bigint,
+  7166::bigint,
+  'the dashboard totals match the balance function'
 );
 
 select * from finish();
