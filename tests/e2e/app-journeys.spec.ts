@@ -107,13 +107,21 @@ test("group detail links to the expense record and its comments", async ({ page 
 
 test("settling in a group asks for the actual pairwise balance", async ({ page }) => {
   await signIn(page);
-  await page.getByRole("link", { name: /Baguio Trip/ }).first().click();
+  await page
+    .getByRole("link", { name: /Baguio Trip/ })
+    .first()
+    .click();
   await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
 
-  // The header no longer picks a counterparty for you.
+  // The header no longer picks a counterparty for you, and the sheet copy is
+  // neutral in the Original view.
+  await page.getByRole("button", { name: "Original" }).click();
+  await expect(page.getByRole("heading", { name: "Original debts" })).toBeVisible();
   await page.getByRole("button", { name: "Record payment" }).click();
   let dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Record a payment" })).toBeVisible();
+  await expect(dialog.getByText(/Choose the actual balance this payment clears/)).toBeVisible();
+  await expect(dialog.getByText(/simplified group view/i)).toHaveCount(0);
   await expect(dialog.getByText("Which balance?")).toBeVisible();
   await expect(dialog.locator(".settle-context--selected")).toHaveCount(0);
   await expect(dialog.getByRole("button", { name: "Record payment" })).toBeDisabled();
@@ -121,17 +129,25 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   // Two balances exist; picking the second must select that person, not the first.
   const contexts = dialog.locator(".settle-context");
   await expect(contexts).toHaveCount(2);
-  await contexts.filter({ hasText: "Cy" }).click();
+  const cyChoice = contexts.filter({ hasText: "Cy" });
+  const cyAmount = (await cyChoice.innerText()).match(/([0-9][0-9,]*\.[0-9]{2})/)?.[1] ?? "";
+  expect(cyAmount).not.toBe("");
+  await cyChoice.click();
   await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
   await expect(dialog.locator(".settle-form__summary")).toContainText("Cy");
   await expect(dialog.locator(".settle-form__summary")).not.toContainText("Ben");
-  await expect(dialog.locator("#settle-amount")).toHaveValue("737.33");
-  await expect(dialog.locator(".settle-form__hint")).toContainText("737.33");
+  await expect(dialog.locator("#settle-amount")).toHaveValue(cyAmount);
+  await expect(dialog.locator(".settle-form__hint")).toContainText(cyAmount);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 
   // A simplified row explains itself instead of silently opening a different amount.
-  const row = page.locator(".debt-row").filter({ hasText: /you pay|pays you/ }).first();
+  await page.getByRole("button", { name: "Simplified" }).click();
+  await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
+  const row = page
+    .locator(".debt-row")
+    .filter({ hasText: /you pay|pays you/ })
+    .first();
   await row.getByRole("button", { name: "Settle actual debts" }).click();
   dialog = page.getByRole("dialog");
   await expect(dialog.getByText(/Simplified view suggests/)).toBeVisible();

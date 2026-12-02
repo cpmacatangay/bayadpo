@@ -26,6 +26,7 @@ import { removeGroupMember } from "./api";
 import { groupTypeLabel, groupTypePalette } from "./groupStyle";
 import { GroupSettingsSheet } from "./GroupSettingsSheet";
 import { InviteLinkSheet } from "./InviteLinkSheet";
+import { settleableViewerDebts } from "./settle";
 import type { GroupMember } from "./types";
 import { useGroup } from "./useGroup";
 
@@ -134,6 +135,11 @@ export function GroupDetailPage() {
   const viewerDebts = settleDebts.filter(
     (debt) => debt.from_user_id === viewer.id || debt.to_user_id === viewer.id
   );
+  const settleableDebts = settleableViewerDebts(
+    viewerDebts,
+    viewer.id,
+    (userId) => memberMap.get(userId)?.active === true
+  );
 
   function contextFor(debt: {
     from_user_id: string;
@@ -171,9 +177,7 @@ export function GroupDetailPage() {
     setSettleContext(null);
     setSettleHint(hint);
     setSettleChoices(
-      viewerDebts
-        .map(contextFor)
-        .sort((a, b) => b.amount_minor - a.amount_minor)
+      settleableDebts.map(contextFor).sort((a, b) => b.amount_minor - a.amount_minor)
     );
     setSettleOpen(true);
   }
@@ -188,7 +192,7 @@ export function GroupDetailPage() {
         subtitle={`${groupTypeLabel[group.group_type]} · ${formatMemberCount(group.member_count)}`}
         actions={
           <>
-            {viewerDebts.length > 0 ? (
+            {settleableDebts.length > 0 ? (
               <Button variant="secondary" onClick={() => openSettleChooser()}>
                 Record payment
               </Button>
@@ -319,6 +323,9 @@ export function GroupDetailPage() {
               <div className="debt-list">
                 {debts.map((debt, index) => {
                   const involved = debt.from_user_id === viewer.id || debt.to_user_id === viewer.id;
+                  const otherId =
+                    debt.from_user_id === viewer.id ? debt.to_user_id : debt.from_user_id;
+                  const canSettle = involved && memberMap.get(otherId)?.active === true;
                   return (
                     <div className="debt-row" key={`${debt.from_user_id}:${debt.to_user_id}`}>
                       <SplitLine
@@ -334,7 +341,7 @@ export function GroupDetailPage() {
                         }
                         lead={index === 0}
                       />
-                      {involved ? (
+                      {canSettle ? (
                         <div className="debt-row__action">
                           {showSimplified ? (
                             <Button
@@ -342,11 +349,7 @@ export function GroupDetailPage() {
                               size="sm"
                               onClick={() =>
                                 openSettleChooser({
-                                  otherName: personFor(
-                                    debt.from_user_id === viewer.id
-                                      ? debt.to_user_id
-                                      : debt.from_user_id
-                                  ).name,
+                                  otherName: personFor(otherId).name,
                                   amountMinor: debt.amount_minor,
                                   viewerPays: debt.from_user_id === viewer.id
                                 })

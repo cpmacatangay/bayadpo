@@ -92,10 +92,7 @@ export function SettleSheet({
 
   const optionsQuery = useSettleOptions(friendId);
   const contexts = useMemo(
-    () =>
-      presetContext
-        ? [presetContext]
-        : (scopedContexts ?? optionsQuery.data?.contexts ?? []),
+    () => (presetContext ? [presetContext] : (scopedContexts ?? optionsQuery.data?.contexts ?? [])),
     [optionsQuery.data, presetContext, scopedContexts]
   );
 
@@ -108,8 +105,7 @@ export function SettleSheet({
     setAmountMinor(first.amount_minor);
   }, [contexts, open, presetContext, scopedContexts]);
 
-  const selectedContext =
-    contexts.find((context) => contextKeyFor(context) === contextKey) ?? null;
+  const selectedContext = contexts.find((context) => contextKeyFor(context) === contextKey) ?? null;
 
   const mutation = useMutation({
     mutationFn: createSettlement,
@@ -162,7 +158,7 @@ export function SettleSheet({
   const description = presetContext
     ? "This clears part or all of one balance. BayadPo records it; it never moves money."
     : scopedContexts
-      ? "Choose the actual balance this payment clears. The simplified group view is only a suggestion; BayadPo records payments against real pair debts."
+      ? "Choose the actual balance this payment clears. BayadPo records payments against real pair debts, so pick the one that matches what you paid."
       : "Choose a balance, then record the payment you already made outside BayadPo.";
 
   return (
@@ -201,8 +197,8 @@ export function SettleSheet({
             {simplifiedHint.viewerPays
               ? `you pay ${simplifiedHint.otherName}`
               : `${simplifiedHint.otherName} pays you`}{" "}
-            <Money minor={simplifiedHint.amountMinor} size="sm" />. Payments are recorded against the
-            actual pairwise balances below, so choose the one that matches what you paid.
+            <Money minor={simplifiedHint.amountMinor} size="sm" />. Payments are recorded against
+            the actual pairwise balances below, so choose the one that matches what you paid.
           </p>
         ) : null}
 
