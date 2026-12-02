@@ -146,13 +146,19 @@ specs/                Spec Kit feature documents
 - BayadPo records payments; it never moves money. No receipts, search, exports, notifications,
   payment rails, or native screens in this scope unless the user explicitly expands it.
 
-## graphify
+## Agent skills
+
+Both skills are always available. Use **graphify** to find the code and **ponytail** to decide how
+much code to write.
+
+### graphify
 
 This project has a knowledge graph at `graphify-out/` with god nodes, community structure, and
 cross-file relationships. The graphify skill and its OpenCode plugin are installed globally, not in
 this repo: `~/.config/opencode/skills/graphify/` and `~/.config/opencode/plugins/graphify.js`.
 
-When the user types `/graphify`, use the installed graphify skill before doing anything else.
+When the user types `/graphify`, use the installed graphify skill before doing anything else. This
+section also applies to every codebase question, not only when `/graphify` is typed.
 
 Rules:
 
@@ -163,3 +169,12 @@ Rules:
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - `graphify-out/` is local and gitignored in this repo. Commit a prebuilt graph only if the team
   decides to share one; otherwise rebuild it locally with `graphify extract . --code-only`.
+
+### ponytail
+
+Ponytail is always active at level `full` unless the user says "stop ponytail" or "normal mode".
+Load the `ponytail` skill before coding tasks and follow its smallest-complete-change rules: reuse
+existing code and patterns, avoid new dependencies and abstractions, and finish the callers, tests,
+and fixtures the change touches. Do not cut validation, error handling, security, accessibility, or
+anything the user asked for. End implementation replies with one or two lines: what was skipped or
+not checked, and the risk.
