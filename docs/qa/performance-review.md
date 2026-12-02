@@ -21,6 +21,9 @@ Production build after vendor chunking:
 No chunk triggers Vite's 500 kB warning. The earlier single 630 kB entry was caused by a circular
 `react`/`vendor` split; the current split keeps React and its dependants in one `ui` chunk.
 
+With `VITE_SENTRY_DSN` set, Sentry adds about 94 kB raw / 32 kB gzip to the `ui` chunk
+(425.84 kB raw / 137.60 kB gzip). Without a DSN, Vite tree-shakes Sentry out of the build.
+
 ## Loading
 
 - Every feature route is lazy-loaded through `src/app/routes.tsx`.

@@ -46,6 +46,17 @@ remains available in local Supabase for the demo accounts and E2E tests.
    described in `docs/production-setup.md`.
 7. Confirm the `close_account` RPC and the `delete-account` function are reachable from the
    production project.
+8. If any accounts were closed before migration `0032`, delete their auth users once:
+
+   ```sql
+   select p.id
+   from public.profiles p
+   join auth.users u on u.id = p.id
+   where p.deleted_at is not null;
+   ```
+
+   Remove each returned user in Authentication → Users. New closures delete the auth user
+   automatically.
 
 ## Cloudflare Pages
 
