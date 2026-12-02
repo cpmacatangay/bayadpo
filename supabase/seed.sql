@@ -3,10 +3,7 @@
 
 insert into public.currencies (code, name, symbol, minor_unit)
 values
-  ('PHP', 'Philippine peso', '₱', 2),
-  ('USD', 'US dollar', '$', 2),
-  ('EUR', 'Euro', '€', 2),
-  ('JPY', 'Japanese yen', '¥', 0)
+  ('PHP', 'Philippine peso', '₱', 2)
 on conflict (code) do nothing;
 
 insert into public.categories (name, icon, sort)
