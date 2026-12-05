@@ -44,6 +44,10 @@ client ID.
 4. Copy the client ID and client secret into Supabase → Authentication → Providers → Google.
 5. While the consent screen is in testing, add your own Google account as a test user. Publish the
    app before inviting real users.
+6. Complete **Verify Branding** and publish it. Google shows the app name and logo only for a verified
+   external brand; unverified apps show only the application domain. Verification needs a domain you
+   own, so `pages.dev` is not enough. See
+   [`docs/google-oauth-branding.md`](google-oauth-branding.md).
 
 ## 3. Cloudflare Pages
 
