@@ -151,7 +151,7 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   await row.getByRole("button", { name: /^Record ₱/ }).click();
   dialog = page.getByRole("dialog");
   await expect(dialog.getByText(/Simplified view suggests/)).toBeVisible();
-  await expect(dialog.locator(".settle-form__summary")).toContainText("Cy");
+  await expect(dialog.locator(".settle-form__summary")).toContainText("Baguio Trip");
   await expect(dialog.locator("#settle-amount")).toHaveValue(/[1-9]/);
   await expect(dialog.getByRole("button", { name: "Record payment" })).toBeEnabled();
   await page.keyboard.press("Escape");
