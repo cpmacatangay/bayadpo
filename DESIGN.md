@@ -280,6 +280,8 @@ looks like a terminal.
   group detail uses **Balances / Expenses / Activity** section tabs instead of one long stack.
 - **Installable PWA:** standalone display, 192/512/maskable/Apple icons, iOS standalone metadata, and
   a network-first service worker with a cached shell fallback.
+- **PWA launch:** the installed shell opens on a ground-colored splash with the split mark, wordmark,
+  and “Opening your tab…”, then fades out once the app mounts. Browsers do not see it.
 - **Rhythm:** one 24px gap between cards, 24px panel padding, 12px inside groups, 8px between related
   controls. No card is nested inside another card.
 - **Home composition:** a two-column hero (balance ticket + settle next) over a lower row of groups

@@ -117,7 +117,39 @@ test("email sign-in is hidden when the project is Google-only", async ({ page })
 
   await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
   await expect(page.locator("#signin-email")).toHaveCount(0);
-  await expect(page.getByText("BayadPo uses your Google account for sign-in.")).toBeVisible();
+  await expect(
+    page.getByText("BayadPo records payments. It never moves money.")
+  ).toBeVisible();
+});
+
+test("the installed PWA shows a launch splash until the app mounts", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = window.matchMedia.bind(window);
+    window.matchMedia = ((query: string) => {
+      if (query === "(display-mode: standalone)") {
+        return {
+          matches: true,
+          media: query,
+          onchange: null,
+          addListener: () => {},
+          removeListener: () => {},
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          dispatchEvent: () => false
+        } as MediaQueryList;
+      }
+      return original(query);
+    }) as typeof window.matchMedia;
+  });
+
+  await page.route("**/src/main.tsx**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    await route.continue();
+  });
+
+  await page.goto("/login", { waitUntil: "commit" });
+  await expect(page.locator("#app-splash")).toBeVisible();
+  await expect(page.locator("#app-splash")).toHaveCount(0, { timeout: 15_000 });
 });
 
 test("the OAuth callback recovers when the link has no code", async ({ page }) => {
