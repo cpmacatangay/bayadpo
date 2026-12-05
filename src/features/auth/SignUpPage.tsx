@@ -253,9 +253,7 @@ export function SignUpPage() {
               Create account
             </Button>
           </>
-        ) : (
-          <p className="page-note">Use your Google account to start your tab.</p>
-        )}
+        ) : null}
 
         <p className="auth__switch">
           Already have an account?{" "}

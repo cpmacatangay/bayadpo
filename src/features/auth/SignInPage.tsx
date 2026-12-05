@@ -248,9 +248,7 @@ export function SignInPage() {
               </div>
             ) : null}
           </>
-        ) : (
-          <p className="page-note">BayadPo uses your Google account for sign-in.</p>
-        )}
+        ) : null}
       </form>
     </AuthLayout>
   );

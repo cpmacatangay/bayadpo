@@ -39,12 +39,6 @@ colors:
   on-ink-link: "#cfe2ff"
   on-ink-muted: "#c9ced4"
 typography:
-  auth-display:
-    fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
-    fontSize: "64px"
-    fontWeight: 600
-    lineHeight: 0.98
-    letterSpacing: "-0.04em"
   display:
     fontFamily: "Manrope Variable, Manrope, Segoe UI, system-ui, sans-serif"
     fontSize: "46px"
@@ -195,8 +189,8 @@ ink and paper carry the structure.
 
 The system is deliberately consumer-first, not bank-first. It borrows the friendliness of a pastel
 wallet and the discipline of a ledger: one large radius, one typeface, one hundred percent of the
-typeface loaded, and no decorative dashboard furniture. The auth entry may be generous and brand-led;
-the working screens stay compact and scan first.
+typeface loaded, and no decorative dashboard furniture. The auth entry is one quiet card; the working
+screens stay compact and scan first.
 
 **Key Characteristics:**
 
@@ -253,7 +247,8 @@ monospace costume.
 
 ### Hierarchy
 
-- **Auth Display** (600, 64px desktop / 36px phone, 0.98): the one brand statement on the auth entry.
+- **Auth title** (600, 36px desktop / 28px phone, 1.05): the one brand statement on the auth entry.
+  It uses the Title role, not a separate display size.
 - **Display** (600, 46px desktop / 38px phone, 1.0): the viewer's net balance; the only figure this large.
 - **Title** (600, 28px desktop / 24px phone, 1.1): the page h1.
 - **Section** (600, 18px, 1.2): card headings and empty-state titles.
@@ -293,9 +288,8 @@ looks like a terminal.
 - **Secondary lists:** Friends and Activity use the standard 1120 canvas. Friends is a three-column
   table; Activity is a wide feed with context and time columns, collapsing to the compact two-line
   row at 900px.
-- **Auth:** a two-column split at 960px and above: a pale blue brand field and a 420px white form card.
-  Below 960px the field becomes a top header and the example split is hidden so the form stays close
-  to the first screen.
+- **Auth:** a single centered 420px white card on the cool ground: wordmark, “Keep the tab honest.”,
+  the form, and a one-line records-payments note. No split brand field or example content.
 
 ## Elevation & Depth
 
