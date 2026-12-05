@@ -203,12 +203,12 @@ export function FriendDetailPage() {
         </SectionCard>
 
         <SectionCard
-          title="Shared expenses"
+          title="Direct expenses"
           meta={data.expenses.length === 0 ? "None yet" : `${data.expenses.length} recent`}
           bodyClassName="card__body--flush"
         >
           {data.expenses.length === 0 ? (
-            <p className="history-empty">No direct expenses yet. Add one to start a balance.</p>
+            <p className="history-empty">No one-to-one expenses yet. Add one to start a balance.</p>
           ) : (
             <ul className="list expense-list" aria-label="Shared expenses">
               {data.expenses.map((expense) => (

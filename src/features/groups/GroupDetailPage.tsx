@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { errorMessage } from "../../lib/errors";
-import { formatMemberCount } from "../../lib/format";
+import { formatMemberCount, formatMoney } from "../../lib/format";
 import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { buildPersonPalettes, fallbackPersonPalette, initials } from "../../ui/people";
 import { PageHeader } from "../../ui/layout/PageHeader";
@@ -182,6 +182,16 @@ export function GroupDetailPage() {
     setSettleOpen(true);
   }
 
+  function openSettlePair(
+    debt: { from_user_id: string; to_user_id: string; amount_minor: number },
+    hint: SimplifiedHint
+  ) {
+    setSettleContext(contextFor(debt));
+    setSettleChoices(null);
+    setSettleHint(hint);
+    setSettleOpen(true);
+  }
+
   const myNet = data.my_net_minor;
   const netHeading = myNet > 0 ? "You're owed" : myNet < 0 ? "You owe" : "All square";
 
@@ -324,6 +334,18 @@ export function GroupDetailPage() {
                   const otherId =
                     debt.from_user_id === viewer.id ? debt.to_user_id : debt.from_user_id;
                   const canSettle = involved && memberMap.get(otherId)?.active === true;
+                  const pairDebt = settleableDebts.find(
+                    (candidate) =>
+                      (candidate.from_user_id === viewer.id
+                        ? candidate.to_user_id
+                        : candidate.from_user_id) === otherId
+                  );
+                  const hint: SimplifiedHint = {
+                    otherId,
+                    otherName: personFor(otherId).name,
+                    amountMinor: debt.amount_minor,
+                    viewerPays: debt.from_user_id === viewer.id
+                  };
                   return (
                     <div className="debt-row" key={`${debt.from_user_id}:${debt.to_user_id}`}>
                       <SplitLine
@@ -342,20 +364,23 @@ export function GroupDetailPage() {
                       {canSettle ? (
                         <div className="debt-row__action">
                           {showSimplified ? (
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              onClick={() =>
-                                openSettleChooser({
-                                  otherId,
-                                  otherName: personFor(otherId).name,
-                                  amountMinor: debt.amount_minor,
-                                  viewerPays: debt.from_user_id === viewer.id
-                                })
-                              }
-                            >
-                              Record this payment
-                            </Button>
+                            pairDebt ? (
+                              <Button
+                                variant="secondary"
+                                size="sm"
+                                onClick={() => openSettlePair(pairDebt, hint)}
+                              >
+                                Record {formatMoney(pairDebt.amount_minor)}
+                              </Button>
+                            ) : (
+                              <Button
+                                variant="secondary"
+                                size="sm"
+                                onClick={() => openSettleChooser(hint)}
+                              >
+                                Record this payment
+                              </Button>
+                            )
                           ) : (
                             <Button variant="secondary" size="sm" onClick={() => openSettle(debt)}>
                               Record this payment

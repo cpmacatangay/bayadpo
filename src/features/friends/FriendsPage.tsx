@@ -77,16 +77,18 @@ export function FriendsPage() {
       <PageHeader
         title="Friends"
         subtitle="Everyone you split with directly or through a group."
-        actions={
-          <>
-            <Button variant="secondary" asChild>
-              <Link to="/groups/new">New group</Link>
-            </Button>
-            <Button onClick={() => setAddFriendOpen(true)}>Add friend</Button>
-          </>
-        }
+        actions={<Button onClick={() => setAddFriendOpen(true)}>Add friend</Button>}
       />
-      <SectionCard title="All friends" meta={meta} bodyClassName="card__body--flush">
+      <SectionCard
+        title="All friends"
+        meta={meta}
+        bodyClassName="card__body--flush"
+        action={
+          <Button variant="quiet" size="sm" asChild>
+            <Link to="/groups/new">New group</Link>
+          </Button>
+        }
+      >
         {data.friends.length === 0 ? (
           <EmptyState
             title="No friends yet."

@@ -27,10 +27,29 @@
 .sheet {
   position: fixed;
   z-index: 61;
-  overflow: auto;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
   overscroll-behavior: contain;
   background: var(--color-surface);
   box-shadow: var(--shadow-float); /* taste-skill-ignore */
+}
+
+.sheet .dialog__header {
+  flex: 0 0 auto;
+}
+
+.sheet .dialog__body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+.sheet .dialog__footer {
+  flex: 0 0 auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line-soft);
+  background: var(--color-surface);
 }
 
 .sheet--bottom {

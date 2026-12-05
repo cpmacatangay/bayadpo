@@ -113,10 +113,6 @@ export function SettleSheet({
   }, [contexts, open, presetContext, simplifiedHint, viewer.id]);
 
   const selectedContext = contexts.find((context) => contextKeyFor(context) === contextKey) ?? null;
-  const scopedTotal = (scopedContexts ?? []).reduce(
-    (total, context) => total + context.amount_minor,
-    0
-  );
 
   const mutation = useMutation({
     mutationFn: createSettlement,
@@ -212,15 +208,8 @@ export function SettleSheet({
                   : `${simplifiedHint.otherName} pays you`}{" "}
                 <Money minor={simplifiedHint.amountMinor} size="sm" />.
               </strong>{" "}
-              It is a net figure, not one payment. Record the pairwise payments that actually
-              happened below.
+              It is a net figure, not one payment. The actual pair balance is prefilled below.
             </p>
-            {scopedContexts && scopedContexts.length > 1 ? (
-              <p className="settle-form__hint">
-                Pairwise total: <Money minor={scopedTotal} size="sm" /> across{" "}
-                {scopedContexts.length} balances.
-              </p>
-            ) : null}
           </>
         ) : null}
 

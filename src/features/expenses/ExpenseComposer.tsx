@@ -547,7 +547,7 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
     if (costMinor === null || costMinor <= 0) next.cost = "Enter a cost greater than zero.";
     if (!expenseDate) next.date = "Choose a date.";
     if (selectedMembers.length < 2) next.participants = "Choose at least two people.";
-    if (selectedMembers.length >= 2 && !paidValid) {
+    if (selectedMembers.length >= 2 && costMinor !== null && costMinor > 0 && !paidValid) {
       next.paid =
         paidDifference > 0
           ? `${formatMoney(paidDifference)} is still unassigned to a payer.`

@@ -73,7 +73,7 @@ test("friend detail brings together groups, expenses, and payments", async ({ pa
   await expect(page).toHaveURL(/\/friends\/[0-9a-f-]+$/);
   await expect(page.getByRole("heading", { name: "Ben", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Shared groups" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Shared expenses" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Direct expenses" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Payment history" })).toBeVisible();
 
   await page.getByRole("button", { name: "Record payment" }).click();
@@ -141,21 +141,18 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 
-  // A simplified row explains itself instead of silently opening a different amount.
+  // A simplified row opens the actual pair and explains the net figure.
   await page.getByRole("button", { name: "Simplified" }).click();
   await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
   const row = page
     .locator(".debt-row")
     .filter({ hasText: /you pay|pays you/ })
     .first();
-  await row.getByRole("button", { name: "Record this payment" }).click();
+  await row.getByRole("button", { name: /^Record ₱/ }).click();
   dialog = page.getByRole("dialog");
   await expect(dialog.getByText(/Simplified view suggests/)).toBeVisible();
-  await expect(dialog.getByText("Which payment did you receive?")).toBeVisible();
-  await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
-
-  await dialog.locator(".settle-context").first().click();
-  await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
+  await expect(dialog.locator(".settle-form__summary")).toContainText("Cy");
+  await expect(dialog.locator("#settle-amount")).toHaveValue(/[1-9]/);
   await expect(dialog.getByRole("button", { name: "Record payment" })).toBeEnabled();
   await page.keyboard.press("Escape");
 });
