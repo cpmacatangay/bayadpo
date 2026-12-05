@@ -187,6 +187,7 @@
 
 .group-hero {
   display: flex;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
@@ -229,12 +230,24 @@
 
 .group-hero__actions {
   display: grid;
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: end;
   gap: var(--space-2);
 }
 
+.group-hero__actions > .button {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--tap-target);
+  white-space: normal;
+}
+
 .group-hero__buttons {
   display: flex;
+  min-width: 0;
+  max-width: 100%;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-1);
@@ -242,6 +255,8 @@
 
 .view-switch {
   display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
   gap: var(--space-1);
   padding: var(--space-1);
   border-radius: var(--radius-control);

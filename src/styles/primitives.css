@@ -645,12 +645,12 @@
 
 .toast__close {
   display: inline-flex;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  margin: -4px -4px 0 var(--space-2);
+  margin: -6px -6px 0 var(--space-2);
   border: 0;
   border-radius: 7px;
   background: transparent;

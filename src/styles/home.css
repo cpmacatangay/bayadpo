@@ -857,3 +857,30 @@
 .list-row--muted {
   opacity: 0.72;
 }
+
+/* On the narrowest phones, give each person a full name row and put the amount below. */
+@media (max-width: 360px) {
+  .split-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "left right"
+      "middle middle";
+    row-gap: var(--space-1);
+  }
+
+  .split-line__side:first-child {
+    grid-area: left;
+  }
+
+  .split-line__middle {
+    grid-area: middle;
+  }
+
+  .split-line__side--right {
+    grid-area: right;
+  }
+
+  .split-line__name {
+    max-width: none;
+  }
+}

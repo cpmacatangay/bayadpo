@@ -9,6 +9,15 @@
 }
 
 @media (max-width: 640px) {
+  .group-mobile-panel,
+  .group-mobile-panel * {
+    min-width: 0;
+  }
+
+  .group-mobile-panel .card__header {
+    flex-wrap: wrap;
+  }
+
   .group-mobile-tabs {
     position: sticky;
     top: calc(env(safe-area-inset-top) + var(--space-2));

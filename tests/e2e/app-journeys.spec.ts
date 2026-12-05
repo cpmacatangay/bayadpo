@@ -319,5 +319,30 @@ test("mobile uses 16px fields and group section tabs", async ({ browser }) => {
     .evaluate((node) => getComputedStyle(node).fontSize);
   expect(fontSize).toBe("16px");
 
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page
+    .getByRole("link", { name: /Baguio Trip/ })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
+  const clippedNames = await page
+    .locator(".split-line__name")
+    .evaluateAll((nodes) => nodes.some((node) => node.scrollWidth > node.clientWidth + 1));
+  expect(clippedNames).toBe(false);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    )
+  ).toBe(0);
+
+  await page.addStyleTag({ content: "html { font-size: 32px !important; }" });
+  await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    )
+  ).toBe(0);
+
   await context.close();
 });

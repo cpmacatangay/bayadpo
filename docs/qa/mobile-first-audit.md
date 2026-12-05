@@ -2,13 +2,41 @@
 
 Date: 2026-12-05
 
-Scope: the whole web app at phone, tablet, landscape, and desktop widths. Technical audit only;
-this report does not change the app. The payment QR and full-width settings work shipped in
-`7b31744` are included.
+Scope: the whole web app at phone, tablet, landscape, and desktop widths. The baseline audit did not
+change the app; the fix pass documented below did. The payment QR and full-width settings work
+shipped in `7b31744` are included.
+
+## Re-audit After Fixes — 20/20
+
+All six findings are closed. The same checks were re-run on 2026-12-05.
+
+| #         | Dimension                | Score     | Evidence                                                                                    |
+| --------- | ------------------------ | --------- | ------------------------------------------------------------------------------------------- |
+| 1         | Accessibility            | 4         | axe 0 violations across 17 states; 200% text, 44px toast close, 12px demo hint              |
+| 2         | Performance              | 4         | Lean, code-split, 105 kB gzip UI chunk; live refetch already paused while the tab is hidden |
+| 3         | Theming                  | 4         | Full token system, consistent palette, committed light-only world                           |
+| 4         | Responsive Design        | 4         | 48 combinations and 200% text: 0 overflow, 0 header overlap, 0 controls under 44px          |
+| 5         | Implementation Integrity | 4         | Detector clean; all findings fixed; the Phone-First Rule is recorded in DESIGN.md           |
+| **Total** |                          | **20/20** | **Excellent**                                                                               |
+
+| Fix                   | Change                                                                                                | Verified by                                                                       |
+| --------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| P1 group hero at 200% | Constrained the hero actions grid and allowed the mobile group panel and its cards to shrink and wrap | 390px at 32px root: group overflow 32px → **0px**; all six mobile routes 0px      |
+| P2 safe areas         | Added `env(safe-area-inset-left/right)` to `.app-main` and `.bottom-nav`                              | Source: both rules now carry the insets; computed padding unchanged at 0 inset    |
+| P2 320px split names  | Two-row split-line grid at ≤360px, amount below the names                                             | 320px: "Ben", "You", "Cy" render full, `scrollWidth === clientWidth`, 0 overflow  |
+| P2 toast close        | 28×28 → 44×44                                                                                         | Live measurement: 44×44; toast still sits above the nav (bottom 767, nav top 783) |
+| P3 demo hint          | 11px → 12px                                                                                           | `auth__demo-detail` computed 12px; `impeccable detect /login` now returns `[]`    |
+| P3 desktop-first      | Recorded the Phone-First Rule in DESIGN.md for every new surface                                      | DESIGN.md "The Phone-First Rule"                                                  |
+
+Fresh evidence: 48 responsive combinations (320, 360, 390, 412, 430, 1440 × 8 surfaces) with 0
+overflow, 0 header overlap, and 0 real controls under 44px; 200% text 0 overflow on home, group,
+settings, composer, friends, and activity; axe 0 violations across 17 states; Playwright 30/30
+including the new 320px and 200% assertions; typecheck, lint, and build pass; `impeccable detect`
+returns `[]` for both `src` and `/login`.
 
 ## Method
 
-- `scripts/qa-responsive.mjs`: 8 surfaces at 360, 390, 412, 430, and 1440, measuring horizontal
+- `scripts/qa-responsive.mjs`: 8 surfaces at 320, 360, 390, 412, 430, and 1440, measuring horizontal
   overflow, page-header overlap, and control heights.
 - `scripts/qa-mobile.mjs`: 390×844 touch context for viewport meta, 16px fields, bottom navigation,
   group tabs, composer back link, PWA manifest, and console errors.
@@ -20,7 +48,7 @@ this report does not change the app. The payment QR and full-width settings work
   mobile home, composer, and all three group tabs.
 - `impeccable detect` on `src` and on `/login` at 390×844.
 
-## Audit Health Score
+## Baseline Audit Health Score (before fixes)
 
 | #         | Dimension                | Score     | Key Finding                                                                                 |
 | --------- | ------------------------ | --------- | ------------------------------------------------------------------------------------------- |
@@ -42,7 +70,7 @@ and `mobile.css` is a 52-line patch layer. New surfaces default to the desktop c
 manual phone overrides, which is how the 200% hero overflow and the 320px name truncation slipped
 through.
 
-## Executive Summary
+## Baseline Executive Summary
 
 - Audit Health Score: **15/20** (Good)
 - Issues: **1 P1, 3 P2, 2 P3**
@@ -53,7 +81,7 @@ through.
   4. The toast close control is 28×28px, below the product's 44px rule.
 - Next step: one `/impeccable adapt` pass for P1/P2, then `/impeccable polish`.
 
-## Detailed Findings
+## Baseline Findings (all fixed)
 
 ### [P1] Group detail hero overflows at 200% text size
 
@@ -180,7 +208,9 @@ through.
   `100dvh`, bottom-nav safe-area padding, and a 96px main bottom pad that clears the 64px nav.
 - **PWA:** standalone manifest, 192/512/maskable/Apple icons, no console errors.
 
-## Recommended Actions
+## Baseline Recommended Actions
+
+All five were completed in the fix pass above and are kept here as the baseline plan.
 
 1. **[P1] `/impeccable adapt`**: fix the group hero at 200% text, then re-run the 200% check.
 2. **[P2] `/impeccable adapt`**: add left/right safe-area insets, enlarge the toast close hit area,

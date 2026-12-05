@@ -275,6 +275,11 @@ looks like a terminal.
   the document kills the tap highlight and horizontal overscroll; controls use `touch-action:
 manipulation` and are not text-selectable; bottom sheets contain their own overscroll. Below 640px
   group detail uses **Balances / Expenses / Activity** section tabs instead of one long stack.
+
+**The Phone-First Rule.** Base styles describe the phone; `min-width` expansions add the desktop
+composition, and `src/styles/mobile.css` holds phone-only behavior. Every new surface must render at
+320px and at 200% text before it is considered done.
+
 - **Installable PWA:** standalone display, 192/512/maskable/Apple icons, iOS standalone metadata, and
   a network-first service worker with a cached shell fallback. In installed mode a downward pull at
   the top moves the page behind a circular refresh badge; release reloads the shell. Browser tabs

@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 const base = process.env.BAYADPO_BASE_URL ?? "http://127.0.0.1:5173";
 const outDir = process.env.BAYADPO_OUT_DIR ?? ".taste-skill/responsive";
-const widths = [360, 390, 412, 430, 1440];
+const widths = [320, 360, 390, 412, 430, 1440];
 await mkdir(outDir, { recursive: true });
 
 const browser = await chromium.launch({
