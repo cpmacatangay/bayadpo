@@ -269,7 +269,8 @@ looks like a terminal.
   canvas is centred between equal outer margins. Sidebar: BayadPo wordmark, Your tab, Friends,
   Activity, Settings at the foot.
 - **Tablet / phone:** the sidebar folds into a four-tab bottom bar at 1023px. The wordmark and
-  account menu share one line above the page title. Safe-area padding is included.
+  account menu share one line above the page title. Settings omits the account menu because the
+  page is the account surface. Safe-area padding is included.
 - **Mobile-first platform:** form controls are 16px on coarse pointers so iOS does not zoom on focus;
   the document kills the tap highlight and horizontal overscroll; controls use `touch-action:
 manipulation` and are not text-selectable; bottom sheets contain their own overscroll. Below 640px

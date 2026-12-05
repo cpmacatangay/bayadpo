@@ -249,6 +249,7 @@ test("a full group journey creates, settles, comments, and cleans up", async ({
 test("settings updates the display name and explains closure gates", async ({ page }) => {
   await signIn(page, "/settings");
 
+  await expect(page.getByRole("button", { name: /Account menu for/ })).toHaveCount(0);
   await page.locator("#settings-name").fill("Ada Cruz");
   await page.getByRole("button", { name: "Save name" }).click();
   await expect(page.locator(".settings__name")).toHaveText("Ada Cruz");

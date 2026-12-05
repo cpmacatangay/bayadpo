@@ -73,7 +73,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Settings" subtitle="Your account and the fine print." />
+      <PageHeader title="Settings" subtitle="Your account and the fine print." hideProfile />
 
       <section className="card settings">
         <div className="settings__section">
