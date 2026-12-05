@@ -129,11 +129,11 @@ export function CreateGroupPage() {
         </Field>
 
         <div className="group-create__actions">
-          <Button type="submit" isLoading={mutation.isPending} loadingLabel="Creating…">
-            Create group
-          </Button>
           <Button variant="secondary" asChild>
             <Link to="/friends">Cancel</Link>
+          </Button>
+          <Button type="submit" isLoading={mutation.isPending} loadingLabel="Creating…">
+            Create group
           </Button>
         </div>
         <p className="page-note">You can add more people from the group page after it exists.</p>

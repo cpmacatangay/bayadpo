@@ -151,12 +151,12 @@ export function FriendDetailPage() {
             </div>
           </div>
           <div className="friend-hero__actions">
-            <Button onClick={() => navigate(`/add?friendId=${friend.user_id}`)}>Add expense</Button>
             {net !== 0 ? (
               <Button variant="secondary" onClick={() => setSettleOpen(true)}>
                 Record payment
               </Button>
             ) : null}
+            <Button onClick={() => navigate(`/add?friendId=${friend.user_id}`)}>Add expense</Button>
           </div>
         </section>
 

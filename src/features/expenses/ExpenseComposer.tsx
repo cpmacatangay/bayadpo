@@ -1262,6 +1262,9 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
           </div>
 
           <div className="expense-form__actions">
+            <Button variant="secondary" asChild>
+              <Link to={cancelTo}>Cancel</Link>
+            </Button>
             <Button
               type="submit"
               isLoading={mutation.isPending}
@@ -1269,9 +1272,6 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
               disabled={!online}
             >
               {isEdit ? "Save changes" : "Add expense"}
-            </Button>
-            <Button variant="secondary" asChild>
-              <Link to={cancelTo}>Cancel</Link>
             </Button>
           </div>
           {!online ? (

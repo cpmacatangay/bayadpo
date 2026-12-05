@@ -296,7 +296,7 @@ export function GroupDetailPage() {
                 </div>
               ) : null}
               {settleableDebts.length > 0 ? (
-                <Button variant="secondary" onClick={() => openSettleChooser()} full>
+                <Button variant="secondary" onClick={() => openSettleChooser()}>
                   Record payment
                 </Button>
               ) : null}
