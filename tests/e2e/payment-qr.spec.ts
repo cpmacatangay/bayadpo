@@ -30,6 +30,12 @@ test("a payer sees the payee's payment QR in the settle sheet", async ({ browser
     .poll(() => ownQr.evaluate((image) => (image as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);
 
+  await ada.getByRole("button", { name: "Preview your full payment QR" }).click();
+  const preview = ada.getByRole("dialog");
+  await expect(preview.getByAltText("Your full payment QR")).toBeVisible();
+  await preview.getByRole("button", { name: "Close" }).last().click();
+  await expect(preview).toBeHidden();
+
   await ada.goto("/");
   await ada.getByRole("heading", { name: "Home" }).waitFor();
   await ada.getByRole("button", { name: "Record payment", exact: true }).click();

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { errorMessage } from "../../lib/errors";
 import { Button } from "../../ui/primitives/Button";
+import { Sheet } from "../../ui/primitives/Sheet";
 import { useToast } from "../../ui/primitives/toastContext";
 import { validatePaymentQr } from "../profile/paymentQr";
 import { fetchPaymentQrUrl, removePaymentQr, uploadPaymentQr } from "../profile/paymentQrApi";
@@ -11,6 +12,7 @@ export function PaymentQrSection({ userId }: { userId: string }) {
   const { toast } = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const queryKey = ["payment-qr", userId];
   const qr = useQuery({
@@ -63,7 +65,14 @@ export function PaymentQrSection({ userId }: { userId: string }) {
         {qr.isPending ? (
           <p className="settings__hint">Loading your QR…</p>
         ) : qr.data ? (
-          <img className="payment-qr__image" src={qr.data} alt="Your payment QR" />
+          <button
+            type="button"
+            className="payment-qr__frame"
+            aria-label="Preview your full payment QR"
+            onClick={() => setPreviewOpen(true)}
+          >
+            <img className="payment-qr__image" src={qr.data} alt="Your payment QR" />
+          </button>
         ) : (
           <p className="settings__value">No payment QR uploaded.</p>
         )}
@@ -77,7 +86,9 @@ export function PaymentQrSection({ userId }: { userId: string }) {
             {error}
           </p>
         ) : null}
-        <p className="settings__hint">PNG, JPEG or WebP, up to 2 MB.</p>
+        <p className="settings__hint">
+          PNG, JPEG or WebP, up to 2 MB. Tap the QR to see the full image.
+        </p>
         <div className="settings__actions">
           <Button
             variant="secondary"
@@ -108,6 +119,22 @@ export function PaymentQrSection({ userId }: { userId: string }) {
           onChange={(event) => choose(event.target.files?.[0])}
         />
       </div>
+
+      <Sheet
+        open={previewOpen}
+        onOpenChange={setPreviewOpen}
+        title="Your payment QR"
+        description="The full image you uploaded."
+        footer={
+          <Button variant="secondary" onClick={() => setPreviewOpen(false)}>
+            Close
+          </Button>
+        }
+      >
+        {qr.data ? (
+          <img className="payment-qr__preview" src={qr.data} alt="Your full payment QR" />
+        ) : null}
+      </Sheet>
     </div>
   );
 }
