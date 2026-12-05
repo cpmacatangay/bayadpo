@@ -10,7 +10,7 @@ type RailItem = {
 };
 
 const primaryItems: RailItem[] = [
-  { to: "/", label: "Your tab", icon: "home", end: true },
+  { to: "/", label: "Home", icon: "home", end: true },
   { to: "/friends", label: "Friends", icon: "users" },
   { to: "/activity", label: "Activity", icon: "activity" }
 ];
@@ -33,7 +33,7 @@ function RailLink({ item }: { item: RailItem }) {
 export function Sidebar() {
   return (
     <aside className="rail">
-      <Link className="rail__mark" to="/" aria-label="BayadPo, your tab">
+      <Link className="rail__mark" to="/" aria-label="BayadPo, Home">
         <Wordmark markSize={30} />
       </Link>
 

@@ -238,7 +238,7 @@ test("a full group journey creates, settles, comments, and cleans up", async ({
   await page.getByRole("button", { name: "Settings" }).click();
   const settings = page.getByRole("dialog");
   await settings.getByRole("button", { name: "Archive group" }).click();
-  const archive = page.getByRole("dialog").filter({ hasText: "The group leaves your tab" });
+  const archive = page.getByRole("dialog").filter({ hasText: "The group leaves Home" });
   await archive.getByRole("button", { name: "Archive group" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("link", { name: new RegExp(groupName) })).toHaveCount(0);

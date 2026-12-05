@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { Wordmark } from "../ui/primitives/BrandMark";
 import { useSession } from "../features/auth/useSession";
 
-export function AuthLoadingScreen({ label = "Opening your tab" }: { label?: string }) {
+export function AuthLoadingScreen({ label = "Opening Home" }: { label?: string }) {
   return (
     <main className="auth-loading" aria-busy="true">
       <div className="auth-loading__inner">

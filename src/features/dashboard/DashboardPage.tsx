@@ -20,7 +20,7 @@ import { DashboardSkeleton } from "./DashboardSkeleton";
 import { useDashboard } from "./useDashboard";
 
 export function DashboardPage() {
-  useDocumentTitle("Your tab · BayadPo");
+  useDocumentTitle("Home · BayadPo");
   const { data, isPending, isError, error, refetch } = useDashboard();
   const { signOut } = useSession();
   const { toast } = useToast();
@@ -43,10 +43,10 @@ export function DashboardPage() {
 
     return (
       <>
-        <PageHeader title="Your tab" subtitle="We couldn't load your balances." />
+        <PageHeader title="Home" subtitle="We couldn't load your balances." />
         <section className="card">
           <ErrorState
-            title="Your tab didn't load."
+            title="Home didn't load."
             description={
               offline
                 ? "You're offline. Reconnect, then try again."
@@ -88,7 +88,7 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader
-        title="Your tab"
+        title="Home"
         subtitle={`Kumusta, ${firstName}. Here's where your shared expenses stand right now.`}
         actions={
           <button

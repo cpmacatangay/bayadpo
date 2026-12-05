@@ -70,7 +70,7 @@ const FriendDetailPage = lazy(() =>
   }))
 );
 
-function PageFallback({ label = "Loading your tab" }: { label?: string }) {
+function PageFallback({ label = "Loading Home" }: { label?: string }) {
   return (
     <div className="route-loading" role="status">
       <span className="route-loading__line" aria-hidden="true" />

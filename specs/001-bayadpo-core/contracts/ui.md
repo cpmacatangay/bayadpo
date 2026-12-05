@@ -4,28 +4,28 @@
 
 ## Routes
 
-| Route | Screen | Access | Notes |
-|---|---|---|---|
-| `/login` | Sign in | Public | Redirects to `/` when signed in |
-| `/signup` | Create account | Public | Email/password or Google |
-| `/auth/callback` | OAuth callback | Public | Exchanges the code, then redirects |
-| `/` | Dashboard | Authenticated | Totals, groups, friends, recent activity |
-| `/groups/:groupId` | Group detail | Active member | Tabs: Balances, Expenses, Activity |
-| `/friends` | Friends | Authenticated | List with pairwise net |
-| `/friends/:userId` | Friend detail | Friend | Shared groups and expenses |
-| `/expenses/:expenseId` | Expense detail | Participant or active group member | Comments and history |
-| `/add` | Expense composer | Authenticated | `?groupId=` or `?friendId=` |
-| `/settle` | Settle sheet | Authenticated | `?groupId=` or `?friendId=`; optional `amount` |
-| `/activity` | Activity | Authenticated | Cross-group feed |
-| `/settings` | Settings | Authenticated | Profile, account, defaults |
-| `/join/:token` | Join group | Public preview; accept requires auth | Limited preview before sign-in |
-| `*` | Not found | Public | Calm 404 with a link home |
+| Route                  | Screen           | Access                               | Notes                                          |
+| ---------------------- | ---------------- | ------------------------------------ | ---------------------------------------------- |
+| `/login`               | Sign in          | Public                               | Redirects to `/` when signed in                |
+| `/signup`              | Create account   | Public                               | Email/password or Google                       |
+| `/auth/callback`       | OAuth callback   | Public                               | Exchanges the code, then redirects             |
+| `/`                    | Dashboard        | Authenticated                        | Totals, groups, friends, recent activity       |
+| `/groups/:groupId`     | Group detail     | Active member                        | Tabs: Balances, Expenses, Activity             |
+| `/friends`             | Friends          | Authenticated                        | List with pairwise net                         |
+| `/friends/:userId`     | Friend detail    | Friend                               | Shared groups and expenses                     |
+| `/expenses/:expenseId` | Expense detail   | Participant or active group member   | Comments and history                           |
+| `/add`                 | Expense composer | Authenticated                        | `?groupId=` or `?friendId=`                    |
+| `/settle`              | Settle sheet     | Authenticated                        | `?groupId=` or `?friendId=`; optional `amount` |
+| `/activity`            | Activity         | Authenticated                        | Cross-group feed                               |
+| `/settings`            | Settings         | Authenticated                        | Profile, account, defaults                     |
+| `/join/:token`         | Join group       | Public preview; accept requires auth | Limited preview before sign-in                 |
+| `*`                    | Not found        | Public                               | Calm 404 with a link home                      |
 
 ## Shell
 
 ### Desktop (>= 1024px)
 
-- Left sidebar (240px): BayadPo wordmark, **Your tab**, **Friends**, **Activity**, and **Settings** at the
+- Left sidebar (240px): BayadPo wordmark, **Home**, **Friends**, **Activity**, and **Settings** at the
   bottom. The overview's primary **Add expense** action lives in the balance ticket.
 - Main column: page header, content, max width about 1120px.
 - Right rail (optional, >= 1280px): recent activity or group summary. The MVP MAY keep this as a
@@ -34,7 +34,7 @@
 ### Mobile (< 1024px)
 
 - Top bar: BayadPo wordmark and account menu; the page title and back action sit below.
-- Bottom navigation: **Your tab**, **Friends**, **Activity**, **Settings**.
+- Bottom navigation: **Home**, **Friends**, **Activity**, **Settings**.
 - Primary action: the **Add expense** button in the balance ticket, above the bottom nav with safe-area
   padding.
 - The composer and settle sheet are full-screen pages with a sticky save bar.
@@ -179,54 +179,51 @@ Validation copy names the exact problem and the remaining amount/percentage.
 
 ## Components
 
-| Component | Responsibility |
-|---|---|
-| `AppShell` | Sidebar/bottom nav, page frame, skip link, safe areas |
-| `BalanceTicket` | One lead number, two secondary figures, currency formatting, the one primary action |
-| `SplitLine` | Debtor and creditor around one amount, direction in words, pastel identity tile |
-| `DebtRow` | Direction, counterparty, amount, settle action |
-| `GroupRow` | Group name, member count, viewer net, last activity |
-| `FriendRow` | Name, pairwise net, shared group count, detail link |
-| `ExpenseRow` | Description, date, total, payer, viewer share, comment count |
-| `MoneyInput` | Integer-centavos input with locale formatting and validation |
-| `ParticipantPicker` | Member/friend selection with disabled invalid options |
-| `PayerEditor` | Single/multiple payer mode and paid amounts |
-| `SplitTabs` | Four split methods with method-specific inputs |
-| `SplitPreview` | Paid/owed/net preview and mismatch warnings |
-| `ActivityItem` | Actor avatar, summary, group, relative time, link |
-| `CommentThread` | Comment list, composer, author delete |
-| `EmptyState` | Named empty state with one next action |
-| `ErrorState` | Named error with retry and support-safe copy |
-| `OfflineBanner` | Thin strip; writes disabled with a clear message |
-| `ConfirmDialog` | Destructive confirmation with the object named |
-| `Sheet` | Mobile bottom sheet / desktop centered dialog |
+| Component           | Responsibility                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `AppShell`          | Sidebar/bottom nav, page frame, skip link, safe areas                               |
+| `BalanceTicket`     | One lead number, two secondary figures, currency formatting, the one primary action |
+| `SplitLine`         | Debtor and creditor around one amount, direction in words, pastel identity tile     |
+| `DebtRow`           | Direction, counterparty, amount, settle action                                      |
+| `GroupRow`          | Group name, member count, viewer net, last activity                                 |
+| `FriendRow`         | Name, pairwise net, shared group count, detail link                                 |
+| `ExpenseRow`        | Description, date, total, payer, viewer share, comment count                        |
+| `MoneyInput`        | Integer-centavos input with locale formatting and validation                        |
+| `ParticipantPicker` | Member/friend selection with disabled invalid options                               |
+| `PayerEditor`       | Single/multiple payer mode and paid amounts                                         |
+| `SplitTabs`         | Four split methods with method-specific inputs                                      |
+| `SplitPreview`      | Paid/owed/net preview and mismatch warnings                                         |
+| `ActivityItem`      | Actor avatar, summary, group, relative time, link                                   |
+| `CommentThread`     | Comment list, composer, author delete                                               |
+| `EmptyState`        | Named empty state with one next action                                              |
+| `ErrorState`        | Named error with retry and support-safe copy                                        |
+| `OfflineBanner`     | Thin strip; writes disabled with a clear message                                    |
+| `ConfirmDialog`     | Destructive confirmation with the object named                                      |
+| `Sheet`             | Mobile bottom sheet / desktop centered dialog                                       |
 
 ## State and query contracts
 
 Query keys:
 
 ```ts
-['profile']
-['dashboard']
-['group', groupId]
-['friend', userId]
-['expenses', { groupId: string | null, friendId: string | null, cursor: object | null }]
-['expense', expenseId]
-['activity', { groupId: string | null, before: string | null }]
-['join', token]
+["profile"]["dashboard"][("group", groupId)][("friend", userId)][
+  ("expenses", { groupId: string | null, friendId: string | null, cursor: object | null })
+][("expense", expenseId)][("activity", { groupId: string | null, before: string | null })][
+  ("join", token)
+];
 ```
 
 Invalidation:
 
-| Mutation | Invalidates |
-|---|---|
-| Create/update/delete expense | `dashboard`, `group`, `expenses`, `expense`, affected `friend`, `activity` |
-| Create/delete settlement | `dashboard`, `group`/`friend`, `activity` |
-| Create/update/archive group | `dashboard`, `group` |
-| Add/remove member, accept invite | `dashboard`, `group`, `activity` |
-| Add/remove friend | `dashboard`, `friend` |
-| Add/delete comment | `expense`, `group`, `dashboard`, `activity` |
-| Update profile | `profile`, `dashboard` |
+| Mutation                         | Invalidates                                                                |
+| -------------------------------- | -------------------------------------------------------------------------- |
+| Create/update/delete expense     | `dashboard`, `group`, `expenses`, `expense`, affected `friend`, `activity` |
+| Create/delete settlement         | `dashboard`, `group`/`friend`, `activity`                                  |
+| Create/update/archive group      | `dashboard`, `group`                                                       |
+| Add/remove member, accept invite | `dashboard`, `group`, `activity`                                           |
+| Add/remove friend                | `dashboard`, `friend`                                                      |
+| Add/delete comment               | `expense`, `group`, `dashboard`, `activity`                                |
+| Update profile                   | `profile`, `dashboard`                                                     |
 
 Optimistic updates are allowed for comments and settlements, with rollback on error. Expense saves wait
 for the server response because the server computes shares and increments the version.

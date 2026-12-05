@@ -147,7 +147,7 @@ export function GroupSettingsSheet({ open, onOpenChange, data, isOwner }: GroupS
             onChange={(event) => setSimplify(event.target.checked)}
           />
           <p className="page-note">
-            Archiving hides the group from your tab and stops new expenses. Nothing is deleted.
+            Archiving hides the group from Home and stops new expenses. Nothing is deleted.
           </p>
           {isOwner ? (
             <div className="sheet-danger">
@@ -169,7 +169,7 @@ export function GroupSettingsSheet({ open, onOpenChange, data, isOwner }: GroupS
         open={confirmArchive}
         onOpenChange={setConfirmArchive}
         title={`Archive “${data.group.name}”?`}
-        description="The group leaves your tab and no new expenses can be added. The record stays intact."
+        description="The group leaves Home and no new expenses can be added. The record stays intact."
         confirmLabel="Archive group"
         onConfirm={() => archiveMutation.mutate()}
         isPending={archiveMutation.isPending}

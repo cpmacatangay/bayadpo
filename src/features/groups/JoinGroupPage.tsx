@@ -67,7 +67,7 @@ export function JoinGroupPage() {
             }
             secondary={
               <Button variant="secondary" asChild>
-                <Link to="/">Back to my tab</Link>
+                <Link to="/">Back to Home</Link>
               </Button>
             }
           />

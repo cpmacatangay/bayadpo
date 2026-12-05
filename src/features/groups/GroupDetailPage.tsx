@@ -104,7 +104,7 @@ export function GroupDetailPage() {
             onRetry={() => void refetch()}
             secondary={
               <Button variant="secondary" asChild>
-                <Link to="/">Back to my tab</Link>
+                <Link to="/">Back to Home</Link>
               </Button>
             }
           />
@@ -209,7 +209,7 @@ export function GroupDetailPage() {
 
       <Link className="back-link" to="/">
         <Icon name="arrow-left" size={16} />
-        Back to my tab
+        Back to Home
       </Link>
 
       <div className="group-mobile-tabs" role="group" aria-label="Group sections">

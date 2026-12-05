@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { Icon, type IconName } from "../primitives/Icon";
 
 const items: { to: string; label: string; icon: IconName; end?: boolean }[] = [
-  { to: "/", label: "Your tab", icon: "home", end: true },
+  { to: "/", label: "Home", icon: "home", end: true },
   { to: "/friends", label: "Friends", icon: "users" },
   { to: "/activity", label: "Activity", icon: "activity" },
   { to: "/settings", label: "Settings", icon: "settings" }

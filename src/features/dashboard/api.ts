@@ -24,7 +24,7 @@ export async function fetchDashboard(): Promise<DashboardData> {
   if (error) throw normalizeError(error);
 
   if (!isDashboardData(data)) {
-    throw new AppError("internal", "Your tab came back in a shape we didn't recognise.");
+    throw new AppError("internal", "Home came back in a shape we didn't recognise.");
   }
 
   return data;

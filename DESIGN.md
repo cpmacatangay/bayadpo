@@ -266,7 +266,7 @@ looks like a terminal.
 ## Layout
 
 - **Desktop:** a 240px labelled sidebar and a 1120px content canvas. The main padding is 32px; the
-  canvas is centred between equal outer margins. Sidebar: BayadPo wordmark, Your tab, Friends,
+  canvas is centred between equal outer margins. Sidebar: BayadPo wordmark, Home, Friends,
   Activity, Settings at the foot.
 - **Tablet / phone:** the sidebar folds into a four-tab bottom bar at 1023px. The wordmark and
   account menu share one line above the page title. Settings omits the account menu because the

@@ -3,7 +3,7 @@ import { PageHeader } from "../../ui/layout/PageHeader";
 export function DashboardSkeleton() {
   return (
     <>
-      <PageHeader title="Your tab" subtitle="Loading your balances…" />
+      <PageHeader title="Home" subtitle="Loading your balances…" />
       <div className="dashboard" aria-busy="true">
         <span className="visually-hidden" role="status">
           Loading your balances.

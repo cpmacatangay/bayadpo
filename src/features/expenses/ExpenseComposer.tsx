@@ -741,7 +741,7 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
         <section className="card">
           <ErrorState
             title="The group didn't load."
-            description="Try again. If it keeps failing, go back to your tab and reopen the group."
+            description="Try again. If it keeps failing, go back to Home and reopen the group."
             onRetry={() => void groupQuery.refetch()}
           />
         </section>

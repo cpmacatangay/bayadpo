@@ -22,7 +22,7 @@ export function RouteErrorBoundary() {
       }
       action={
         <Button asChild>
-          <Link to="/">Go to my tab</Link>
+          <Link to="/">Go to Home</Link>
         </Button>
       }
     />

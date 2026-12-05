@@ -51,7 +51,7 @@ export function OAuthCallbackPage() {
   }, [navigate, next, status]);
 
   if (status === "authenticated") {
-    return <AuthLoadingScreen label="Opening your tab" />;
+    return <AuthLoadingScreen label="Opening Home" />;
   }
 
   if (error) {

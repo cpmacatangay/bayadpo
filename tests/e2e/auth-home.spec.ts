@@ -168,7 +168,7 @@ test("the public privacy page states the retention rule", async ({ page }) => {
 test("the seeded home shows the live Baguio tab", async ({ page }) => {
   await signIn(page);
 
-  await expect(page.getByRole("heading", { name: "Your tab" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "You're owed" })).toBeVisible();
   await expect(page.getByText("Baguio Trip", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Ben", { exact: true }).first()).toBeVisible();
@@ -192,7 +192,7 @@ test("bad credentials produce a recoverable error and keep the form", async ({ p
 
 test("sign out returns to the sign-in screen", async ({ page }) => {
   await signIn(page);
-  await expect(page.getByRole("heading", { name: "Your tab" })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible({ timeout: 15_000 });
   await page.getByRole("button", { name: /Account menu for/ }).click();
   await expect(page.getByRole("menu")).toBeVisible();
   await page.getByRole("menuitem", { name: "Sign out" }).click();

@@ -80,7 +80,7 @@ export function ExpenseDetailPage() {
             onRetry={() => void refetch()}
             secondary={
               <Button variant="secondary" asChild>
-                <Link to="/">Back to my tab</Link>
+                <Link to="/">Back to Home</Link>
               </Button>
             }
           />
