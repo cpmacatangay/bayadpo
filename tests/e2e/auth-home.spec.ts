@@ -117,7 +117,9 @@ test("email sign-in is hidden when the project is Google-only", async ({ page })
 
   await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
   await expect(page.locator("#signin-email")).toHaveCount(0);
-  await expect(page.getByText("BayadPo uses your Google account for sign-in.")).toBeVisible();
+  await expect(
+    page.getByText("BayadPo records payments. It never moves money.")
+  ).toBeVisible();
 });
 
 test("the OAuth callback recovers when the link has no code", async ({ page }) => {
