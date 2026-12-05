@@ -2,7 +2,7 @@
 
 begin;
 
-select plan(12);
+select plan(13);
 
 create temp table ctx (
   ada uuid,
@@ -90,6 +90,17 @@ select is(
   'accepting the invite creates the membership'
 );
 
+select is(
+  (
+    select count(*)
+    from public.friendships
+    where user_a = least((select ada from ctx), (select dee from ctx))
+      and user_b = greatest((select ada from ctx), (select dee from ctx))
+  ),
+  1::bigint,
+  'accepting the invite also makes the inviter a friend'
+);
+
 select tests.authenticate_as((select ada from ctx));
 
 create temp table rotated as
@@ -126,10 +137,10 @@ select is(
   (
     select count(*)
     from jsonb_array_elements(public.get_dashboard() -> 'friends') friend
-    where friend ->> 'user_id' = (select dee from ctx)::text
+    where friend ->> 'user_id' = (select cy from ctx)::text
   ),
   0::bigint,
-  'a group-only member is not listed as a friend'
+  'a member added without an invite is not listed as a friend'
 );
 
 select is(
@@ -148,8 +159,8 @@ select is(
     from jsonb_array_elements(public.get_dashboard() -> 'settle_counterparties') person
     where person ->> 'user_id' = (select dee from ctx)::text
   ),
-  false,
-  'the settle counterparty keeps the friend flag false'
+  true,
+  'an invite friend keeps the friend flag true'
 );
 
 select public.create_expense(jsonb_build_object(

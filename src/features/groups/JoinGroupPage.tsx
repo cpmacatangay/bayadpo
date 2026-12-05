@@ -95,8 +95,9 @@ export function JoinGroupPage() {
             {group.inviter_name} invited you to “{group.name}”.
           </h2>
           <p className="settings__description">
-            You'll see the group's expenses, balances, and activity. BayadPo records payments; it
-            never moves money.
+            You'll see the group's expenses, balances, and activity. Accepting also adds{" "}
+            {group.inviter_name} to your friends, so you can split directly later. BayadPo records
+            payments; it never moves money.
           </p>
           <p className="page-note">
             Invite expires{" "}

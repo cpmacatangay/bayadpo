@@ -418,7 +418,9 @@ Create group, add friend, add member, invite link, join preview, profile name, i
 account closure all use the same sheet or form patterns. One private payment QR can be uploaded in
 Settings; it is shown only to a person paying the owner in the settle sheet, through a short-lived
 signed URL. Invite links are retained on the creating device until they expire or are rotated; the
-server stores only the hash. Account closure is a gated sheet: it names the open balance or owned
+server stores only the hash. A join still waits for the explicit **Join group** action on the
+preview; accepting it adds the person to the group and makes them friends with the link's creator,
+not with every member. Account closure is a gated sheet: it names the open balance or owned
 shared group that blocks it, requires the word CLOSE, and never implies that BayadPo can delete
 financial history.
 

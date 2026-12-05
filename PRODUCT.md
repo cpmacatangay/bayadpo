@@ -35,7 +35,9 @@ BayadPo is built around the group tab, not the individual budget: every expense 
   native iOS need or proven demand.
 - Core MVP: friends, groups, invite links, expenses with equal/exact/percentage/share splits, multiple payers, balances, settle up, activity, and comments.
 - Payment QR: each account can upload one private QR image in Settings. It is shown to a payer in the settle sheet and is never used to move money.
-- Invite links expire after 7 days. Only active members can read a group. Account-lookup errors must not expose group, expense, settlement, comment, or activity data.
+- Invite links expire after 7 days. Only active members can read a group. Accepting an invite adds
+  the person to the group and makes them friends with the link's creator. Account-lookup errors must
+  not expose group, expense, settlement, comment, or activity data.
 - Account closure anonymizes the profile to “Former member”, removes active memberships and friendships, and deletes the auth identity. Financial rows stay for counterpart balances. The public `/privacy` page states the retention rule.
 - Amounts are PHP only in the MVP. No multi-currency conversion. No money movement, card storage, or payment rails.
 - Expense edits use optimistic concurrency. Deleting an expense is a soft delete. Settlements can be undone.
