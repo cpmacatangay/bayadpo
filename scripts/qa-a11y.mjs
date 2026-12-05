@@ -140,7 +140,7 @@ await scan("group-390-activity");
 
 await page.setViewportSize({ width: 1440, height: 900 });
 await page.goto(`${base}/`, { waitUntil: "networkidle" });
-await page.getByRole("button", { name: "Record payment" }).click();
+await page.getByRole("button", { name: "Record payment", exact: true }).click();
 await page.getByRole("dialog").waitFor();
 await scan("home-dialog-1440");
 

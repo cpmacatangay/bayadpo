@@ -98,6 +98,9 @@ for (const width of widths) {
   await page.getByRole("heading", { name: "Who pays whom" }).waitFor();
   await measure(`/groups/:id@${width}`);
 
+  if (width <= 640) {
+    await page.getByRole("button", { name: "Expenses" }).click();
+  }
   await page.locator(".expense-row__link").filter({ hasText: "Dinner" }).click();
   await page.getByRole("heading", { name: "Who owes what" }).waitFor();
   await measure(`/expenses/:id@${width}`);
