@@ -3,9 +3,9 @@
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   min-height: 44px;
-  margin: -8px 0 16px;
+  margin: -8px 0 var(--space-4);
   color: var(--color-muted);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -27,18 +27,18 @@
 .group-detail,
 .expense-detail {
   display: grid;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .history-empty {
-  padding: 6px 0 10px;
+  padding: var(--space-2) 0 var(--space-2);
   color: var(--color-muted);
   font-size: var(--text-sm);
   line-height: 1.5;
 }
 
 .card__note {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-2);
   color: var(--color-muted);
   font-size: var(--text-xs);
 }
@@ -46,7 +46,7 @@
 .card__action-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 /* Expense row */
@@ -60,8 +60,8 @@
   min-height: 62px;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 9px 0;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
   color: inherit;
 }
 
@@ -74,7 +74,7 @@
 .expense-row__copy {
   display: grid;
   min-width: 0;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .expense-row__title {
@@ -120,8 +120,8 @@
 .friend-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
-  padding: 26px;
+  gap: var(--space-6);
+  padding: var(--space-6);
 }
 
 .friend-hero__label {
@@ -132,11 +132,11 @@
 
 .friend-hero__copy .money {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }
 
 .friend-hero__meta {
-  margin-top: 8px;
+  margin-top: var(--space-2);
   color: var(--color-muted);
   font-size: var(--text-xs);
   line-height: 1.5;
@@ -144,14 +144,14 @@
 
 .friend-hero__stats {
   display: flex;
-  gap: 28px;
+  gap: var(--space-8);
   align-content: start;
   align-items: start;
 }
 
 .friend-hero__stats > div {
   display: grid;
-  gap: 3px;
+  gap: var(--space-1);
 }
 
 .friend-hero__stat-label {
@@ -168,8 +168,8 @@
 .friend-hero__actions {
   display: flex;
   grid-column: 1 / -1;
-  gap: 8px;
-  padding-top: 18px;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-line-soft);
 }
 
@@ -177,8 +177,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 22px;
+  gap: var(--space-6);
+  padding: var(--space-6);
 }
 
 /* Group detail */
@@ -188,15 +188,15 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
-  padding: 24px;
+  gap: var(--space-6);
+  padding: var(--space-6);
 }
 
 .group-hero__identity {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .group-hero__tile {
@@ -216,11 +216,11 @@
 
 .group-hero__identity .money {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--space-1);
 }
 
 .group-hero__meta {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   color: var(--color-muted);
   font-size: var(--text-xs);
 }
@@ -228,27 +228,27 @@
 .group-hero__actions {
   display: grid;
   justify-items: end;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .group-hero__buttons {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .view-switch {
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
+  gap: var(--space-1);
+  padding: var(--space-1);
   border-radius: var(--radius-control);
   background: var(--color-surface-sunken);
 }
 
 .view-switch__button {
   min-height: 44px;
-  padding: 0 11px;
+  padding: 0 var(--space-2);
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -272,7 +272,7 @@
 }
 
 .debt-row {
-  padding: 4px 0 10px;
+  padding: var(--space-1) 0 var(--space-2);
 }
 
 .debt-row + .debt-row {
@@ -282,20 +282,20 @@
 .debt-row__action {
   display: flex;
   justify-content: flex-end;
-  padding: 0 0 4px;
+  padding: 0 0 var(--space-1);
 }
 
 /* Expense detail */
 
 .expense-detail__summary {
-  padding: 26px;
+  padding: var(--space-6);
 }
 
 .expense-detail__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .expense-detail__label {
@@ -306,11 +306,11 @@
 
 .expense-detail__head .money {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }
 
 .expense-detail__pill {
-  padding: 6px 10px;
+  padding: var(--space-2) var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--color-surface-sunken);
   color: var(--color-ink-soft);
@@ -319,7 +319,7 @@
 }
 
 .expense-detail__paid {
-  margin-top: 16px;
+  margin-top: var(--space-4);
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
@@ -329,7 +329,7 @@
 }
 
 .expense-detail__notes {
-  margin-top: 12px;
+  margin-top: var(--space-2);
   max-width: 64ch;
   color: var(--color-ink-soft);
   font-size: var(--text-sm);
@@ -338,8 +338,8 @@
 }
 
 .expense-detail__meta {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-line-soft);
   color: var(--color-muted);
   font-size: var(--text-xs);
@@ -353,12 +353,12 @@
 .detail-table__row {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(84px, 1fr));
-  gap: 12px;
+  gap: var(--space-2);
   align-items: center;
 }
 
 .detail-table__head {
-  padding: 2px 0 8px;
+  padding: var(--space-1) 0 var(--space-2);
   color: var(--color-muted);
   font-size: var(--text-xs);
 }
@@ -369,7 +369,7 @@
 
 .detail-table__row {
   min-height: 54px;
-  padding: 8px 0;
+  padding: var(--space-2) 0;
 }
 
 .detail-table__row + .detail-table__row {
@@ -384,7 +384,7 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-2);
   overflow: hidden;
   font-size: var(--text-sm);
   font-weight: 600;
@@ -417,8 +417,8 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 18px;
-  padding: 10px 0;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
 }
 
 .detail-history__row + .detail-history__row {
@@ -444,8 +444,8 @@
 
 .detail-comment {
   display: flex;
-  gap: 10px;
-  padding: 10px 0;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
 }
 
 .detail-comment + .detail-comment {
@@ -462,7 +462,7 @@
 }
 
 .detail-comment__body {
-  margin-top: 2px;
+  margin-top: var(--space-1);
   color: var(--color-ink-soft);
   font-size: var(--text-sm);
   line-height: 1.5;
@@ -473,24 +473,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 22px;
+  gap: var(--space-6);
+  padding: var(--space-6);
 }
 
 /* Group create */
 
 .group-create {
   display: grid;
-  gap: 18px;
+  gap: var(--space-4);
   max-width: 680px;
-  padding: 24px;
+  padding: var(--space-6);
 }
 
 .group-create__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: end;
-  gap: 18px;
+  gap: var(--space-4);
 }
 
 .group-create__check {
@@ -499,8 +499,8 @@
 
 .group-create__actions {
   display: flex;
-  gap: 8px;
-  padding-top: 16px;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-line-soft);
 }
 
@@ -511,28 +511,28 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-6);
   max-width: 760px;
-  padding: 26px;
+  padding: var(--space-6);
 }
 
 .join-card__copy {
   display: grid;
   max-width: 54ch;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .join-card__actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 /* Settings profile form */
 
 .settings__form {
   display: grid;
-  gap: 14px;
-  padding-top: 14px;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-line-soft);
 }
 
@@ -540,18 +540,18 @@
 
 .sheet-form {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .settle-form {
   display: grid;
-  gap: 18px;
+  gap: var(--space-4);
 }
 
 .settle-form__group {
   display: grid;
   min-inline-size: 0;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   border: 0;
@@ -559,11 +559,11 @@
 
 .settle-form__group legend {
   padding: 0;
-  margin-bottom: 2px;
+  margin-bottom: var(--space-1);
 }
 
 .settle-form__empty {
-  padding: 14px;
+  padding: var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-surface-sunken);
   color: var(--color-muted);
@@ -574,16 +574,16 @@
 .settle-friends,
 .settle-contexts {
   display: grid;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .settle-friend,
 .settle-context {
   display: grid;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 52px;
-  padding: 8px 12px;
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-control);
   cursor: pointer;
@@ -653,8 +653,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 8px;
-  padding: 14px;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-surface-sunken);
   font-size: var(--text-sm);
@@ -673,11 +673,11 @@
 .settle-form__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 170px;
-  gap: 14px;
+  gap: var(--space-4);
 }
 
 .settle-form__notice {
-  padding: 12px 14px;
+  padding: var(--space-4) var(--space-4);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-control);
   background: var(--color-surface-sunken);
@@ -702,9 +702,9 @@
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 60px;
-  padding: 9px 0;
+  padding: var(--space-2) 0;
 }
 
 .settlement-row + .settlement-row {
@@ -736,8 +736,8 @@
 
 .invite-link {
   display: grid;
-  gap: 5px;
-  padding: 14px;
+  gap: var(--space-2);
+  padding: var(--space-4);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-panel);
   background: var(--color-surface-sunken);
@@ -761,9 +761,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  margin-top: 4px;
-  padding: 14px;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
+  padding: var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-danger-soft);
 }
@@ -775,7 +775,7 @@
 }
 
 .sheet-danger__copy {
-  margin-top: 2px;
+  margin-top: var(--space-1);
   color: var(--color-ink-soft);
   font-size: var(--text-xs);
   line-height: 1.45;
@@ -803,7 +803,7 @@
   .detail-table__head,
   .detail-table__row {
     grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(66px, 1fr));
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .friend-remove,
@@ -826,7 +826,7 @@
   .group-hero,
   .expense-detail__summary,
   .join-card {
-    padding: 20px;
+    padding: var(--space-4);
   }
 
   .detail-table__head {
@@ -835,8 +835,8 @@
 
   .detail-table__row {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 12px;
-    padding: 12px 0;
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-4) 0;
   }
 
   .detail-table__person {
@@ -856,7 +856,7 @@
 
   .detail-history__row {
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-1);
   }
 }
 
@@ -864,14 +864,14 @@
   display: grid;
   min-width: 0;
   justify-items: start;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .comment-composer {
   display: grid;
-  gap: 8px;
-  margin-top: 18px;
-  padding-top: 16px;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-line-soft);
 }
 
@@ -883,7 +883,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-2);
 }
 
 .comment-composer__count {
@@ -895,15 +895,15 @@
 .closure-status {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: 14px;
+  gap: var(--space-2);
+  padding: var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-surface-sunken);
 }
 
 .closure-status > div {
   display: grid;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .closure-status__label {
@@ -914,8 +914,8 @@
 
 .closure-blockers {
   display: grid;
-  gap: 8px;
-  padding: 14px;
+  gap: var(--space-2);
+  padding: var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-warning-soft);
   color: var(--color-warning-ink);
@@ -928,12 +928,12 @@
 }
 
 .closure-blockers ul {
-  margin: 4px 0 0;
-  padding-left: 20px;
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
 }
 
 .debt-view-action {
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-2);
 }

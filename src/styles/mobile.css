@@ -11,13 +11,13 @@
 @media (max-width: 640px) {
   .group-mobile-tabs {
     position: sticky;
-    top: calc(env(safe-area-inset-top) + 8px);
+    top: calc(env(safe-area-inset-top) + var(--space-2));
     z-index: 20;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3px;
-    margin: 0 -16px 16px;
-    padding: 8px 16px;
+    gap: var(--space-1);
+    margin: 0 -16px var(--space-4);
+    padding: var(--space-2) var(--space-4);
     background: var(--color-ground);
   }
 
@@ -47,6 +47,6 @@
 
   .group-mobile-panel[data-active="true"] {
     display: grid;
-    gap: 24px;
+    gap: var(--space-6);
   }
 }

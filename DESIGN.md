@@ -137,32 +137,28 @@ rounded:
 spacing:
   xs: "4px"
   sm: "8px"
-  md: "12px"
-  lg: "16px"
-  xl: "20px"
-  panel: "24px"
-  lg2: "32px"
-  lg3: "40px"
-  lg4: "48px"
-  lg5: "64px"
+  md: "16px"
+  lg: "24px"
+  xl: "32px"
+  2xl: "48px"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.surface}"
     rounded: "{rounded.control}"
-    padding: "0 18px"
+    padding: "0 16px"
     height: "44px"
   button-secondary:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "0 18px"
+    padding: "0 16px"
     height: "44px"
   input:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "0 13px"
+    padding: "0 16px"
     height: "44px"
   card:
     backgroundColor: "{colors.surface}"
@@ -172,7 +168,7 @@ components:
     backgroundColor: "{colors.surface-sunken}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "0 12px"
+    padding: "0 16px"
     height: "44px"
 ---
 
@@ -269,7 +265,7 @@ looks like a terminal.
 
 ## Layout
 
-- **Desktop:** a 240px labelled sidebar and a 1120px content canvas. The main padding is 40px; the
+- **Desktop:** a 240px labelled sidebar and a 1120px content canvas. The main padding is 32px; the
   canvas is centred between equal outer margins. Sidebar: BayadPo wordmark, Your tab, Friends,
   Activity, Settings at the foot.
 - **Tablet / phone:** the sidebar folds into a four-tab bottom bar at 1023px. A wordmark sits above
@@ -282,8 +278,8 @@ looks like a terminal.
   a network-first service worker with a cached shell fallback.
 - **PWA launch:** the installed shell opens on a ground-colored splash with the split mark, wordmark,
   and “Opening your tab…”, then fades out once the app mounts. Browsers do not see it.
-- **Rhythm:** one 24px gap between cards, 24px panel padding, 12px inside groups, 8px between related
-  controls. No card is nested inside another card.
+- **Rhythm:** one 24px gap between cards, 24px panel padding, 8px tight grouping, 16px default,
+  32px sections. No card is nested inside another card.
 - **Home composition:** a two-column hero (balance ticket + settle next) over a lower row of groups
   and friends on the left and recent activity on the right. At 1100px the hero and lower row become
   one column. The home shows the latest four events; the Activity page carries the full latest feed.
@@ -324,7 +320,7 @@ avatars, and 7px toast close controls.
 
 ### Buttons
 
-- **Shape:** 10px rectangle, 44px height, 18px horizontal padding, 14px/600 label.
+- **Shape:** 10px rectangle, 44px height, 16px horizontal padding, 14px/600 label.
 - **Primary:** ink `#1b1d1f` with white text. One per screen; on the home it is **Add expense**.
 - **Secondary:** white with the same 3.16:1 `#8a9299` boundary and ink text; used for contextual
   actions such as **Record payment** and **Sign out**.
@@ -335,7 +331,7 @@ avatars, and 7px toast close controls.
 
 ### Inputs / Fields
 
-- **Style:** white, 44px, 10px radius, 1px `#8a9299` border (3.16:1), 13px padding, 15px text.
+- **Style:** white, 44px, 10px radius, 1px `#8a9299` border (3.16:1), 16px padding, 15px text.
   On coarse pointers the text steps up to 16px so iOS does not zoom the layout on focus.
 - **Focus:** cobalt border plus a 3px 18%-opacity cobalt ring; 3px solid focus ring on buttons and
   links. Error fields switch to danger red and tie the message with `aria-describedby`.
@@ -348,7 +344,7 @@ avatars, and 7px toast close controls.
 - **Background:** white on `#f3f5f7`; sunken panels `#f7f9fa` for breakdowns and settings panels.
 - **Shadow Strategy:** none at rest.
 - **Border:** none on cards; 1px soft line between rows and sections.
-- **Internal Padding:** 24px, 20px on the phone.
+- **Internal Padding:** 24px.
 
 ### Navigation
 

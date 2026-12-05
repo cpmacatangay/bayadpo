@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0 18px;
+  padding: 0 var(--space-4);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   background: var(--color-ink);
@@ -54,7 +54,7 @@
 
 .button--small {
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-4);
   border-radius: var(--radius-sm);
   font-size: var(--text-xs);
 }
@@ -134,7 +134,7 @@
 .textarea {
   width: 100%;
   min-height: var(--tap-target);
-  padding: 0 13px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
@@ -148,7 +148,7 @@
 
 .textarea {
   min-height: 104px;
-  padding: 12px 13px;
+  padding: var(--space-4) var(--space-4);
   resize: vertical;
 }
 
@@ -162,7 +162,7 @@
 
 .select {
   appearance: none;
-  padding-right: 38px;
+  padding-right: var(--space-8);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c6064' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
@@ -215,7 +215,7 @@
 }
 
 .input-wrap .input {
-  padding-right: 52px;
+  padding-right: var(--space-12);
 }
 
 .money-input {
@@ -223,14 +223,14 @@
 }
 
 .money-input .input {
-  padding-left: 31px;
+  padding-left: var(--space-8);
   font-variant-numeric: tabular-nums;
 }
 
 .money-input__symbol {
   position: absolute;
   top: 50%;
-  left: 13px;
+  left: var(--space-4);
   color: var(--color-muted);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -263,7 +263,7 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   color: var(--color-ink);
   font-size: var(--text-sm);
   cursor: pointer;
@@ -341,14 +341,14 @@
 }
 
 .card__body {
-  padding: var(--space-5) var(--space-6) var(--space-6);
+  padding: var(--space-6);
 }
 
 .card__link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-2);
   color: var(--color-accent-ink);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -412,8 +412,8 @@
 .offline-banner {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 24px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6);
   background: var(--color-warning-soft);
   color: var(--color-warning-ink);
   font-size: var(--text-xs);
@@ -518,7 +518,7 @@
 }
 
 .dialog__body {
-  padding: var(--space-5) var(--space-6) var(--space-6);
+  padding: var(--space-6);
 }
 
 .dialog__footer {
@@ -567,7 +567,7 @@
 .menu {
   z-index: 70;
   min-width: 208px;
-  padding: 6px;
+  padding: var(--space-2);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-control);
   background: var(--color-surface);
@@ -580,7 +580,7 @@
 }
 
 .menu__label {
-  padding: 8px 10px 6px;
+  padding: var(--space-2) var(--space-2) var(--space-2);
   color: var(--color-muted);
   font-size: var(--text-xs);
 }
@@ -589,8 +589,8 @@
   display: flex;
   min-height: 42px;
   align-items: center;
-  gap: 10px;
-  padding: 0 10px;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   color: var(--color-ink);
   font-size: var(--text-sm);
@@ -608,7 +608,7 @@
 
 .menu__separator {
   height: 1px;
-  margin: 5px 4px;
+  margin: var(--space-2) var(--space-1);
   background: var(--color-line-soft);
 }
 
@@ -623,8 +623,8 @@
 .toast {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 14px 16px;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-control);
   background: var(--color-ink);
@@ -650,7 +650,7 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  margin: -4px -4px 0 6px;
+  margin: -4px -4px 0 var(--space-2);
   border: 0;
   border-radius: 7px;
   background: transparent;
@@ -666,13 +666,13 @@
 
 .toast-viewport {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: var(--space-6);
+  bottom: var(--space-6);
   z-index: 80;
   display: flex;
   width: min(380px, calc(100vw - 32px));
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -716,16 +716,16 @@
 
 @media (max-width: 1023px) {
   .toast-viewport {
-    right: 16px;
-    bottom: calc(var(--bottom-nav-height) + 16px + env(safe-area-inset-bottom));
-    left: 16px;
+    right: var(--space-4);
+    bottom: calc(var(--bottom-nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+    left: var(--space-4);
     width: auto;
   }
 }
 
 @media (max-width: 640px) {
   .toast-viewport {
-    right: 12px;
-    left: 12px;
+    right: var(--space-4);
+    left: var(--space-4);
   }
 }
