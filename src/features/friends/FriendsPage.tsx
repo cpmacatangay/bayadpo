@@ -79,46 +79,65 @@ export function FriendsPage() {
         subtitle="Everyone you split with directly or through a group."
         actions={<Button onClick={() => setAddFriendOpen(true)}>Add friend</Button>}
       />
-      <SectionCard
-        title="All friends"
-        meta={meta}
-        bodyClassName="card__body--flush"
-        action={
-          <Button variant="quiet" size="sm" asChild>
-            <Link to="/groups/new">New group</Link>
-          </Button>
-        }
-      >
-        {data.friends.length === 0 ? (
-          <EmptyState
-            title="No friends yet."
-            description="When you add a friend, your direct balances will show here."
-            action={<Button onClick={() => setAddFriendOpen(true)}>Add your first friend</Button>}
-          />
-        ) : (
-          <>
-            <div className="friend-table-head" aria-hidden="true">
-              <span />
-              <span>Friend</span>
-              <span>Shared groups</span>
-              <span>Balance</span>
-            </div>
-            <ul className="list" aria-label="All friends">
-              {data.friends.map((friend) => (
-                <FriendRow
-                  key={friend.user_id}
-                  friend={friend}
-                  wide
-                  palette={
-                    palettes.get(friend.user_id) ??
-                    fallbackPersonPalette(friend.user_id, friend.display_name, viewer.id)
-                  }
-                />
-              ))}
-            </ul>
-          </>
-        )}
-      </SectionCard>
+      <div className="friends-layout">
+        <SectionCard
+          title="All friends"
+          meta={meta}
+          bodyClassName="card__body--flush"
+          action={
+            <Button variant="quiet" size="sm" asChild>
+              <Link to="/groups/new">New group</Link>
+            </Button>
+          }
+        >
+          {data.friends.length === 0 ? (
+            <EmptyState
+              title="No friends yet."
+              description="When you add a friend, your direct balances will show here."
+              action={<Button onClick={() => setAddFriendOpen(true)}>Add your first friend</Button>}
+            />
+          ) : (
+            <>
+              <div className="friend-table-head" aria-hidden="true">
+                <span />
+                <span>Friend</span>
+                <span>Shared groups</span>
+                <span>Balance</span>
+              </div>
+              <ul className="list" aria-label="All friends">
+                {data.friends.map((friend) => (
+                  <FriendRow
+                    key={friend.user_id}
+                    friend={friend}
+                    wide
+                    palette={
+                      palettes.get(friend.user_id) ??
+                      fallbackPersonPalette(friend.user_id, friend.display_name, viewer.id)
+                    }
+                  />
+                ))}
+              </ul>
+            </>
+          )}
+        </SectionCard>
+
+        <SectionCard title="How balances work" className="friends-help">
+          <ul className="friends-help__list">
+            <li>
+              <strong>Direct expenses</strong>
+              <span>Just between you and one friend.</span>
+            </li>
+            <li>
+              <strong>Groups</strong>
+              <span>Every group expense rolls into that group's shared tab.</span>
+            </li>
+            <li>
+              <strong>Payments</strong>
+              <span>Recording one changes only the pair who actually paid.</span>
+            </li>
+          </ul>
+        </SectionCard>
+      </div>
 
       <AddFriendSheet open={addFriendOpen} onOpenChange={setAddFriendOpen} />
     </>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { todayManilaISO } from "../../lib/format";
+import { todayManilaISO, formatManilaDate } from "../../lib/format";
 import { errorMessage } from "../../lib/errors";
 import { queryKeys } from "../../lib/queryKeys";
 import type { DashboardCounterparty, DashboardProfile } from "../dashboard/types";
@@ -343,7 +343,19 @@ export function SettleSheet({
                   placeholder="0.00"
                 />
               </Field>
-              <Field label="Date" htmlFor="settle-date">
+              <Field
+                label="Date"
+                htmlFor="settle-date"
+                hint={
+                  settlementDate
+                    ? `Shown as ${formatManilaDate(settlementDate, {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric"
+                      })}`
+                    : undefined
+                }
+              >
                 <Input
                   id="settle-date"
                   name="date"

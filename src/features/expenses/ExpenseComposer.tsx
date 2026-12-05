@@ -7,7 +7,7 @@ import { splitPercent } from "../../domain/money/splitPercent";
 import { splitShares } from "../../domain/money/splitShares";
 import type { Allocation } from "../../domain/money/types";
 import { errorMessage, normalizeError } from "../../lib/errors";
-import { formatMemberCount, formatMoney, todayManilaISO } from "../../lib/format";
+import { formatManilaDate, formatMemberCount, formatMoney, todayManilaISO } from "../../lib/format";
 import { queryKeys } from "../../lib/queryKeys";
 import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { PageHeader } from "../../ui/layout/PageHeader";
@@ -957,7 +957,20 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
                     })}
                   />
                 </Field>
-                <Field label="Date" htmlFor="expense-date" error={errors.date}>
+                <Field
+                  label="Date"
+                  htmlFor="expense-date"
+                  error={errors.date}
+                  hint={
+                    expenseDate
+                      ? `Shown as ${formatManilaDate(expenseDate, {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric"
+                        })}`
+                      : undefined
+                  }
+                >
                   <Input
                     id="expense-date"
                     name="date"

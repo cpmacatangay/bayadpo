@@ -432,6 +432,43 @@
   text-align: right;
 }
 
+.friends-layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 1100px) {
+  .friends-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+}
+
+.friends-help__list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friends-help__list li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.friends-help__list strong {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.friends-help__list span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
 .list-row__extra {
   color: var(--color-muted);
   font-size: var(--text-xs);

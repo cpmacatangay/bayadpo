@@ -384,8 +384,9 @@ and full-bleed on phone. It lists the people with an open balance, then the **pa
 repeats the net suggestion, shows the pairwise total, and preselects the actual pair for that person.
 The full outstanding amount is prefilled and the server rejects more than the actual pair owes. The
 simplified group view is a recommendation, not a settlement context: payments are recorded against
-the original pair. Payment history rows keep the amount, context, date, note, and an **Undo** action
-for either party.
+the original pair. Never batch a simplified net into one action; the net can route a debt through
+another member, so only the named pair is recorded. Payment history rows keep the amount, context,
+date, note, and an **Undo** action for either party.
 
 ### Expense, friend, and group detail
 

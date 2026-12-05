@@ -68,6 +68,7 @@ test("the settle sheet lists the friend and the shared group balance", async ({ 
 
 test("friend detail brings together groups, expenses, and payments", async ({ page }) => {
   await signIn(page, "/friends");
+  await expect(page.getByRole("heading", { name: "How balances work" })).toBeVisible();
   await page.getByRole("link", { name: /Ben/ }).first().click();
 
   await expect(page).toHaveURL(/\/friends\/[0-9a-f-]+$/);
