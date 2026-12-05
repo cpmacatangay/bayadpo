@@ -3,6 +3,7 @@ import { RouterProvider } from "react-router-dom";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Providers } from "./providers";
 import { router } from "./routes";
+import { PullToReload } from "../ui/layout/PullToReload";
 
 export function App() {
   useEffect(() => {
@@ -21,6 +22,7 @@ export function App() {
     <ErrorBoundary>
       <Providers>
         <RouterProvider router={router} />
+        <PullToReload />
       </Providers>
     </ErrorBoundary>
   );

@@ -275,7 +275,8 @@ looks like a terminal.
 manipulation` and are not text-selectable; bottom sheets contain their own overscroll. Below 640px
   group detail uses **Balances / Expenses / Activity** section tabs instead of one long stack.
 - **Installable PWA:** standalone display, 192/512/maskable/Apple icons, iOS standalone metadata, and
-  a network-first service worker with a cached shell fallback.
+  a network-first service worker with a cached shell fallback. In installed mode a downward pull at
+  the top reloads the shell; browser tabs keep native behavior.
 - **PWA launch:** the installed shell opens on a ground-colored splash with the split mark, wordmark,
   and “Opening your tab…”, then fades out once the app mounts. Browsers do not see it.
 - **Rhythm:** one 24px gap between cards, 24px panel padding, 8px tight grouping, 16px default,

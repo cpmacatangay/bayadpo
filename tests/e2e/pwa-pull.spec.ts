@@ -1,0 +1,83 @@
+import { expect, test, type Page } from "@playwright/test";
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+async function startPull(page: Page, endY: number) {
+  await page.evaluate((endY) => {
+    const point = (y: number) =>
+      new Touch({ identifier: 1, target: document.body, clientX: 120, clientY: y });
+    const fire = (type: string, touches: Touch[], y: number) =>
+      window.dispatchEvent(
+        new TouchEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          touches,
+          changedTouches: [point(y)]
+        })
+      );
+    fire("touchstart", [point(100)], 100);
+    fire("touchmove", [point(endY)], endY);
+  }, endY);
+}
+
+async function endPull(page: Page, endY: number) {
+  await page.evaluate((endY) => {
+    const point = (y: number) =>
+      new Touch({ identifier: 1, target: document.body, clientX: 120, clientY: y });
+    window.dispatchEvent(
+      new TouchEvent("touchend", {
+        bubbles: true,
+        cancelable: true,
+        touches: [],
+        changedTouches: [point(endY)]
+      })
+    );
+  }, endY);
+}
+
+test("an installed PWA pulls down to reload", async ({ page }) => {
+  await page.addInitScript(() => {
+    const native = window.matchMedia.bind(window);
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: (query: string) =>
+        query.includes("display-mode: standalone")
+          ? ({
+              matches: true,
+              media: query,
+              onchange: null,
+              addListener() {},
+              removeListener() {},
+              addEventListener() {},
+              removeEventListener() {},
+              dispatchEvent: () => false
+            } as unknown as MediaQueryList)
+          : native(query)
+    });
+  });
+
+  await page.goto("/login");
+  await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
+
+  await startPull(page, 130);
+  await expect(page.locator(".pull-reload")).toHaveText("Pull to reload");
+  await page.evaluate(() => {
+    window.dispatchEvent(new TouchEvent("touchcancel", { bubbles: true, cancelable: true }));
+  });
+  await expect(page.locator(".pull-reload")).toHaveCount(0);
+
+  const reloaded = page.waitForEvent("framenavigated", (frame) => frame === page.mainFrame());
+  await startPull(page, 260);
+  await endPull(page, 260);
+  await reloaded;
+  await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
+});
+
+test("a browser tab does not intercept a pull", async ({ page }) => {
+  await page.goto("/login");
+  await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
+
+  await startPull(page, 260);
+  await endPull(page, 260);
+  await expect(page.locator(".pull-reload")).toHaveCount(0);
+});
