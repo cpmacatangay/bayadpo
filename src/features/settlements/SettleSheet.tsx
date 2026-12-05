@@ -17,6 +17,7 @@ import { Textarea } from "../../ui/primitives/Controls";
 import { useToast } from "../../ui/primitives/toastContext";
 
 export type SimplifiedHint = {
+  otherId: string;
   otherName: string;
   amountMinor: number;
   viewerPays: boolean;
@@ -97,15 +98,25 @@ export function SettleSheet({
   );
 
   useEffect(() => {
-    if (!open || presetContext || scopedContexts || autoSelected.current || contexts.length === 0)
-      return;
-    const first = contexts[0];
+    if (!open || presetContext || autoSelected.current || contexts.length === 0) return;
+    const hinted = simplifiedHint
+      ? contexts.find(
+          (context) =>
+            (context.from_user_id === viewer.id ? context.to_user_id : context.from_user_id) ===
+            simplifiedHint.otherId
+        )
+      : null;
+    const first = hinted ?? contexts[0];
     autoSelected.current = true;
     setContextKey(contextKeyFor(first));
     setAmountMinor(first.amount_minor);
-  }, [contexts, open, presetContext, scopedContexts]);
+  }, [contexts, open, presetContext, simplifiedHint, viewer.id]);
 
   const selectedContext = contexts.find((context) => contextKeyFor(context) === contextKey) ?? null;
+  const scopedTotal = (scopedContexts ?? []).reduce(
+    (total, context) => total + context.amount_minor,
+    0
+  );
 
   const mutation = useMutation({
     mutationFn: createSettlement,
@@ -192,14 +203,25 @@ export function SettleSheet({
         ) : null}
 
         {simplifiedHint ? (
-          <p className="settle-form__notice" role="note">
-            Simplified view suggests{" "}
-            {simplifiedHint.viewerPays
-              ? `you pay ${simplifiedHint.otherName}`
-              : `${simplifiedHint.otherName} pays you`}{" "}
-            <Money minor={simplifiedHint.amountMinor} size="sm" />. Payments are recorded against
-            the actual pairwise balances below, so choose the one that matches what you paid.
-          </p>
+          <>
+            <p className="settle-form__notice" role="note">
+              <strong>
+                Simplified view suggests{" "}
+                {simplifiedHint.viewerPays
+                  ? `you pay ${simplifiedHint.otherName}`
+                  : `${simplifiedHint.otherName} pays you`}{" "}
+                <Money minor={simplifiedHint.amountMinor} size="sm" />.
+              </strong>{" "}
+              It is a net figure, not one payment. Record the pairwise payments that actually
+              happened below.
+            </p>
+            {scopedContexts && scopedContexts.length > 1 ? (
+              <p className="settle-form__hint">
+                Pairwise total: <Money minor={scopedTotal} size="sm" /> across{" "}
+                {scopedContexts.length} balances.
+              </p>
+            ) : null}
+          </>
         ) : null}
 
         {!presetContext && !scopedContexts && !presetFriendId ? (
@@ -244,7 +266,13 @@ export function SettleSheet({
 
         {!presetContext && (friendId || scopedContexts) ? (
           <fieldset className="settle-form__group">
-            <legend className="field__label">Which balance?</legend>
+            <legend className="field__label">
+              {simplifiedHint
+                ? simplifiedHint.viewerPays
+                  ? "Which payment did you make?"
+                  : "Which payment did you receive?"
+                : "Which balance?"}
+            </legend>
             {!scopedContexts && optionsQuery.isPending ? (
               <p className="settle-form__empty">Loading balances…</p>
             ) : !scopedContexts && optionsQuery.isError ? (
@@ -282,13 +310,10 @@ export function SettleSheet({
                         }}
                       />
                       <span className="settle-context__copy">
-                        <span className="settle-context__name">
-                          {context.kind === "direct" ? "Direct" : context.group_name}
-                        </span>
+                        <span className="settle-context__name">{otherName}</span>
                         <span className="settle-context__meta">
-                          {context.from_user_id === viewer.id
-                            ? `You pay ${otherName}`
-                            : `${otherName} pays you`}
+                          {context.from_user_id === viewer.id ? "You pay" : "Pays you"} ·{" "}
+                          {context.kind === "group" ? context.group_name : "Direct"}
                         </span>
                       </span>
                       <Money minor={context.amount_minor} size="sm" />

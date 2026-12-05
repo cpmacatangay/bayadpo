@@ -268,8 +268,8 @@ looks like a terminal.
 - **Desktop:** a 240px labelled sidebar and a 1120px content canvas. The main padding is 32px; the
   canvas is centred between equal outer margins. Sidebar: BayadPo wordmark, Your tab, Friends,
   Activity, Settings at the foot.
-- **Tablet / phone:** the sidebar folds into a four-tab bottom bar at 1023px. A wordmark sits above
-  the page title, with the account menu on the same line. Safe-area padding is included.
+- **Tablet / phone:** the sidebar folds into a four-tab bottom bar at 1023px. The wordmark and
+  account menu share one line above the page title. Safe-area padding is included.
 - **Mobile-first platform:** form controls are 16px on coarse pointers so iOS does not zoom on focus;
   the document kills the tap highlight and horizontal overscroll; controls use `touch-action:
   manipulation` and are not text-selectable; bottom sheets contain their own overscroll. Below 640px
@@ -281,8 +281,10 @@ looks like a terminal.
 - **Rhythm:** one 24px gap between cards, 24px panel padding, 8px tight grouping, 16px default,
   32px sections. No card is nested inside another card.
 - **Home composition:** a two-column hero (balance ticket + settle next) over a lower row of groups
-  and friends on the left and recent activity on the right. At 1100px the hero and lower row become
-  one column. The home shows the latest four events; the Activity page carries the full latest feed.
+  and friends on the left and recent activity on the right. The primary **Record payment** sits in
+  the balance ticket beside **Add expense** so the next payment is reachable on a phone. At 1100px
+  the hero and lower row become one column. The home shows the latest four events; the Activity page
+  carries the full latest feed.
 - **Secondary lists:** Friends and Activity use the standard 1120 canvas. Friends is a three-column
   table; Activity is a wide feed with context and time columns, collapsing to the compact two-line
   row at 900px.
@@ -351,7 +353,7 @@ avatars, and 7px toast close controls.
 - **Desktop:** 240px white sidebar; product wordmark at the top; 44px rows with 19px outline icons and
   14px labels; active row is a quiet `#f7f9fa` pill with ink text; Settings sits at the foot.
 - **Phone:** 56px four-tab bottom bar with icon and 11px label; active state is cobalt, not a filled
-  pill. The page header carries the wordmark and account menu above the title.
+  pill. The page header keeps the wordmark and account menu on one line above the title.
 - **Focus:** every destination has a visible 3px cobalt ring; the skip link is first in reading order.
 
 ### Signature: Split Line
@@ -378,18 +380,21 @@ supported; paid amounts must add up to the cost and the server remains authorita
 
 The settle sheet uses the same bottom-sheet shell as the other overlays, capped at 560px on desktop
 and full-bleed on phone. It lists the people with an open balance, then the **pairwise** contexts
-(direct or a named group) with the direction written in words. The full outstanding amount is
-prefilled and the server rejects more than the actual pair owes. The simplified group view is a
-recommendation, not a settlement context: payments are recorded against the original pair. Payment
-history rows keep the amount, context, date, note, and an **Undo** action for either party.
+(direct or a named group) with the direction written in words. When opened from a simplified row, it
+repeats the net suggestion, shows the pairwise total, and preselects the actual pair for that person.
+The full outstanding amount is prefilled and the server rejects more than the actual pair owes. The
+simplified group view is a recommendation, not a settlement context: payments are recorded against
+the original pair. Payment history rows keep the amount, context, date, note, and an **Undo** action
+for either party.
 
 ### Expense, friend, and group detail
 
 - **Expense detail:** total, paid/owed/net rows, repayments, history, comments, and edit/delete.
 - **Friend detail:** total, direct, and per-group balances, shared expenses, payment history, activity,
   and a guarded remove action.
-- **Group detail:** balance hero, simplified/original switch, pairwise settle actions in the original
-  view, members, expenses, payment history, activity, invite, and owner settings.
+- **Group detail:** balance hero with the **Record payment** action, simplified/original switch,
+  pairwise settle actions in both views, members, expenses, payment history, activity, invite, and
+  owner settings.
 
 All detail pages use the white-card system, 24px rhythm, and the same pale person tiles. Lists are
 linked rows, not cards inside cards.

@@ -8,9 +8,16 @@ type BalanceTicketProps = {
   friends: DashboardCounterparty[];
   groupCount: number;
   onAddExpense: () => void;
+  onSettle?: () => void;
 };
 
-export function BalanceTicket({ totals, friends, groupCount, onAddExpense }: BalanceTicketProps) {
+export function BalanceTicket({
+  totals,
+  friends,
+  groupCount,
+  onAddExpense,
+  onSettle
+}: BalanceTicketProps) {
   const net = totals.net_minor;
   const owed = totals.owed_minor;
   const owing = totals.owing_minor;
@@ -80,9 +87,12 @@ export function BalanceTicket({ totals, friends, groupCount, onAddExpense }: Bal
         </div>
       ) : null}
       <div className="balance-card__actions">
-        <Button onClick={onAddExpense} full>
-          Add expense
-        </Button>
+        {onSettle ? (
+          <Button variant="secondary" onClick={onSettle}>
+            Record payment
+          </Button>
+        ) : null}
+        <Button onClick={onAddExpense}>Add expense</Button>
       </div>
     </section>
   );

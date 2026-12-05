@@ -71,6 +71,24 @@ const methodHints: Record<SplitMethod, string> = {
   shares: "Use whole-number weights, like 2 shares for a couple."
 };
 
+const LAST_CONTEXT_KEY = "bayadpo:last-context";
+
+function rememberedContext() {
+  try {
+    return localStorage.getItem(LAST_CONTEXT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function rememberContext(value: string) {
+  try {
+    localStorage.setItem(LAST_CONTEXT_KEY, value);
+  } catch {
+    // Private mode can block storage; the in-memory choice still works.
+  }
+}
+
 function groupTileStyle(palette: TilePalette) {
   return {
     "--tile-bg": palette.bg,
@@ -157,12 +175,31 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
       setContextValue(`friend:${requestedFriend}`);
       return;
     }
+    const remembered = rememberedContext();
+    if (
+      remembered?.startsWith("group:") &&
+      dashboard.groups.some((item) => `group:${item.id}` === remembered)
+    ) {
+      setContextValue(remembered);
+      return;
+    }
+    if (
+      remembered?.startsWith("friend:") &&
+      dashboard.friends.some((item) => `friend:${item.user_id}` === remembered)
+    ) {
+      setContextValue(remembered);
+      return;
+    }
     if (dashboard.groups[0]) {
       setContextValue(`group:${dashboard.groups[0].id}`);
     } else if (dashboard.friends[0]) {
       setContextValue(`friend:${dashboard.friends[0].user_id}`);
     }
   }, [contextValue, dashboard, isEdit, searchParams]);
+
+  useEffect(() => {
+    if (contextValue) rememberContext(contextValue);
+  }, [contextValue]);
 
   useEffect(() => {
     if (!isEdit || !expenseQuery.data || !viewer || hydratedExpense.current) return;
@@ -980,7 +1017,9 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
           >
             <legend className="expense-form__title">Split between</legend>
             <p className="expense-form__hint">
-              Choose at least two people. Only active members can be added.
+              {isGroupContext
+                ? "Choose at least two people. Only active members can be added."
+                : "Choose the two of you."}
             </p>
             <div className="participant-list">
               {contextMembers.map((member) => {
@@ -1021,7 +1060,9 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
           <fieldset className="expense-form__section expense-payers" ref={payersRef} tabIndex={-1}>
             <legend className="expense-form__title">Paid by</legend>
             <p className="expense-form__hint">
-              Enter what each person put in. The paid amounts must add up to the total.
+              {isGroupContext
+                ? "Enter what each person put in. The paid amounts must add up to the total."
+                : "Enter what each of you paid. The two amounts must add up to the total."}
             </p>
             {selectedMembers.length === 0 ? (
               <p className="expense-form__hint">Choose participants first.</p>

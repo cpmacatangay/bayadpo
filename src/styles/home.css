@@ -152,13 +152,14 @@
 
 .balance-card__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: auto;
   padding-top: var(--space-4);
 }
 
 .balance-card__actions .button {
-  flex: 1 1 0;
+  flex: 1 1 140px;
 }
 
 /* Settle next */
@@ -178,9 +179,7 @@
 
 .settle-list {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: space-between;
   gap: var(--space-2);
 }
 
@@ -270,8 +269,9 @@
   margin-top: 0;
   padding-top: 0;
   color: var(--color-muted);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .settle-card .card__footer {
@@ -682,7 +682,8 @@
   }
 
   .balance-card__actions {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .split-line {

@@ -117,9 +117,7 @@ test("email sign-in is hidden when the project is Google-only", async ({ page })
 
   await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
   await expect(page.locator("#signin-email")).toHaveCount(0);
-  await expect(
-    page.getByText("BayadPo records payments. It never moves money.")
-  ).toBeVisible();
+  await expect(page.getByText("BayadPo records payments. It never moves money.")).toBeVisible();
 });
 
 test("the installed PWA shows a launch splash until the app mounts", async ({ page }) => {
@@ -208,7 +206,7 @@ test("a member who owes sees the opposite money direction", async ({ page }) => 
 
   await expect(page.getByRole("heading", { name: "You owe" })).toBeVisible();
   await expect(page.getByText("You owe Ada and Cy.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Settle up" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Record payment" })).toBeVisible();
 });
 
 test("the expense form previews an equal split without saving", async ({ page }) => {

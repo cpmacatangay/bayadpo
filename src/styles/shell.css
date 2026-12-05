@@ -185,9 +185,23 @@
     display: none;
   }
 
+  .page-header {
+    flex-wrap: wrap;
+  }
+
   .page-header__brand {
     display: block;
-    margin-bottom: var(--space-4);
+    order: 0;
+  }
+
+  .page-header__copy {
+    order: 2;
+    flex: 1 1 100%;
+  }
+
+  .page-header__actions {
+    order: 1;
+    margin-left: auto;
   }
 
   .app-main {
@@ -252,7 +266,7 @@
   }
 
   .page-header__copy {
-    flex: 1 1 240px;
+    flex: 1 1 100%;
   }
 
   .page-header__actions {

@@ -123,8 +123,11 @@ export function DashboardPage() {
             totals={data.totals}
             friends={data.settle_counterparties}
             groupCount={data.groups.length}
-            onAddExpense={() =>
-              navigate(data.groups[0] ? `/add?groupId=${data.groups[0].id}` : "/add")
+            onAddExpense={() => navigate("/add")}
+            onSettle={
+              data.settle_counterparties.some((friend) => friend.net_minor !== 0)
+                ? () => setSettleOpen(true)
+                : undefined
             }
           />
 
@@ -132,7 +135,6 @@ export function DashboardPage() {
             profile={data.profile}
             friends={data.settle_counterparties}
             palettes={palettes}
-            onSettle={() => setSettleOpen(true)}
           />
         </div>
 

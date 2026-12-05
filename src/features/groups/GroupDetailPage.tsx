@@ -191,16 +191,9 @@ export function GroupDetailPage() {
         title={group.name}
         subtitle={`${groupTypeLabel[group.group_type]} · ${formatMemberCount(group.member_count)}`}
         actions={
-          <>
-            {settleableDebts.length > 0 ? (
-              <Button variant="secondary" onClick={() => openSettleChooser()}>
-                Record payment
-              </Button>
-            ) : null}
-            <Button asChild>
-              <Link to={`/add?groupId=${group.id}`}>Add expense</Link>
-            </Button>
-          </>
+          <Button asChild>
+            <Link to={`/add?groupId=${group.id}`}>Add expense</Link>
+          </Button>
         }
       />
 
@@ -290,6 +283,11 @@ export function GroupDetailPage() {
                   Original
                 </button>
               </div>
+              {settleableDebts.length > 0 ? (
+                <Button variant="secondary" onClick={() => openSettleChooser()} full>
+                  Record payment
+                </Button>
+              ) : null}
               <div className="group-hero__buttons">
                 {isOwner ? (
                   <>
@@ -349,17 +347,18 @@ export function GroupDetailPage() {
                               size="sm"
                               onClick={() =>
                                 openSettleChooser({
+                                  otherId,
                                   otherName: personFor(otherId).name,
                                   amountMinor: debt.amount_minor,
                                   viewerPays: debt.from_user_id === viewer.id
                                 })
                               }
                             >
-                              Settle actual debts
+                              Record this payment
                             </Button>
                           ) : (
                             <Button variant="secondary" size="sm" onClick={() => openSettle(debt)}>
-                              Settle this
+                              Record this payment
                             </Button>
                           )}
                         </div>

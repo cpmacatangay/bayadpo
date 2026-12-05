@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { fallbackPersonPalette, TILE_PALETTES, type TilePalette } from "../../ui/people";
 import { SectionCard } from "../../ui/layout/SectionCard";
-import { Button } from "../../ui/primitives/Button";
 import { Icon } from "../../ui/primitives/Icon";
 import type { DashboardCounterparty, DashboardProfile } from "../dashboard/types";
 import { SplitLine } from "./SplitLine";
@@ -10,10 +9,9 @@ type SettleNextProps = {
   profile: DashboardProfile;
   friends: DashboardCounterparty[];
   palettes: Map<string, TilePalette>;
-  onSettle: () => void;
 };
 
-export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextProps) {
+export function SettleNext({ profile, friends, palettes }: SettleNextProps) {
   const viewerPalette = palettes.get(profile.id) ?? TILE_PALETTES[0];
   const viewer = { name: profile.display_name, label: "You", palette: viewerPalette };
 
@@ -52,12 +50,7 @@ export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextP
       bodyClassName="settle-card__body"
       footer={
         openFriends.length > 0 ? (
-          <>
-            <span className="settle-card__note">BayadPo never moves money.</span>
-            <Button variant="secondary" onClick={onSettle}>
-              {openFriends.some((friend) => friend.net_minor < 0) ? "Settle up" : "Record payment"}
-            </Button>
-          </>
+          <span className="settle-card__note">BayadPo never moves money.</span>
         ) : null
       }
     >

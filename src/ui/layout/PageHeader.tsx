@@ -11,10 +11,10 @@ type PageHeaderProps = {
 export function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
   return (
     <header className="page-header">
+      <span className="page-header__brand">
+        <Wordmark markSize={24} />
+      </span>
       <div className="page-header__copy">
-        <span className="page-header__brand">
-          <Wordmark markSize={24} />
-        </span>
         <h1 className="page-header__title">{title}</h1>
         {subtitle ? <p className="page-header__subtitle">{subtitle}</p> : null}
       </div>

@@ -123,8 +123,8 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   await expect(dialog.getByText(/Choose the actual balance this payment clears/)).toBeVisible();
   await expect(dialog.getByText(/simplified group view/i)).toHaveCount(0);
   await expect(dialog.getByText("Which balance?")).toBeVisible();
-  await expect(dialog.locator(".settle-context--selected")).toHaveCount(0);
-  await expect(dialog.getByRole("button", { name: "Record payment" })).toBeDisabled();
+  await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
+  await expect(dialog.getByRole("button", { name: "Record payment" })).toBeEnabled();
 
   // Two balances exist; picking the second must select that person, not the first.
   const contexts = dialog.locator(".settle-context");
@@ -148,11 +148,11 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
     .locator(".debt-row")
     .filter({ hasText: /you pay|pays you/ })
     .first();
-  await row.getByRole("button", { name: "Settle actual debts" }).click();
+  await row.getByRole("button", { name: "Record this payment" }).click();
   dialog = page.getByRole("dialog");
   await expect(dialog.getByText(/Simplified view suggests/)).toBeVisible();
-  await expect(dialog.getByText("Which balance?")).toBeVisible();
-  await expect(dialog.locator(".settle-context--selected")).toHaveCount(0);
+  await expect(dialog.getByText("Which payment did you receive?")).toBeVisible();
+  await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
 
   await dialog.locator(".settle-context").first().click();
   await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);

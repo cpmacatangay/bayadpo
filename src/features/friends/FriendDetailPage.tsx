@@ -112,11 +112,6 @@ export function FriendDetailPage() {
       <PageHeader
         title={friend.display_name}
         subtitle={`${data.shared_group_count} shared ${data.shared_group_count === 1 ? "group" : "groups"} · ${directCopy.toLowerCase()}`}
-        actions={
-          <Button variant="secondary" onClick={() => setSettleOpen(true)}>
-            Record payment
-          </Button>
-        }
       />
 
       <Link className="back-link" to="/friends">
@@ -159,7 +154,7 @@ export function FriendDetailPage() {
             <Button onClick={() => navigate(`/add?friendId=${friend.user_id}`)}>Add expense</Button>
             {net !== 0 ? (
               <Button variant="secondary" onClick={() => setSettleOpen(true)}>
-                Settle up
+                Record payment
               </Button>
             ) : null}
           </div>
@@ -179,8 +174,8 @@ export function FriendDetailPage() {
               {data.groups.map((group) => {
                 const pair = group.pair_net_minor;
                 return (
-                  <li className="list-row" key={group.id}>
-                    <Link className="list-row__link" to={`/groups/${group.id}`}>
+                  <li className="list-row-item" key={group.id}>
+                    <Link className="list-row list-row__link" to={`/groups/${group.id}`}>
                       <span className="list-row__copy">
                         <span className="list-row__title">{group.name}</span>
                         <span className="list-row__meta">

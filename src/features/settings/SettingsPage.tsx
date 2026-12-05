@@ -118,6 +118,13 @@ export function SettingsPage() {
                 >
                   Save name
                 </Button>
+                {draftName.trim() === name || !draftName.trim() ? (
+                  <p className="settings__hint settings__hint--action">
+                    {!draftName.trim()
+                      ? "Enter a display name to save."
+                      : "Change your name to save."}
+                  </p>
+                ) : null}
               </div>
             </form>
           </div>
