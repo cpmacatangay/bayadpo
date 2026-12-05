@@ -22,10 +22,7 @@ export type ClosureDeps = {
   createClient?: typeof createClient;
 };
 
-export async function handleRequest(
-  request: Request,
-  deps: ClosureDeps = {}
-): Promise<Response> {
+export async function handleRequest(request: Request, deps: ClosureDeps = {}): Promise<Response> {
   if (request.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
 
@@ -55,12 +52,23 @@ export async function handleRequest(
 
   if (userError || !user) return json({ error: "Please sign in again." }, 401);
 
+  const { data: paymentQrPath } = await userClient.rpc("get_payment_qr", {
+    p_user: user.id
+  });
+
   const { error: closureError } = await userClient.rpc("close_account");
   if (closureError) {
     return json(
       { error: closureError.details ?? closureError.message ?? "Could not close the account." },
       409
     );
+  }
+
+  if (typeof paymentQrPath === "string" && paymentQrPath) {
+    await admin.storage
+      .from("payment-qr")
+      .remove([paymentQrPath])
+      .catch(() => null);
   }
 
   const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);

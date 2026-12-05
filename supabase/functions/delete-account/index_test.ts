@@ -14,13 +14,21 @@ function request(token = "access-token", method = "POST") {
   });
 }
 
-function fakeClients(options: {
-  userError?: { message: string } | null;
-  rpcError?: { message: string; details?: string } | null;
-  deleteError?: { message: string } | null;
-  banError?: { message: string } | null;
-} = {}) {
-  const calls = { signOut: [] as string[], ban: [] as string[], deleted: [] as string[] };
+function fakeClients(
+  options: {
+    userError?: { message: string } | null;
+    rpcError?: { message: string; details?: string } | null;
+    deleteError?: { message: string } | null;
+    banError?: { message: string } | null;
+    qrPath?: string | null;
+  } = {}
+) {
+  const calls = {
+    signOut: [] as string[],
+    ban: [] as string[],
+    deleted: [] as string[],
+    removed: [] as string[]
+  };
   const userClient = {
     auth: {
       getUser: async () => ({
@@ -28,7 +36,10 @@ function fakeClients(options: {
         error: options.userError ?? null
       })
     },
-    rpc: async () => ({ error: options.rpcError ?? null })
+    rpc: async (fn: string) =>
+      fn === "get_payment_qr"
+        ? { data: options.qrPath ?? null, error: null }
+        : { error: options.rpcError ?? null }
   };
   const admin = {
     auth: {
@@ -46,6 +57,14 @@ function fakeClients(options: {
           return { error: null };
         }
       }
+    },
+    storage: {
+      from: () => ({
+        remove: async (paths: string[]) => {
+          calls.removed.push(...paths);
+          return { error: null };
+        }
+      })
     }
   };
   const createClient = ((_url: string, key: string) =>
@@ -55,7 +74,10 @@ function fakeClients(options: {
 }
 
 Deno.test("closure rejects a non-POST request", async () => {
-  const response = await handleRequest(request("token", "GET"), { env, createClient: fakeClients().createClient });
+  const response = await handleRequest(request("token", "GET"), {
+    env,
+    createClient: fakeClients().createClient
+  });
   if (response.status !== 405) throw new Error(`expected 405, got ${response.status}`);
 });
 
@@ -63,7 +85,10 @@ Deno.test("closure requires configuration and a session", async () => {
   const missing = await handleRequest(request(), { env: () => undefined });
   if (missing.status !== 500) throw new Error(`expected 500, got ${missing.status}`);
 
-  const anonymous = await handleRequest(request(""), { env, createClient: fakeClients().createClient });
+  const anonymous = await handleRequest(request(""), {
+    env,
+    createClient: fakeClients().createClient
+  });
   if (anonymous.status !== 401) throw new Error(`expected 401, got ${anonymous.status}`);
 });
 
@@ -86,6 +111,19 @@ Deno.test("closure deletes the auth identity after success", async () => {
   }
   if (fake.calls.deleted[0] !== "user-1") throw new Error("the auth user was not deleted");
   if (fake.calls.ban.length !== 0) throw new Error("a successful closure should not need a ban");
+});
+
+Deno.test("closure removes the payment QR image", async () => {
+  const fake = fakeClients({ qrPath: "user-1/qr.png" });
+  const response = await handleRequest(request(), { env, createClient: fake.createClient });
+  const body = await response.json();
+
+  if (response.status !== 200 || body.success !== true) {
+    throw new Error(`unexpected response: ${response.status} ${JSON.stringify(body)}`);
+  }
+  if (fake.calls.removed[0] !== "user-1/qr.png") {
+    throw new Error("the payment QR was not removed");
+  }
 });
 
 Deno.test("closure falls back to a ban when identity deletion fails", async () => {

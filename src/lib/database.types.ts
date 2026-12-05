@@ -1,26 +1,6 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
-  graphql_public: {
-    Tables: {
-      [_ in never]: never;
-    };
-    Views: {
-      [_ in never]: never;
-    };
-    Functions: {
-      graphql: {
-        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
-        Returns: Json;
-      };
-    };
-    Enums: {
-      [_ in never]: never;
-    };
-    CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
   public: {
     Tables: {
       activity_events: {
@@ -534,6 +514,7 @@ export type Database = {
           display_name: string;
           id: string;
           locale: string;
+          payment_qr_path: string | null;
           updated_at: string;
         };
         ComputedFields: never;
@@ -545,6 +526,7 @@ export type Database = {
           display_name: string;
           id: string;
           locale?: string;
+          payment_qr_path?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -555,6 +537,7 @@ export type Database = {
           display_name?: string;
           id?: string;
           locale?: string;
+          payment_qr_path?: string | null;
           updated_at?: string;
         };
         Relationships: [
@@ -675,6 +658,7 @@ export type Database = {
       can_read_activity_event: { Args: { p_event: number; p_user: string }; Returns: boolean };
       can_read_expense: { Args: { p_expense: string; p_user: string }; Returns: boolean };
       can_read_settlement: { Args: { p_settlement: string; p_user: string }; Returns: boolean };
+      clear_payment_qr: { Args: Record<PropertyKey, never>; Returns: string };
       close_account: { Args: Record<PropertyKey, never>; Returns: Json };
       compute_expense_shares: {
         Args: {
@@ -744,6 +728,7 @@ export type Database = {
       get_friend: { Args: { p_user_id: string }; Returns: Json };
       get_group: { Args: { p_expense_limit?: number; p_group_id: string }; Returns: Json };
       get_join_preview: { Args: { p_token: string }; Returns: Json };
+      get_payment_qr: { Args: { p_user: string }; Returns: string };
       get_settle_options: { Args: { p_friend_id: string }; Returns: Json };
       group_net: {
         Args: { p_group: string };
@@ -776,6 +761,7 @@ export type Database = {
           to_user_id: string;
         }[];
       };
+      has_open_balance_with: { Args: { p_user: string }; Returns: boolean };
       is_active_user: { Args: { p_user: string }; Returns: boolean };
       is_friend_of: { Args: { p_a: string; p_b: string }; Returns: boolean };
       is_group_member: { Args: { p_group: string; p_user: string }; Returns: boolean };
@@ -801,6 +787,7 @@ export type Database = {
       remove_friend: { Args: { p_user_id: string }; Returns: Json };
       remove_group_member: { Args: { p_group_id: string; p_user_id: string }; Returns: Json };
       require_auth: { Args: Record<PropertyKey, never>; Returns: string };
+      set_payment_qr: { Args: { p_path: string }; Returns: string };
       settlement_json: { Args: { p_settlement: string }; Returns: Json };
       shares_expense_with: { Args: { p_a: string; p_b: string }; Returns: boolean };
       shares_group_with: { Args: { p_a: string; p_b: string }; Returns: boolean };
@@ -945,9 +932,6 @@ export type CompositeTypes<
     : never;
 
 export const Constants = {
-  graphql_public: {
-    Enums: {}
-  },
   public: {
     Enums: {
       activity_type: [

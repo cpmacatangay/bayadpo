@@ -15,6 +15,7 @@ import { displayNameForUser } from "../auth/displayName";
 import { useDashboard } from "../dashboard/useDashboard";
 import { updateProfile } from "../profile/api";
 import { CloseAccountSheet } from "../profile/CloseAccountSheet";
+import { PaymentQrSection } from "./PaymentQrSection";
 import { InstallSection } from "../pwa/InstallSection";
 
 export function SettingsPage() {
@@ -27,6 +28,7 @@ export function SettingsPage() {
   const profile = dashboard?.profile;
   const sessionName = displayNameForUser(user);
   const name = profile?.display_name ?? sessionName;
+  const viewerId = profile?.id ?? user?.id;
   const [draftName, setDraftName] = useState(name);
   const [nameError, setNameError] = useState<string | null>(null);
   const [signOutPending, setSignOutPending] = useState(false);
@@ -134,6 +136,8 @@ export function SettingsPage() {
             </form>
           </div>
         </div>
+
+        {viewerId ? <PaymentQrSection userId={viewerId} /> : null}
 
         <div className="settings__section">
           <div className="settings__intro">

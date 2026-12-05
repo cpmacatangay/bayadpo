@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { todayManilaISO, formatManilaDate } from "../../lib/format";
 import { errorMessage } from "../../lib/errors";
 import { queryKeys } from "../../lib/queryKeys";
 import type { DashboardCounterparty, DashboardProfile } from "../dashboard/types";
+import { fetchPaymentQrUrl } from "../profile/paymentQrApi";
 import { createSettlement } from "./api";
 import { settlementErrorMessage } from "./errors";
 import type { SettleContext } from "./types";
@@ -113,6 +114,20 @@ export function SettleSheet({
   }, [contexts, open, presetContext, simplifiedHint, viewer.id]);
 
   const selectedContext = contexts.find((context) => contextKeyFor(context) === contextKey) ?? null;
+  const otherId = selectedContext
+    ? selectedContext.from_user_id === viewer.id
+      ? selectedContext.to_user_id
+      : selectedContext.from_user_id
+    : null;
+  const viewerPays = selectedContext?.from_user_id === viewer.id;
+  const otherName = selectedContext ? nameFor(selectedContext, viewer.id, friends) : "them";
+  const paymentQr = useQuery({
+    queryKey: ["payment-qr", otherId],
+    queryFn: () => fetchPaymentQrUrl(otherId as string),
+    enabled: Boolean(otherId && viewerPays),
+    staleTime: 30_000,
+    retry: false
+  });
 
   const mutation = useMutation({
     mutationFn: createSettlement,
@@ -331,6 +346,18 @@ export function SettleSheet({
                     ? "Direct balance"
                     : selectedContext.group_name}
                 </span>
+              </div>
+            ) : null}
+
+            {viewerPays && paymentQr.data ? (
+              <div className="settle-qr">
+                <p className="settle-qr__label">Scan to pay {otherName}</p>
+                <img
+                  className="settle-qr__image"
+                  src={paymentQr.data}
+                  alt={`Payment QR for ${otherName}`}
+                />
+                <p className="settle-qr__hint">Pay in your banking app, then record it here.</p>
               </div>
             ) : null}
 

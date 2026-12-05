@@ -109,7 +109,7 @@ The signed-in product now includes:
   payers, category, notes, a live paid/owed preview, and a stale-version reload dialog.
 - Expense detail: paid/owed/net rows, repayments, history, comments, edit/delete.
 - Settle sheet and payment history with undo.
-- Settings: display-name editing, install prompt, and a gated account-closure sheet.
+- Settings: display-name editing, payment QR upload, install prompt, and a gated account-closure sheet.
 - Join-group page for invite links.
 
 The home, group, friend, and activity surfaces refresh within two seconds while visible. The
