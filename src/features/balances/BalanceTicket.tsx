@@ -21,6 +21,7 @@ export function BalanceTicket({
   const net = totals.net_minor;
   const owed = totals.owed_minor;
   const owing = totals.owing_minor;
+  const hasBalances = owed > 0 || owing > 0;
   const openFriends = friends.filter((friend) => friend.net_minor !== 0);
   const creditors = openFriends
     .filter((friend) => friend.net_minor > 0)
@@ -62,9 +63,11 @@ export function BalanceTicket({
           {heading}
         </h2>
         <span className="balance-card__scope">
-          {groupCount === 0
-            ? "No groups yet"
-            : `Across ${groupCount} ${groupCount === 1 ? "group" : "groups"}`}
+          {groupCount > 0
+            ? `Across ${groupCount} ${groupCount === 1 ? "group" : "groups"}`
+            : hasBalances
+              ? "Direct balances"
+              : "No groups yet"}
         </span>
       </div>
 
@@ -73,7 +76,7 @@ export function BalanceTicket({
       </div>
       <p className="balance-card__sentence">{sentence}</p>
 
-      {groupCount > 0 ? (
+      {groupCount > 0 || hasBalances ? (
         <div className="balance-card__breakdown">
           <div className="balance-card__stat">
             <span className="balance-card__stat-label">To collect</span>

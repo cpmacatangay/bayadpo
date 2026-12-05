@@ -1,31 +1,36 @@
 import { useEffect, useState } from "react";
+import {
+  isInstalledPwa,
+  takeInstallPrompt,
+  watchInstallPrompt,
+  type InstallPromptEvent
+} from "./installPrompt";
 import { Button } from "../../ui/primitives/Button";
-
-type InstallPromptEvent = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-};
 
 export function InstallSection() {
   const [promptEvent, setPromptEvent] = useState<InstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
+  const [installed, setInstalled] = useState(isInstalledPwa);
 
-  useEffect(() => {
-    function handlePrompt(event: Event) {
-      event.preventDefault();
-      setPromptEvent(event as InstallPromptEvent);
-    }
-
-    window.addEventListener("beforeinstallprompt", handlePrompt);
-    return () => window.removeEventListener("beforeinstallprompt", handlePrompt);
-  }, []);
+  useEffect(
+    () =>
+      watchInstallPrompt((event) => {
+        setPromptEvent(event);
+        setInstalled(isInstalledPwa());
+      }),
+    []
+  );
 
   async function install() {
-    if (!promptEvent) return;
-    await promptEvent.prompt();
-    const choice = await promptEvent.userChoice;
-    if (choice.outcome === "accepted") setInstalled(true);
+    const event = takeInstallPrompt();
+    if (!event) return;
     setPromptEvent(null);
+    try {
+      await event.prompt();
+      const choice = await event.userChoice;
+      if (choice.outcome === "accepted") setInstalled(true);
+    } catch {
+      // The browser declined the prompt; the instructions still work.
+    }
   }
 
   return (

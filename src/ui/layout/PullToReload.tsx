@@ -1,14 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { isInstalledPwa } from "../../lib/pwa";
 
 const RELOAD_AT = 72;
 const MAX_PULL = 96;
-
-function isInstalledPwa() {
-  return (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    (navigator as Navigator & { standalone?: boolean }).standalone === true
-  );
-}
 
 export function PullToReload() {
   const [distance, setDistance] = useState(0);
@@ -28,6 +22,12 @@ export function PullToReload() {
 
     const onStart = (event: TouchEvent) => {
       if (busy.current || window.scrollY > 0) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest('[role="dialog"], [role="menu"]')
+      ) {
+        return;
+      }
       const touch = event.touches[0];
       start.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
     };
