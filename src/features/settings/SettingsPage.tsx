@@ -132,19 +132,6 @@ export function SettingsPage() {
 
         <div className="settings__section">
           <div className="settings__intro">
-            <h2 className="settings__title">Currency</h2>
-            <p className="settings__description">
-              Amounts are recorded in integer centavos and shown in Philippine pesos.
-            </p>
-          </div>
-          <div className="settings__panel">
-            <p className="settings__value">PHP · Philippine pesos</p>
-            <p className="settings__hint">PHP only for now. More currencies later.</p>
-          </div>
-        </div>
-
-        <div className="settings__section">
-          <div className="settings__intro">
             <h2 className="settings__title">Account</h2>
             <p className="settings__description">Signing out keeps every shared record in place.</p>
           </div>
@@ -192,25 +179,11 @@ export function SettingsPage() {
             </div>
           </div>
         </div>
-
-        <div className="settings__section">
-          <div className="settings__intro">
-            <h2 className="settings__title">About</h2>
-            <p className="settings__description">
-              BayadPo is a shared expense ledger for friends, couples, and family.
-            </p>
-          </div>
-          <div className="settings__panel">
-            <p className="settings__value">Version 0.1.0</p>
-            <p className="settings__hint">
-              Asia/Manila · PHP · BayadPo records payments; it never moves money.
-            </p>
-            <p className="settings__hint">
-              <Link to="/privacy">Privacy and retention</Link>
-            </p>
-          </div>
-        </div>
       </section>
+
+      <p className="page-note">
+        <Link to="/privacy">Privacy and retention</Link>
+      </p>
 
       <CloseAccountSheet open={closeOpen} onOpenChange={setCloseOpen} />
     </>
