@@ -122,6 +122,36 @@ test("email sign-in is hidden when the project is Google-only", async ({ page })
   ).toBeVisible();
 });
 
+test("the installed PWA shows a launch splash until the app mounts", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = window.matchMedia.bind(window);
+    window.matchMedia = ((query: string) => {
+      if (query === "(display-mode: standalone)") {
+        return {
+          matches: true,
+          media: query,
+          onchange: null,
+          addListener: () => {},
+          removeListener: () => {},
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          dispatchEvent: () => false
+        } as MediaQueryList;
+      }
+      return original(query);
+    }) as typeof window.matchMedia;
+  });
+
+  await page.route("**/src/main.tsx**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    await route.continue();
+  });
+
+  await page.goto("/login", { waitUntil: "commit" });
+  await expect(page.locator("#app-splash")).toBeVisible();
+  await expect(page.locator("#app-splash")).toHaveCount(0, { timeout: 15_000 });
+});
+
 test("the OAuth callback recovers when the link has no code", async ({ page }) => {
   await page.goto("/auth/callback");
 

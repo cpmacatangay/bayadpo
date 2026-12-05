@@ -19,8 +19,95 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>BayadPo · Shared expenses, settled simply.</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #f3f5f7;
+      }
+
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        place-items: center;
+        background: #f3f5f7;
+        transition: opacity 180ms ease-out;
+      }
+
+      #app-splash.app-splash--visible {
+        display: grid;
+      }
+
+      #app-splash.app-splash--hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .app-splash__inner {
+        display: grid;
+        justify-items: center;
+        gap: 16px;
+        padding: 24px;
+      }
+
+      .app-splash__mark {
+        width: 44px;
+        height: 44px;
+      }
+
+      .app-splash__wordmark {
+        color: #1b1d1f;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      .app-splash__wordmark span {
+        color: #0a3a80;
+      }
+
+      .app-splash__label {
+        color: #5c6064;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #app-splash {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="app-splash" role="status" aria-live="polite" aria-busy="true">
+      <div class="app-splash__inner">
+        <svg
+          class="app-splash__mark"
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path fill="#1b1d1f" d="M16 3.5H9A2 2 0 0 0 7 5.5V28l3 2 3-2 3 2V3.5Z" />
+          <path
+            fill="#ffffff"
+            stroke="#1b1d1f"
+            stroke-width="1.4"
+            d="M16 3.5h9a2 2 0 0 1 2 2V28l-3 2-3-2-3 2-2-1.4V3.5Z"
+          />
+          <path stroke="#ffffff" stroke-width="2.4" d="M16 3.5V30.2" />
+        </svg>
+        <span class="app-splash__wordmark">Bayad<span>Po</span></span>
+        <span class="app-splash__label">Opening your tab…</span>
+      </div>
+    </div>
+    <script src="/splash.js"></script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

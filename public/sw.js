@@ -1,9 +1,10 @@
 /* global self, caches, fetch, URL */
-const CACHE = "bayadpo-shell-v1";
+const CACHE = "bayadpo-shell-v2";
 const SHELL = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
+  "/splash.js",
   "/favicon.svg",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
