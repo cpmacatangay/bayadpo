@@ -179,6 +179,19 @@ test("the seeded home shows the live Baguio tab", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Add expense" })).toBeVisible();
 });
 
+test("settle next rows open the payment sheet for that friend", async ({ page }) => {
+  await signIn(page);
+
+  const row = page.locator(".settle-list .split-line--button").first();
+  await expect(row).toBeVisible();
+  await row.click();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Record a payment" })).toBeVisible();
+  await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
+  await expect(dialog.getByRole("button", { name: "Record payment" })).toBeEnabled();
+});
+
 test("bad credentials produce a recoverable error and keep the form", async ({ page }) => {
   await page.goto("/login");
   await page.locator("#signin-email").fill(email);
@@ -206,7 +219,7 @@ test("a member who owes sees the opposite money direction", async ({ page }) => 
 
   await expect(page.getByRole("heading", { name: "You owe" })).toBeVisible();
   await expect(page.getByText("You owe Ada and Cy.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Record payment" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Record payment", exact: true })).toBeVisible();
 });
 
 test("the expense form previews an equal split without saving", async ({ page }) => {

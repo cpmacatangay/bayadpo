@@ -1,12 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { errorMessage } from "../../lib/errors";
 import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { TILE_PALETTES } from "../../ui/people";
 import { PageHeader } from "../../ui/layout/PageHeader";
 import { Button } from "../../ui/primitives/Button";
 import { Field, Input } from "../../ui/primitives/Field";
+import { describedBy } from "../../ui/primitives/fieldIds";
 import { PersonAvatar } from "../../ui/primitives/PersonAvatar";
 import { useToast } from "../../ui/primitives/toastContext";
 import { useSession } from "../auth/useSession";
@@ -103,6 +104,10 @@ export function SettingsPage() {
                   name="display_name"
                   maxLength={50}
                   value={draftName}
+                  aria-describedby={describedBy("settings-name", {
+                    hint: true,
+                    error: Boolean(nameError)
+                  })}
                   onChange={(event) => {
                     setDraftName(event.target.value);
                     setNameError(null);
@@ -166,11 +171,9 @@ export function SettingsPage() {
             </p>
           </div>
           <div className="settings__panel">
-            <p className="settings__value">
-              Available when your balance is zero and you don't own a shared group.
-            </p>
+            <p className="settings__value">Review what still needs settling before you close.</p>
             <p className="settings__hint">
-              The close sheet shows exactly what still needs settling.
+              The close sheet shows the gate and exactly what blocks it.
             </p>
             <div className="settings__actions">
               <Button variant="danger" onClick={() => setCloseOpen(true)}>
@@ -180,10 +183,6 @@ export function SettingsPage() {
           </div>
         </div>
       </section>
-
-      <p className="page-note">
-        <Link to="/privacy">Privacy and retention</Link>
-      </p>
 
       <CloseAccountSheet open={closeOpen} onOpenChange={setCloseOpen} />
     </>

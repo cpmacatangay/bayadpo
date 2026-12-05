@@ -9,9 +9,10 @@ type SettleNextProps = {
   profile: DashboardProfile;
   friends: DashboardCounterparty[];
   palettes: Map<string, TilePalette>;
+  onSettle: (friendId: string) => void;
 };
 
-export function SettleNext({ profile, friends, palettes }: SettleNextProps) {
+export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextProps) {
   const viewerPalette = palettes.get(profile.id) ?? TILE_PALETTES[0];
   const viewer = { name: profile.display_name, label: "You", palette: viewerPalette };
 
@@ -68,6 +69,8 @@ export function SettleNext({ profile, friends, palettes }: SettleNextProps) {
               amountMinor={Math.abs(lead.net_minor)}
               label={lead.net_minor < 0 ? "to pay" : "owes you"}
               lead
+              onSelect={() => onSettle(lead.user_id)}
+              selectLabel={`Record payment with ${lead.display_name}`}
             />
             {secondary.map((friend) => (
               <SplitLine
@@ -76,6 +79,8 @@ export function SettleNext({ profile, friends, palettes }: SettleNextProps) {
                 creditor={friend.net_minor < 0 ? personFor(friend) : viewer}
                 amountMinor={Math.abs(friend.net_minor)}
                 label={friend.net_minor < 0 ? "to pay" : "owes you"}
+                onSelect={() => onSettle(friend.user_id)}
+                selectLabel={`Record payment with ${friend.display_name}`}
               />
             ))}
           </div>

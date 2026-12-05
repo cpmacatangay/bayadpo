@@ -15,26 +15,59 @@ type InviteLinkSheetProps = {
   data: GroupData;
 };
 
+type InviteLink = { url: string; expires_at: string };
+
+function storageKey(groupId: string) {
+  return `bayadpo:invite:${groupId}`;
+}
+
+// shortcut: the link is retained on this device only; the server stores a hash,
+// so cross-device reuse needs a secure server-side retrieval path.
+function readStoredLink(groupId: string): InviteLink | null {
+  try {
+    const raw = localStorage.getItem(storageKey(groupId));
+    if (!raw) return null;
+    const link = JSON.parse(raw) as InviteLink;
+    if (!link.url || Date.parse(link.expires_at) <= Date.now()) {
+      localStorage.removeItem(storageKey(groupId));
+      return null;
+    }
+    return link;
+  } catch {
+    return null;
+  }
+}
+
+function storeLink(groupId: string, link: InviteLink) {
+  try {
+    localStorage.setItem(storageKey(groupId), JSON.stringify(link));
+  } catch {
+    // Private mode can block storage; the link still works for this session.
+  }
+}
+
 export function InviteLinkSheet({ open, onOpenChange, data }: InviteLinkSheetProps) {
   const { toast } = useToast();
   const [email, setEmail] = useState("");
-  const [link, setLink] = useState<{ url: string; expires_at: string } | null>(null);
+  const [link, setLink] = useState<InviteLink | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
-    setLink(null);
+    setLink(readStoredLink(data.group.id));
     setEmail("");
     setError(null);
-  }, [open]);
+  }, [data.group.id, open]);
 
   const mutation = useMutation({
     mutationFn: () => createGroupInvite(data.group.id, email.trim() || undefined),
     onSuccess: (result) => {
-      setLink({
+      const next = {
         url: `${window.location.origin}/join/${result.token}`,
         expires_at: result.expires_at
-      });
+      };
+      setLink(next);
+      storeLink(data.group.id, next);
       setError(null);
       toast("Invite link created. It expires in 7 days.");
     },
@@ -109,8 +142,8 @@ export function InviteLinkSheet({ open, onOpenChange, data }: InviteLinkSheetPro
               <code className="invite-link__value">{link.url}</code>
             </div>
             <p className="page-note">
-              Expires {formatManilaDateTime(link.expires_at)}. Creating another link revokes this
-              one.
+              Expires {formatManilaDateTime(link.expires_at)}. Links work once; rotate if someone
+              already joined.
             </p>
             <Button
               variant="quiet"

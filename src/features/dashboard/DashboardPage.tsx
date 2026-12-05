@@ -26,6 +26,7 @@ export function DashboardPage() {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [settleOpen, setSettleOpen] = useState(false);
+  const [settleFriendId, setSettleFriendId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -126,7 +127,10 @@ export function DashboardPage() {
             onAddExpense={() => navigate("/add")}
             onSettle={
               data.settle_counterparties.some((friend) => friend.net_minor !== 0)
-                ? () => setSettleOpen(true)
+                ? () => {
+                    setSettleFriendId(null);
+                    setSettleOpen(true);
+                  }
                 : undefined
             }
           />
@@ -135,6 +139,10 @@ export function DashboardPage() {
             profile={data.profile}
             friends={data.settle_counterparties}
             palettes={palettes}
+            onSettle={(friendId) => {
+              setSettleFriendId(friendId);
+              setSettleOpen(true);
+            }}
           />
         </div>
 
@@ -253,9 +261,13 @@ export function DashboardPage() {
 
       <SettleSheet
         open={settleOpen}
-        onOpenChange={setSettleOpen}
+        onOpenChange={(open) => {
+          setSettleOpen(open);
+          if (!open) setSettleFriendId(null);
+        }}
         viewer={data.profile}
         friends={data.settle_counterparties}
+        presetFriendId={settleFriendId}
       />
     </>
   );

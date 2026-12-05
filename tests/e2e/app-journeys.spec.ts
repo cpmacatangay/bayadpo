@@ -52,7 +52,7 @@ test("the composer previews equal, exact, percent, and share splits", async ({ p
 
 test("the settle sheet lists the friend and the shared group balance", async ({ page }) => {
   await signIn(page);
-  await page.getByRole("button", { name: "Record payment" }).click();
+  await page.getByRole("button", { name: "Record payment", exact: true }).click();
 
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Record a payment" })).toBeVisible();
@@ -77,7 +77,7 @@ test("friend detail brings together groups, expenses, and payments", async ({ pa
   await expect(page.getByRole("heading", { name: "Direct expenses" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Payment history" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Record payment" }).click();
+  await page.getByRole("button", { name: "Record payment", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("Which balance?")).toBeVisible();
   await expect(dialog.locator(".settle-context input[type='radio']").first()).toBeChecked();
@@ -118,7 +118,7 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   // neutral in the Original view.
   await page.getByRole("button", { name: "Original" }).click();
   await expect(page.getByRole("heading", { name: "Original debts" })).toBeVisible();
-  await page.getByRole("button", { name: "Record payment" }).click();
+  await page.getByRole("button", { name: "Record payment", exact: true }).click();
   let dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Record a payment" })).toBeVisible();
   await expect(dialog.getByText(/Choose the actual pairwise balance/)).toBeVisible();
@@ -195,7 +195,7 @@ test("a full group journey creates, settles, comments, and cleans up", async ({
   await expect(page.locator(".group-hero__label")).toHaveText("You're owed");
   await expect(page.locator(".debt-row").filter({ hasText: "Ben" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Record payment" }).click();
+  await page.getByRole("button", { name: "Record payment", exact: true }).click();
   const settle = page.getByRole("dialog");
   await expect(settle.getByText("Which balance?")).toBeVisible();
   await settle.locator(".settle-context").first().click();
@@ -246,10 +246,34 @@ test("a full group journey creates, settles, comments, and cleans up", async ({
   await benContext.close();
 });
 
+test("the invite link stays in the group after the sheet closes", async ({ page }) => {
+  await signIn(page);
+  await page
+    .getByRole("link", { name: /Baguio Trip/ })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "Invite" }).first().click();
+
+  const sheet = page.getByRole("dialog");
+  await sheet.getByRole("button", { name: "Create invite link" }).click();
+  const inviteUrl = await sheet.locator(".invite-link__value").innerText();
+  await sheet.locator(".dialog__footer").getByRole("button", { name: "Close" }).click();
+
+  await page.getByRole("button", { name: "Invite" }).first().click();
+  await expect(page.getByRole("dialog").locator(".invite-link__value")).toHaveText(inviteUrl);
+  await expect(
+    page.getByRole("dialog").getByRole("button", { name: "Create invite link" })
+  ).toHaveCount(0);
+});
+
 test("settings updates the display name and explains closure gates", async ({ page }) => {
   await signIn(page, "/settings");
 
   await expect(page.getByRole("button", { name: /Account menu for/ })).toHaveCount(0);
+  await expect(page.locator("#settings-name")).toHaveAttribute(
+    "aria-describedby",
+    /settings-name-hint/
+  );
   await page.locator("#settings-name").fill("Ada Cruz");
   await page.getByRole("button", { name: "Save name" }).click();
   await expect(page.locator(".settings__name")).toHaveText("Ada Cruz");

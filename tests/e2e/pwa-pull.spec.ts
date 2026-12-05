@@ -71,7 +71,7 @@ test("an installed PWA pulls down to reload", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
 
   await startPull(page, 130);
-  await expect(page.locator(".pull-reload")).toHaveText("Pull to reload");
+  await expect(page.locator(".pull-reload")).toHaveAttribute("data-ready", "false");
   await page.evaluate(() => {
     window.dispatchEvent(new TouchEvent("touchcancel", { bubbles: true, cancelable: true }));
   });
@@ -79,6 +79,7 @@ test("an installed PWA pulls down to reload", async ({ page }) => {
 
   const reloaded = page.waitForEvent("framenavigated", (frame) => frame === page.mainFrame());
   await startPull(page, 260);
+  await expect(page.locator(".pull-reload")).toHaveAttribute("data-ready", "true");
   await endPull(page, 260);
   await reloaded;
   await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
@@ -97,7 +98,7 @@ test("a pull inside an open dialog does not reload", async ({ page }) => {
   await page.addInitScript(installStandalone);
   await signIn(page);
 
-  await page.getByRole("button", { name: "Record payment" }).click();
+  await page.getByRole("button", { name: "Record payment", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
 
@@ -121,4 +122,28 @@ test("a pull inside an open dialog does not reload", async ({ page }) => {
   await page.waitForTimeout(400);
   await expect(dialog).toBeVisible();
   await expect(page.locator(".pull-reload")).toHaveCount(0);
+});
+
+test("a pull moves the app content", async ({ page }) => {
+  await page.addInitScript(installStandalone);
+  await signIn(page);
+
+  await startPull(page, 220);
+  const pulled = await page.evaluate(() =>
+    Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pull-offset"))
+  );
+  expect(pulled).toBeGreaterThan(0);
+
+  await page.evaluate(() => {
+    window.dispatchEvent(new TouchEvent("touchcancel", { bubbles: true, cancelable: true }));
+  });
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Number.parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--pull-offset")
+        )
+      )
+    )
+    .toBe(0);
 });

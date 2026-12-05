@@ -63,11 +63,7 @@ export function BalanceTicket({
           {heading}
         </h2>
         <span className="balance-card__scope">
-          {groupCount > 0
-            ? `Across ${groupCount} ${groupCount === 1 ? "group" : "groups"}`
-            : hasBalances
-              ? "Direct balances"
-              : "No groups yet"}
+          {groupCount > 0 ? "All balances" : hasBalances ? "Direct balances" : "No groups yet"}
         </span>
       </div>
 

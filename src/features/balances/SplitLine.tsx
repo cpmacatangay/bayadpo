@@ -14,23 +14,49 @@ type SplitLineProps = {
   amountMinor: number;
   label: string;
   lead?: boolean;
+  onSelect?: () => void;
+  selectLabel?: string;
 };
 
-export function SplitLine({ debtor, creditor, amountMinor, label, lead = false }: SplitLineProps) {
-  return (
-    <div className={["split-line", lead ? "split-line--lead" : ""].filter(Boolean).join(" ")}>
-      <div className="split-line__side">
+export function SplitLine({
+  debtor,
+  creditor,
+  amountMinor,
+  label,
+  lead = false,
+  onSelect,
+  selectLabel
+}: SplitLineProps) {
+  const className = ["split-line", lead ? "split-line--lead" : ""].filter(Boolean).join(" ");
+  const content = (
+    <>
+      <span className="split-line__side">
         <PersonAvatar name={debtor.name} palette={debtor.palette} size={lead ? "md" : "sm"} />
         <span className="split-line__name">{debtor.label ?? debtor.name}</span>
-      </div>
-      <div className="split-line__middle">
+      </span>
+      <span className="split-line__middle">
         <span className="split-line__label">{label}</span>
         <Money minor={amountMinor} size={lead ? "lg" : "sm"} />
-      </div>
-      <div className="split-line__side split-line__side--right">
+      </span>
+      <span className="split-line__side split-line__side--right">
         <PersonAvatar name={creditor.name} palette={creditor.palette} size={lead ? "md" : "sm"} />
         <span className="split-line__name">{creditor.label ?? creditor.name}</span>
-      </div>
-    </div>
+      </span>
+    </>
   );
+
+  if (onSelect) {
+    return (
+      <button
+        type="button"
+        className={`${className} split-line--button`}
+        onClick={onSelect}
+        aria-label={selectLabel}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return <div className={className}>{content}</div>;
 }

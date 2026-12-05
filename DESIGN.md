@@ -277,7 +277,8 @@ manipulation` and are not text-selectable; bottom sheets contain their own overs
   group detail uses **Balances / Expenses / Activity** section tabs instead of one long stack.
 - **Installable PWA:** standalone display, 192/512/maskable/Apple icons, iOS standalone metadata, and
   a network-first service worker with a cached shell fallback. In installed mode a downward pull at
-  the top reloads the shell; browser tabs keep native behavior.
+  the top moves the page behind a circular refresh badge; release reloads the shell. Browser tabs
+  keep native behavior.
 - **PWA launch:** the installed shell opens on a ground-colored splash with the split mark, wordmark,
   and “Opening your tab…”, then fades out once the app mounts. Browsers do not see it.
 - **Rhythm:** one 24px gap between cards, 24px panel padding, 8px tight grouping, 16px default,
@@ -409,9 +410,10 @@ linked rows, not cards inside cards.
 ### Social and settings
 
 Create group, add friend, add member, invite link, join preview, profile name, install, and
-account closure all use the same sheet or form patterns. Account closure is a gated sheet: it names
-the open balance or owned shared group that blocks it, requires the word CLOSE, and never implies
-that BayadPo can delete financial history.
+account closure all use the same sheet or form patterns. Invite links are retained on the creating
+device until they expire or are rotated; the server stores only the hash. Account closure is a gated
+sheet: it names the open balance or owned shared group that blocks it, requires the word CLOSE, and
+never implies that BayadPo can delete financial history.
 
 ### Menus, Dialogs, and Feedback
 
