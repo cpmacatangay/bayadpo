@@ -267,32 +267,34 @@ export function GroupDetailPage() {
             </div>
 
             <div className="group-hero__actions">
-              <div className="view-switch" role="group" aria-label="Debt view">
-                <button
-                  type="button"
-                  className={
-                    showSimplified
-                      ? "view-switch__button view-switch__button--active"
-                      : "view-switch__button"
-                  }
-                  aria-pressed={showSimplified}
-                  onClick={() => setShowSimplified(true)}
-                >
-                  Simplified
-                </button>
-                <button
-                  type="button"
-                  className={
-                    !showSimplified
-                      ? "view-switch__button view-switch__button--active"
-                      : "view-switch__button"
-                  }
-                  aria-pressed={!showSimplified}
-                  onClick={() => setShowSimplified(false)}
-                >
-                  Original
-                </button>
-              </div>
+              {debts.length > 0 ? (
+                <div className="view-switch" role="group" aria-label="Debt view">
+                  <button
+                    type="button"
+                    className={
+                      showSimplified
+                        ? "view-switch__button view-switch__button--active"
+                        : "view-switch__button"
+                    }
+                    aria-pressed={showSimplified}
+                    onClick={() => setShowSimplified(true)}
+                  >
+                    Simplified
+                  </button>
+                  <button
+                    type="button"
+                    className={
+                      !showSimplified
+                        ? "view-switch__button view-switch__button--active"
+                        : "view-switch__button"
+                    }
+                    aria-pressed={!showSimplified}
+                    onClick={() => setShowSimplified(false)}
+                  >
+                    Original
+                  </button>
+                </div>
+              ) : null}
               {settleableDebts.length > 0 ? (
                 <Button variant="secondary" onClick={() => openSettleChooser()} full>
                   Record payment
@@ -300,16 +302,10 @@ export function GroupDetailPage() {
               ) : null}
               <div className="group-hero__buttons">
                 {isOwner ? (
-                  <>
-                    <Button variant="quiet" size="sm" onClick={() => setSettingsOpen(true)}>
-                      <Icon name="settings" size={16} />
-                      Settings
-                    </Button>
-                    <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
-                      <Icon name="mail" size={16} />
-                      Invite
-                    </Button>
-                  </>
+                  <Button variant="quiet" size="sm" onClick={() => setSettingsOpen(true)}>
+                    <Icon name="settings" size={16} />
+                    Settings
+                  </Button>
                 ) : null}
               </div>
             </div>
@@ -321,9 +317,11 @@ export function GroupDetailPage() {
             className="group-debts"
           >
             <p className="card__note">
-              {showSimplified
-                ? "Simplified view nets everyone into the fewest transfers. It is a recommendation, not a payment record."
-                : "Original view shows every pairwise balance. Record payments from here."}
+              {debts.length === 0
+                ? null
+                : showSimplified
+                  ? "Simplified view nets everyone into the fewest transfers. Each Record button names the actual pair balance."
+                  : "Original view shows every pairwise balance. Record payments from here."}
             </p>
             {debts.length === 0 ? (
               <p className="history-empty">Every balance in this group is settled.</p>
@@ -370,7 +368,7 @@ export function GroupDetailPage() {
                                 size="sm"
                                 onClick={() => openSettlePair(pairDebt, hint)}
                               >
-                                Record {formatMoney(pairDebt.amount_minor)}
+                                Record {formatMoney(pairDebt.amount_minor)} pair balance
                               </Button>
                             ) : (
                               <Button

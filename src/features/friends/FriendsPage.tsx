@@ -7,6 +7,7 @@ import { PageHeader } from "../../ui/layout/PageHeader";
 import { SectionCard } from "../../ui/layout/SectionCard";
 import { Button } from "../../ui/primitives/Button";
 import { EmptyState, ErrorState } from "../../ui/primitives/Feedback";
+import { Money } from "../../ui/primitives/Money";
 import { useSession } from "../auth/useSession";
 import { useDashboard } from "../dashboard/useDashboard";
 import { AddFriendSheet } from "./AddFriendSheet";
@@ -80,46 +81,75 @@ export function FriendsPage() {
         actions={<Button onClick={() => setAddFriendOpen(true)}>Add friend</Button>}
       />
       <div className="friends-layout">
-        <SectionCard
-          title="All friends"
-          meta={meta}
-          bodyClassName="card__body--flush"
-          action={
-            <Button variant="quiet" size="sm" asChild>
-              <Link to="/groups/new">New group</Link>
-            </Button>
-          }
-        >
-          {data.friends.length === 0 ? (
-            <EmptyState
-              title="No friends yet."
-              description="When you add a friend, your direct balances will show here."
-              action={<Button onClick={() => setAddFriendOpen(true)}>Add your first friend</Button>}
-            />
-          ) : (
-            <>
-              <div className="friend-table-head" aria-hidden="true">
-                <span />
-                <span>Friend</span>
-                <span>Shared groups</span>
-                <span>Balance</span>
+        <div className="friends-main">
+          <SectionCard
+            title="All friends"
+            meta={meta}
+            bodyClassName="card__body--flush"
+            action={
+              <Button variant="quiet" size="sm" asChild>
+                <Link to="/groups/new">New group</Link>
+              </Button>
+            }
+          >
+            {data.friends.length === 0 ? (
+              <EmptyState
+                title="No friends yet."
+                description="When you add a friend, your direct balances will show here."
+                action={
+                  <Button onClick={() => setAddFriendOpen(true)}>Add your first friend</Button>
+                }
+              />
+            ) : (
+              <>
+                <div className="friend-table-head" aria-hidden="true">
+                  <span />
+                  <span>Friend</span>
+                  <span>Shared groups</span>
+                  <span>Balance</span>
+                </div>
+                <ul className="list" aria-label="All friends">
+                  {data.friends.map((friend) => (
+                    <FriendRow
+                      key={friend.user_id}
+                      friend={friend}
+                      wide
+                      palette={
+                        palettes.get(friend.user_id) ??
+                        fallbackPersonPalette(friend.user_id, friend.display_name, viewer.id)
+                      }
+                    />
+                  ))}
+                </ul>
+              </>
+            )}
+          </SectionCard>
+
+          <SectionCard title="Your circle" className="friends-stats">
+            <dl className="friends-stats__grid">
+              <div>
+                <dt>Friends</dt>
+                <dd>{data.friends.length}</dd>
               </div>
-              <ul className="list" aria-label="All friends">
-                {data.friends.map((friend) => (
-                  <FriendRow
-                    key={friend.user_id}
-                    friend={friend}
-                    wide
-                    palette={
-                      palettes.get(friend.user_id) ??
-                      fallbackPersonPalette(friend.user_id, friend.display_name, viewer.id)
-                    }
-                  />
-                ))}
-              </ul>
-            </>
-          )}
-        </SectionCard>
+              <div>
+                <dt>Groups</dt>
+                <dd>{data.groups.length}</dd>
+              </div>
+              <div>
+                <dt>Owed to you</dt>
+                <dd>
+                  <Money minor={data.totals.owed_minor} size="sm" />
+                </dd>
+              </div>
+              <div>
+                <dt>You owe</dt>
+                <dd>
+                  <Money minor={data.totals.owing_minor} size="sm" />
+                </dd>
+              </div>
+            </dl>
+          </SectionCard>
+        </div>
 
         <SectionCard title="How balances work" className="friends-help">
           <ul className="friends-help__list">

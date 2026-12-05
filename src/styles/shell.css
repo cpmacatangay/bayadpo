@@ -295,15 +295,3 @@
     padding-left: var(--space-4);
   }
 }
-
-@media (max-width: 380px) {
-  .page-header {
-    flex-wrap: wrap;
-  }
-
-  .page-header__actions {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-}

@@ -163,10 +163,10 @@ export function SettleSheet({
 
   const title = presetContext ? "Record this payment" : "Record a payment";
   const description = presetContext
-    ? "This clears part or all of one balance. BayadPo records it; it never moves money."
+    ? "This clears part of one balance. BayadPo records it, never moves money."
     : scopedContexts
-      ? "Choose the actual balance this payment clears. BayadPo records payments against real pair debts, so pick the one that matches what you paid."
-      : "Choose a balance, then record the payment you already made outside BayadPo.";
+      ? "Choose the actual pairwise balance this payment clears."
+      : "Record the payment you already made outside BayadPo.";
 
   return (
     <Sheet
@@ -316,19 +316,23 @@ export function SettleSheet({
 
         {selectedContext ? (
           <>
-            <div className="settle-form__summary">
-              <span className="settle-form__summary-label">
-                {selectedContext.from_user_id === viewer.id ? "You pay" : "Pays you"}
-              </span>
-              <strong>
-                {nameFor(selectedContext, viewer.id, friends) === "this friend"
-                  ? "your friend"
-                  : nameFor(selectedContext, viewer.id, friends)}
-              </strong>
-              <span className="settle-form__summary-meta">
-                {selectedContext.kind === "direct" ? "Direct balance" : selectedContext.group_name}
-              </span>
-            </div>
+            {presetContext && !simplifiedHint ? (
+              <div className="settle-form__summary">
+                <span className="settle-form__summary-label">
+                  {selectedContext.from_user_id === viewer.id ? "You pay" : "Pays you"}
+                </span>
+                <strong>
+                  {nameFor(selectedContext, viewer.id, friends) === "this friend"
+                    ? "your friend"
+                    : nameFor(selectedContext, viewer.id, friends)}
+                </strong>
+                <span className="settle-form__summary-meta">
+                  {selectedContext.kind === "direct"
+                    ? "Direct balance"
+                    : selectedContext.group_name}
+                </span>
+              </div>
+            ) : null}
 
             <div className="settle-form__row">
               <Field label="Amount" htmlFor="settle-amount">
@@ -344,17 +348,16 @@ export function SettleSheet({
                 />
               </Field>
               <Field
-                label="Date"
-                htmlFor="settle-date"
-                hint={
+                label={
                   settlementDate
-                    ? `Shown as ${formatManilaDate(settlementDate, {
+                    ? `Date · ${formatManilaDate(settlementDate, {
                         month: "short",
                         day: "numeric",
                         year: "numeric"
                       })}`
-                    : undefined
+                    : "Date"
                 }
+                htmlFor="settle-date"
               >
                 <Input
                   id="settle-date"

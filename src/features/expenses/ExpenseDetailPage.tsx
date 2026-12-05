@@ -327,7 +327,7 @@ export function ExpenseDetailPage() {
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
         title="Delete this expense?"
-        description={`“${expense.description}” and its ${formatMemberCount(data.participants.length)} shares will be removed from the balances.`}
+        description={`“${expense.description}” and the shares for ${formatMemberCount(data.participants.length)} will be removed from the balances.`}
         confirmLabel="Delete expense"
         onConfirm={() => mutation.mutate()}
         isPending={mutation.isPending}

@@ -121,7 +121,7 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   await page.getByRole("button", { name: "Record payment" }).click();
   let dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Record a payment" })).toBeVisible();
-  await expect(dialog.getByText(/Choose the actual balance this payment clears/)).toBeVisible();
+  await expect(dialog.getByText(/Choose the actual pairwise balance/)).toBeVisible();
   await expect(dialog.getByText(/simplified group view/i)).toHaveCount(0);
   await expect(dialog.getByText("Which balance?")).toBeVisible();
   await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
@@ -135,8 +135,8 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   expect(cyAmount).not.toBe("");
   await cyChoice.click();
   await expect(dialog.locator(".settle-context--selected")).toHaveCount(1);
-  await expect(dialog.locator(".settle-form__summary")).toContainText("Cy");
-  await expect(dialog.locator(".settle-form__summary")).not.toContainText("Ben");
+  await expect(dialog.locator(".settle-context--selected")).toContainText("Cy");
+  await expect(dialog.locator(".settle-context--selected")).not.toContainText("Ben");
   await expect(dialog.locator("#settle-amount")).toHaveValue(cyAmount);
   await expect(dialog.locator(".settle-form__hint")).toContainText(cyAmount);
   await page.keyboard.press("Escape");
@@ -152,7 +152,7 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   await row.getByRole("button", { name: /^Record ₱/ }).click();
   dialog = page.getByRole("dialog");
   await expect(dialog.getByText(/Simplified view suggests/)).toBeVisible();
-  await expect(dialog.locator(".settle-form__summary")).toContainText("Baguio Trip");
+  await expect(dialog.locator(".settle-form__summary")).toHaveCount(0);
   await expect(dialog.locator("#settle-amount")).toHaveValue(/[1-9]/);
   await expect(dialog.getByRole("button", { name: "Record payment" })).toBeEnabled();
   await page.keyboard.press("Escape");

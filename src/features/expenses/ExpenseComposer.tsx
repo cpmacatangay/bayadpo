@@ -958,18 +958,17 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
                   />
                 </Field>
                 <Field
-                  label="Date"
-                  htmlFor="expense-date"
-                  error={errors.date}
-                  hint={
+                  label={
                     expenseDate
-                      ? `Shown as ${formatManilaDate(expenseDate, {
+                      ? `Date · ${formatManilaDate(expenseDate, {
                           month: "short",
                           day: "numeric",
                           year: "numeric"
                         })}`
-                      : undefined
+                      : "Date"
                   }
+                  htmlFor="expense-date"
+                  error={errors.date}
                 >
                   <Input
                     id="expense-date"

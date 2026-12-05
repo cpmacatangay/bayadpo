@@ -285,9 +285,10 @@ looks like a terminal.
   the balance ticket beside **Add expense** so the next payment is reachable on a phone. At 1100px
   the hero and lower row become one column. The home shows the latest four events; the Activity page
   carries the full latest feed.
-- **Secondary lists:** Friends and Activity use the standard 1120 canvas. Friends is a three-column
-  table; Activity is a wide feed with context and time columns, collapsing to the compact two-line
-  row at 900px.
+- **Secondary lists:** Friends and Activity use the standard 1120 canvas. Friends pairs the three-column
+  table with a **Your circle** summary and a **How balances work** rail on wide screens, collapsing to
+  one column below 1100px. Activity is a wide feed with context and time columns, collapsing to the
+  compact two-line row at 900px.
 - **Auth:** a single centered 420px white card on the cool ground: wordmark, “Keep the tab honest.”,
   the form, and a one-line records-payments note. No split brand field or example content.
 
@@ -381,12 +382,12 @@ supported; paid amounts must add up to the cost and the server remains authorita
 The settle sheet uses the same bottom-sheet shell as the other overlays, capped at 560px on desktop
 and full-bleed on phone. It lists the people with an open balance, then the **pairwise** contexts
 (direct or a named group) with the direction written in words. When opened from a simplified row, it
-repeats the net suggestion, shows the pairwise total, and preselects the actual pair for that person.
-The full outstanding amount is prefilled and the server rejects more than the actual pair owes. The
-simplified group view is a recommendation, not a settlement context: payments are recorded against
-the original pair. Never batch a simplified net into one action; the net can route a debt through
-another member, so only the named pair is recorded. Payment history rows keep the amount, context,
-date, note, and an **Undo** action for either party.
+repeats the net suggestion, names the actual pair amount on that row's action, and preselects the pair
+for that person. The full outstanding amount is prefilled and the server rejects more than the actual
+pair owes. The simplified group view is a recommendation, not a settlement context: payments are
+recorded against the original pair. Never batch a simplified net into one action; the net can route a
+debt through another member, so only the named pair is recorded. Payment history rows keep the amount,
+context, date, note, and an **Undo** action for either party.
 
 ### Expense, friend, and group detail
 

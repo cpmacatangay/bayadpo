@@ -215,7 +215,7 @@ test("the expense form previews an equal split without saving", async ({ page })
 
   await expect(page).toHaveURL(/\/add/);
   await expect(page.getByRole("heading", { name: "Add expense" })).toBeVisible();
-  await expect(page.getByText(/Shown as/)).toBeVisible();
+  await expect(page.getByText(/Date · /)).toBeVisible();
   await page.locator("#expense-description").fill("Dinner at 50s");
   await page.locator("#expense-cost").fill("1240");
 

@@ -437,11 +437,44 @@
   gap: var(--space-6);
 }
 
+.friends-main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
 @media (min-width: 1100px) {
   .friends-layout {
     grid-template-columns: minmax(0, 1fr) 340px;
     align-items: start;
   }
+}
+
+.friends-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.friends-stats__grid div {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-sunken);
+}
+
+.friends-stats dt {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.friends-stats dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 
 .friends-help__list {
