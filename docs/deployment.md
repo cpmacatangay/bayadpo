@@ -12,23 +12,23 @@ remains available in local Supabase for the demo accounts and E2E tests.
 
 ## GitHub environment secrets
 
-| Name | Used by |
-| --- | --- |
-| `SUPABASE_ACCESS_TOKEN` | `supabase link`, `db push`, `functions deploy` |
-| `SUPABASE_PROJECT_REF` | `supabase link`, `functions deploy` |
-| `SUPABASE_DB_PASSWORD` | `supabase link`, `db push` |
-| `VITE_SUPABASE_URL` | production frontend build |
-| `VITE_SUPABASE_ANON_KEY` | production frontend build |
-| `VITE_SENTRY_DSN` | production frontend error reporting |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare Pages deploy |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Pages deploy |
+| Name                     | Used by                                        |
+| ------------------------ | ---------------------------------------------- |
+| `SUPABASE_ACCESS_TOKEN`  | `supabase link`, `db push`, `functions deploy` |
+| `SUPABASE_PROJECT_REF`   | `supabase link`, `functions deploy`            |
+| `SUPABASE_DB_PASSWORD`   | `supabase link`, `db push`                     |
+| `VITE_SUPABASE_URL`      | production frontend build                      |
+| `VITE_SUPABASE_ANON_KEY` | production frontend build                      |
+| `VITE_SENTRY_DSN`        | production frontend error reporting            |
+| `CLOUDFLARE_API_TOKEN`   | Cloudflare Pages deploy                        |
+| `CLOUDFLARE_ACCOUNT_ID`  | Cloudflare Pages deploy                        |
 
 ## GitHub environment variables
 
-| Name | Used by |
-| --- | --- |
-| `CLOUDFLARE_PAGES_PROJECT` | Pages project slug |
-| `PRODUCTION_URL` | post-deploy smoke check |
+| Name                       | Used by                 |
+| -------------------------- | ----------------------- |
+| `CLOUDFLARE_PAGES_PROJECT` | Pages project slug      |
+| `PRODUCTION_URL`           | post-deploy smoke check |
 
 ## Supabase Cloud
 
@@ -95,7 +95,9 @@ These are environment or product decisions, not code:
 - Sentry project and DSN, plus an uptime monitor (for example UptimeRobot) on `/login`.
 - Supabase backup retention and one restore rehearsal. Use a plan with daily backups.
 - Google OAuth production credentials and consent screen; use `https://<domain>/privacy` as the
-  privacy policy URL.
+  privacy policy URL. Complete brand verification after a custom domain exists; until then Google
+  shows the Supabase project host on the sign-in page
+  ([`docs/google-oauth-branding.md`](google-oauth-branding.md)).
 - Privacy, retention, and account-closure copy reviewed by the owner.
 - Supabase Auth rate limits in the dashboard. No Turnstile is needed while sign-in is Google-only.
 
