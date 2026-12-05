@@ -109,7 +109,7 @@ export function SettingsPage() {
                   }}
                 />
               </Field>
-              <div>
+              <div className="settings__actions">
                 <Button
                   type="submit"
                   isLoading={updateMutation.isPending}
@@ -185,7 +185,7 @@ export function SettingsPage() {
             <p className="settings__hint">
               The close sheet shows exactly what still needs settling.
             </p>
-            <div>
+            <div className="settings__actions">
               <Button variant="danger" onClick={() => setCloseOpen(true)}>
                 Close account
               </Button>

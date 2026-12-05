@@ -35,7 +35,7 @@ export function InstallSection() {
       ) : promptEvent ? (
         <>
           <p className="settings__value">Install BayadPo on this device.</p>
-          <div>
+          <div className="settings__actions">
             <Button variant="secondary" onClick={() => void install()}>
               Install app
             </Button>

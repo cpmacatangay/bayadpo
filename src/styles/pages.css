@@ -170,7 +170,13 @@
 }
 
 .settings__panel .button {
-  justify-self: start;
+  justify-self: end;
+}
+
+.settings__actions {
+  display: grid;
+  justify-items: end;
+  text-align: right;
 }
 
 @media (max-width: 900px) {

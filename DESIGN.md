@@ -326,8 +326,8 @@ avatars, and 7px toast close controls.
 
 - **Shape:** 10px rectangle, 44px height, 16px horizontal padding, 14px/600 label.
 - **Alignment:** action rows sit on the trailing edge with the primary action rightmost — card actions,
-  composer footers, group/friend heroes, and create/join forms. Full-width buttons are reserved for
-  auth CTAs and the single primary action of a narrow panel.
+  composer footers, group/friend heroes, settings panels, and create/join forms. Full-width buttons
+  are reserved for auth CTAs and the single primary action of a narrow panel.
 - **Primary:** ink `#1b1d1f` with white text. One per screen; on the home it is **Add expense**.
 - **Secondary:** white with the same 3.16:1 `#8a9299` boundary and ink text; used for contextual
   actions such as **Record payment** and **Sign out**.
