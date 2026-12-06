@@ -242,6 +242,7 @@
 
   .page-header {
     flex-wrap: wrap;
+    align-items: center;
   }
 
   .page-header__brand {

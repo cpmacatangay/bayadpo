@@ -78,7 +78,11 @@ export function FriendsPage() {
       <PageHeader
         title="Friends"
         subtitle="Everyone you split with directly or through a group."
-        actions={<Button onClick={() => setAddFriendOpen(true)}>Add friend</Button>}
+        actions={
+          data.friends.length > 0 ? (
+            <Button onClick={() => setAddFriendOpen(true)}>Add friend</Button>
+          ) : undefined
+        }
       />
       <div className="friends-layout">
         <div className="friends-main">

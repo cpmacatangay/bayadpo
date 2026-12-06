@@ -266,6 +266,10 @@
   color: var(--color-ink);
 }
 
+.settle-card .split-line--lead {
+  border-top: 0;
+}
+
 .split-line--lead .split-line__name,
 .split-line--lead .money {
   color: var(--color-ink);
@@ -295,19 +299,6 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.settle-card__note {
-  margin-top: 0;
-  padding-top: 0;
-  color: var(--color-muted);
-  font-size: var(--text-xs);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-.settle-card .card__footer {
-  align-items: center;
 }
 
 .settle-empty {
@@ -724,10 +715,6 @@
 
   .balance-card__actions {
     margin-top: var(--space-4);
-  }
-
-  .settle-card__note {
-    margin-top: var(--space-2);
   }
 }
 
