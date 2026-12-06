@@ -246,7 +246,9 @@
   }
 
   .page-header__brand {
-    display: block;
+    display: flex;
+    min-height: var(--tap-target);
+    align-items: center;
     order: 0;
   }
 
