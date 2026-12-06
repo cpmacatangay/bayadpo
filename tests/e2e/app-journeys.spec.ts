@@ -342,6 +342,18 @@ test("mobile uses 16px fields and group section tabs", async ({ browser }) => {
   });
   const page = await context.newPage();
   await signIn(page);
+  await page.getByRole("heading", { name: /You're owed|You owe|All square/ }).waitFor();
+  const actionWidths = await page.locator(".balance-card__actions").evaluate((node) => {
+    const width = Math.round(node.getBoundingClientRect().width);
+    return [...node.querySelectorAll(".button")].map(
+      (button) => Math.round(button.getBoundingClientRect().width) === width
+    );
+  });
+  expect(actionWidths.length).toBeGreaterThan(0);
+  expect(actionWidths.every(Boolean)).toBe(true);
+
+  await page.locator(".page-header__subtitle").tap();
+  await expect(page.locator("main")).toHaveCSS("outline-style", "none");
 
   await page
     .getByRole("link", { name: /Baguio Trip/ })

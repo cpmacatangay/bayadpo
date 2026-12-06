@@ -58,4 +58,31 @@
     display: grid;
     gap: var(--space-6);
   }
+
+  .balance-card__actions,
+  .expense-form__actions,
+  .group-create__actions,
+  .join-card__actions,
+  .friend-hero__actions,
+  .group-hero__actions,
+  .group-hero__buttons,
+  .dialog__footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    justify-items: stretch;
+  }
+
+  .balance-card__actions .button,
+  .expense-form__actions .button,
+  .group-create__actions .button,
+  .join-card__actions .button,
+  .friend-hero__actions .button,
+  .group-hero__actions > .button,
+  .group-hero__buttons .button,
+  .dialog__footer .button,
+  .friend-remove .button,
+  .expense-detail__danger .button {
+    width: 100%;
+  }
 }

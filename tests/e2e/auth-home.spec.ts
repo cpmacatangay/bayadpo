@@ -208,6 +208,7 @@ test("sign out returns to the sign-in screen", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Home" })).toBeVisible({ timeout: 15_000 });
   await page.getByRole("button", { name: /Account menu for/ }).click();
   await expect(page.getByRole("menu")).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Settings" })).toHaveCount(0);
   await page.getByRole("menuitem", { name: "Sign out" }).click();
 
   await expect(page).toHaveURL(/\/login$/);
