@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { errorMessage } from "../../lib/errors";
@@ -6,6 +6,7 @@ import { Button } from "../../ui/primitives/Button";
 import { ConfirmDialog } from "../../ui/primitives/ConfirmDialog";
 import { Checkbox, Select } from "../../ui/primitives/Controls";
 import { Field, Input } from "../../ui/primitives/Field";
+import { describedBy } from "../../ui/primitives/fieldIds";
 import { Sheet } from "../../ui/primitives/Sheet";
 import { useToast } from "../../ui/primitives/toastContext";
 import { archiveGroup, updateGroup } from "./api";
@@ -26,14 +27,17 @@ export function GroupSettingsSheet({ open, onOpenChange, data, isOwner }: GroupS
   const [name, setName] = useState(data.group.name);
   const [groupType, setGroupType] = useState<GroupSummary["group_type"]>(data.group.group_type);
   const [simplify, setSimplify] = useState(data.group.simplify_by_default);
+  const [nameError, setNameError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmArchive, setConfirmArchive] = useState(false);
+  const nameRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
     setName(data.group.name);
     setGroupType(data.group.group_type);
     setSimplify(data.group.simplify_by_default);
+    setNameError(null);
     setError(null);
   }, [data.group, open]);
 
@@ -70,9 +74,11 @@ export function GroupSettingsSheet({ open, onOpenChange, data, isOwner }: GroupS
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setNameError(null);
     setError(null);
     if (!name.trim()) {
-      setError("Give the group a name.");
+      setNameError("Give the group a name.");
+      requestAnimationFrame(() => nameRef.current?.focus());
       return;
     }
     saveMutation.mutate({
@@ -117,18 +123,29 @@ export function GroupSettingsSheet({ open, onOpenChange, data, isOwner }: GroupS
               {error}
             </p>
           ) : null}
-          <Field label="Group name" htmlFor="settings-group-name">
+          <Field label="Group name" htmlFor="settings-group-name" error={nameError}>
             <Input
+              ref={nameRef}
               id="settings-group-name"
+              name="name"
+              required
               value={name}
               maxLength={80}
               disabled={!isOwner}
-              onChange={(event) => setName(event.target.value)}
+              onChange={(event) => {
+                setName(event.target.value);
+                setNameError(null);
+              }}
+              aria-invalid={Boolean(nameError)}
+              aria-describedby={describedBy("settings-group-name", {
+                error: Boolean(nameError)
+              })}
             />
           </Field>
           <Field label="Kind of group" htmlFor="settings-group-type">
             <Select
               id="settings-group-type"
+              name="type"
               value={groupType}
               disabled={!isOwner}
               onChange={(event) => setGroupType(event.target.value as GroupSummary["group_type"])}
@@ -142,6 +159,7 @@ export function GroupSettingsSheet({ open, onOpenChange, data, isOwner }: GroupS
           </Field>
           <Checkbox
             label="Simplify debts by default"
+            name="simplify"
             checked={simplify}
             disabled={!isOwner}
             onChange={(event) => setSimplify(event.target.checked)}

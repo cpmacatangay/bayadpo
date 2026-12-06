@@ -356,6 +356,8 @@ export function SettleSheet({
                   className="settle-qr__image"
                   src={paymentQr.data}
                   alt={`Payment QR for ${otherName}`}
+                  loading="lazy"
+                  decoding="async"
                 />
                 <p className="settle-qr__hint">Pay in your banking app, then record it here.</p>
               </div>

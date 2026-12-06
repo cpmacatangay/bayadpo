@@ -4,6 +4,7 @@ import { errorMessage } from "../../lib/errors";
 import { formatManilaDateTime } from "../../lib/format";
 import { Button } from "../../ui/primitives/Button";
 import { Field, Input } from "../../ui/primitives/Field";
+import { describedBy } from "../../ui/primitives/fieldIds";
 import { Sheet } from "../../ui/primitives/Sheet";
 import { useToast } from "../../ui/primitives/toastContext";
 import { createGroupInvite } from "./api";
@@ -125,10 +126,16 @@ export function InviteLinkSheet({ open, onOpenChange, data }: InviteLinkSheetPro
             >
               <Input
                 id="invite-email"
+                name="email"
                 type="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="done"
                 placeholder="cy@bayadpo.test"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
+                aria-describedby={describedBy("invite-email", { hint: true })}
               />
             </Field>
             <p className="page-note">

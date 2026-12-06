@@ -19,11 +19,7 @@ export function GroupRow({ group }: { group: DashboardGroup }) {
 
   return (
     <li className="list-row-item">
-      <Link
-        className="list-row list-row__link"
-        to={`/groups/${group.id}`}
-        aria-label={`${group.name}, ${copy.toLowerCase()}`}
-      >
+      <Link className="list-row list-row__link" to={`/groups/${group.id}`}>
         <span
           className="group-tile tile"
           style={

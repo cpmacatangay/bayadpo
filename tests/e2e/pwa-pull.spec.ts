@@ -68,7 +68,7 @@ test("an installed PWA pulls down to reload", async ({ page }) => {
   await page.addInitScript(installStandalone);
 
   await page.goto("/login");
-  await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 
   await startPull(page, 130);
   await expect(page.locator(".pull-reload")).toHaveAttribute("data-ready", "false");
@@ -82,12 +82,12 @@ test("an installed PWA pulls down to reload", async ({ page }) => {
   await expect(page.locator(".pull-reload")).toHaveAttribute("data-ready", "true");
   await endPull(page, 260);
   await reloaded;
-  await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 });
 
 test("a browser tab does not intercept a pull", async ({ page }) => {
   await page.goto("/login");
-  await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 
   await startPull(page, 260);
   await endPull(page, 260);

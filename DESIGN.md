@@ -241,6 +241,10 @@ whole panel is never tinted per person or category; the white card stays the sur
 can carry a 64px brand statement and a 14px balance row without changing voice. No second face, no
 monospace costume.
 
+All type sizes are rem-based; the px values below are the 16px-root equivalents. `index.html` opts
+into `text-scale=scale`, so browser and operating-system text settings scale the interface. Every
+surface must still pass 320px and 200% text.
+
 ### Hierarchy
 
 - **Auth title** (600, 36px desktop / 28px phone, 1.05): the one brand statement on the auth entry.

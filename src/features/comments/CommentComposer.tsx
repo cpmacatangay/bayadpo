@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { errorMessage } from "../../lib/errors";
 import { queryKeys } from "../../lib/queryKeys";
@@ -16,6 +16,7 @@ export function CommentComposer({ expenseId }: CommentComposerProps) {
   const { toast } = useToast();
   const [body, setBody] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
 
   const mutation = useMutation({
     mutationFn: () => addComment(expenseId, body.trim()),
@@ -37,10 +38,12 @@ export function CommentComposer({ expenseId }: CommentComposerProps) {
     setError(null);
     if (!body.trim()) {
       setError("Write a comment first.");
+      requestAnimationFrame(() => bodyRef.current?.focus());
       return;
     }
     if (body.trim().length > 1000) {
       setError("Keep the comment to 1,000 characters or fewer.");
+      requestAnimationFrame(() => bodyRef.current?.focus());
       return;
     }
     mutation.mutate();
@@ -49,7 +52,7 @@ export function CommentComposer({ expenseId }: CommentComposerProps) {
   return (
     <form className="comment-composer" onSubmit={handleSubmit} noValidate>
       {error ? (
-        <p className="field__error" role="alert">
+        <p className="field__error" id="comment-body-error" role="alert">
           {error}
         </p>
       ) : null}
@@ -57,16 +60,20 @@ export function CommentComposer({ expenseId }: CommentComposerProps) {
         Add a comment
       </label>
       <Textarea
+        ref={bodyRef}
         id="comment-body"
         name="comment"
         rows={2}
         maxLength={1000}
+        required
         placeholder="Say something useful…"
         value={body}
         onChange={(event) => {
           setBody(event.target.value);
           setError(null);
         }}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? "comment-body-error" : undefined}
       />
       <div className="comment-composer__actions">
         <span className="comment-composer__count">{body.length}/1000</span>

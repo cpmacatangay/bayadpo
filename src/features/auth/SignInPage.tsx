@@ -178,14 +178,16 @@ export function SignInPage() {
                 id="signin-email"
                 type="email"
                 name="email"
-                autoComplete="email"
+                autoComplete="username"
                 inputMode="email"
                 autoCapitalize="none"
                 spellCheck={false}
+                enterKeyHint="next"
+                required
                 placeholder="you@bayadpo.ph"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                aria-invalid={errors.email ? true : undefined}
+                aria-invalid={Boolean(errors.email)}
                 aria-describedby={describedBy("signin-email", { error: Boolean(errors.email) })}
                 disabled={pending}
               />
@@ -199,10 +201,12 @@ export function SignInPage() {
                   type={showPassword ? "text" : "password"}
                   name="password"
                   autoComplete="current-password"
+                  enterKeyHint="done"
+                  required
                   placeholder="Your password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  aria-invalid={errors.password ? true : undefined}
+                  aria-invalid={Boolean(errors.password)}
                   aria-describedby={describedBy("signin-password", {
                     error: Boolean(errors.password)
                   })}

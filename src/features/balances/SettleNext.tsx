@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { formatMoney } from "../../lib/format";
 import { fallbackPersonPalette, TILE_PALETTES, type TilePalette } from "../../ui/people";
 import { SectionCard } from "../../ui/layout/SectionCard";
 import { Icon } from "../../ui/primitives/Icon";
@@ -70,7 +71,9 @@ export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextP
               label={lead.net_minor < 0 ? "to pay" : "owes you"}
               lead
               onSelect={() => onSettle(lead.user_id)}
-              selectLabel={`Record payment with ${lead.display_name}`}
+              selectLabel={`Record payment with ${lead.display_name} for ${formatMoney(
+                Math.abs(lead.net_minor)
+              )}, ${lead.net_minor < 0 ? "to pay" : "owes you"}`}
             />
             {secondary.map((friend) => (
               <SplitLine
@@ -80,7 +83,9 @@ export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextP
                 amountMinor={Math.abs(friend.net_minor)}
                 label={friend.net_minor < 0 ? "to pay" : "owes you"}
                 onSelect={() => onSettle(friend.user_id)}
-                selectLabel={`Record payment with ${friend.display_name}`}
+                selectLabel={`Record payment with ${friend.display_name} for ${formatMoney(
+                  Math.abs(friend.net_minor)
+                )}, ${friend.net_minor < 0 ? "to pay" : "owes you"}`}
               />
             ))}
           </div>

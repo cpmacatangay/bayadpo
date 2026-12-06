@@ -4,7 +4,7 @@ import { useSession } from "../features/auth/useSession";
 
 export function AuthLoadingScreen({ label = "Opening Home" }: { label?: string }) {
   return (
-    <main className="auth-loading" aria-busy="true">
+    <main className="auth-loading" aria-busy="true" role="status" aria-live="polite">
       <div className="auth-loading__inner">
         <Wordmark markSize={34} />
         <p className="auth-loading__label">{label}…</p>

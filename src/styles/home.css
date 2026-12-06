@@ -19,9 +19,15 @@
 
 .dashboard__stack {
   display: grid;
+  min-width: 0;
   grid-template-rows: auto minmax(0, 1fr);
   align-content: start;
   gap: var(--space-6);
+}
+
+.dashboard__stack > *,
+.dashboard__lower > * {
+  min-width: 0;
 }
 
 .dashboard__lower--sparse {
@@ -42,27 +48,30 @@
 
 /* Money sizes */
 .money--display {
+  max-width: 100%;
   color: var(--color-ink);
-  font-size: 46px;
+  font-size: var(--text-display);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .money--lg {
-  font-size: 24px;
+  font-size: var(--text-lead);
   font-weight: 600;
   line-height: 1.1;
 }
 
 .money--md {
-  font-size: 18px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 1.2;
 }
 
 .money--sm {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.2;
 }
@@ -245,7 +254,7 @@
 
 .split-line__label {
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 500;
   line-height: 1.2;
 }
@@ -273,7 +282,7 @@
 }
 
 .split-line--lead .money {
-  font-size: 26px;
+  font-size: var(--text-lead-strong);
 }
 
 .settle-more {
@@ -326,6 +335,8 @@
 /* Panels and rows */
 .card__heading {
   display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-2);
 }
@@ -393,6 +404,7 @@
 
 .list-row__value {
   display: grid;
+  min-width: 0;
   justify-items: end;
   gap: 1px;
   text-align: right;
@@ -400,7 +412,7 @@
 
 .list-row__label {
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 500;
 }
 
@@ -427,6 +439,7 @@
 
 .card__footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -434,6 +447,7 @@
 }
 
 .card__footer-copy {
+  min-width: 0;
   color: var(--color-muted);
   font-size: var(--text-xs);
 }
@@ -457,11 +471,13 @@
 
 .friends-layout {
   display: grid;
+  min-width: 0;
   gap: var(--space-6);
 }
 
 .friends-main {
   display: grid;
+  min-width: 0;
   align-content: start;
   gap: var(--space-6);
 }
@@ -475,13 +491,14 @@
 
 .friends-stats__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: var(--space-4);
   margin: 0;
 }
 
 .friends-stats__grid div {
   display: grid;
+  min-width: 0;
   gap: var(--space-1);
   padding: var(--space-4);
   border-radius: var(--radius-panel);
@@ -592,7 +609,7 @@
 
 .activity-row__summary {
   color: var(--color-ink-soft);
-  font-size: 13.5px;
+  font-size: var(--text-activity);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -600,7 +617,7 @@
 .activity-row__meta {
   margin-top: var(--space-1);
   color: var(--color-muted);
-  font-size: 11.5px;
+  font-size: 0.71875rem;
   line-height: 1.4;
 }
 
@@ -761,7 +778,7 @@
   }
 
   .money--display {
-    font-size: 38px;
+    font-size: clamp(1.75rem, 12vw, var(--text-display-phone));
   }
 
   .balance-card__breakdown {
@@ -792,7 +809,7 @@
   }
 
   .split-line--lead .money {
-    font-size: 22px;
+    font-size: var(--text-xl);
   }
 
   .card__header {
@@ -814,6 +831,14 @@
 
   .list-row {
     gap: var(--space-2);
+  }
+
+  .list-row__title,
+  .list-row__meta {
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .activity-row {
