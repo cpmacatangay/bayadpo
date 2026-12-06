@@ -346,6 +346,8 @@ avatars, and 7px toast close controls.
   active press scales to 0.97 over 120ms. Hover styles are gated behind a fine pointer.
 - **Disabled / Pending:** opacity 0.55; the label changes to the action in progress ("Signing in…")
   and a 15px spinner appears. Loading text remains in the button's accessible name.
+- **Phone actions:** primary and secondary actions stack and fill the row at phone width; compact
+  inline actions such as Undo, Remove, and text links stay compact.
 
 ### Inputs / Fields
 
@@ -369,7 +371,8 @@ avatars, and 7px toast close controls.
 - **Desktop:** 240px white sidebar; product wordmark at the top; 44px rows with 19px outline icons and
   14px labels; active row is a quiet `#f7f9fa` pill with ink text; Settings sits at the foot.
 - **Phone:** 56px four-tab bottom bar with icon and 11px label; active state is cobalt, not a filled
-  pill. The page header keeps the wordmark and account menu on one line above the title.
+  pill. The page header keeps the wordmark and account menu on one line above the title. Settings is
+  a primary destination in the sidebar and bottom bar; the account menu contains Sign out only.
 - **Focus:** every destination has a visible 3px cobalt ring; the skip link is first in reading order.
 
 ### Signature: Split Line

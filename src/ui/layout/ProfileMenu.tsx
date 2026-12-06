@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useSession } from "../../features/auth/useSession";
 import { displayNameForUser } from "../../features/auth/displayName";
 import { TILE_PALETTES } from "../people";
@@ -6,7 +6,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "../primitives/DropdownMenu";
 import { Icon } from "../primitives/Icon";
@@ -38,13 +37,6 @@ export function ProfileMenu() {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent label={`Signed in as ${name}`}>
-        <DropdownMenuItem asChild className="menu__item">
-          <Link to="/settings">
-            <Icon name="settings" size={17} />
-            Settings
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator className="menu__separator" />
         <DropdownMenuItem
           className="menu__item menu__item--danger"
           onSelect={(event) => {
