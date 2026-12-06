@@ -92,7 +92,8 @@
 }
 
 .app-main:focus {
-  outline: none;
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
 }
 
 .app-main__inner {
@@ -171,7 +172,7 @@
 
 .page-header__title {
   color: var(--color-ink);
-  font-size: 28px;
+  font-size: var(--text-2xl);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -289,7 +290,7 @@
     gap: var(--space-1);
     border-radius: var(--radius-sm);
     color: var(--color-muted);
-    font-size: 11px;
+    font-size: var(--text-label);
     font-weight: 500;
     line-height: 1.2;
     transition: color var(--motion-fast) var(--ease-out);
@@ -334,7 +335,7 @@
   }
 
   .page-header__title {
-    font-size: 24px;
+    font-size: var(--text-title-phone);
   }
 
   .page-header__subtitle {

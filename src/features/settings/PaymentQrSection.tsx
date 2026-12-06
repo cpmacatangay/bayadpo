@@ -71,7 +71,13 @@ export function PaymentQrSection({ userId }: { userId: string }) {
             aria-label="Preview your full payment QR"
             onClick={() => setPreviewOpen(true)}
           >
-            <img className="payment-qr__image" src={qr.data} alt="Your payment QR" />
+            <img
+              className="payment-qr__image"
+              src={qr.data}
+              alt="Your payment QR"
+              loading="lazy"
+              decoding="async"
+            />
           </button>
         ) : (
           <p className="settings__value">No payment QR uploaded.</p>
@@ -132,7 +138,13 @@ export function PaymentQrSection({ userId }: { userId: string }) {
         }
       >
         {qr.data ? (
-          <img className="payment-qr__preview" src={qr.data} alt="Your full payment QR" />
+          <img
+            className="payment-qr__preview"
+            src={qr.data}
+            alt="Your full payment QR"
+            loading="lazy"
+            decoding="async"
+          />
         ) : null}
       </Sheet>
     </div>

@@ -211,7 +211,7 @@ test("sign out returns to the sign-in screen", async ({ page }) => {
   await page.getByRole("menuitem", { name: "Sign out" }).click();
 
   await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole("heading", { name: "Keep the tab honest." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 });
 
 test("a member who owes sees the opposite money direction", async ({ page }) => {

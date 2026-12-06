@@ -33,7 +33,6 @@ export function FriendRow({ friend, palette, wide = false }: FriendRowProps) {
           .filter(Boolean)
           .join(" ")}
         to={`/friends/${friend.user_id}`}
-        aria-label={`${friend.display_name}, ${copy.toLowerCase()}`}
       >
         <PersonAvatar name={friend.display_name} palette={palette} size="sm" />
         <div className="list-row__copy">

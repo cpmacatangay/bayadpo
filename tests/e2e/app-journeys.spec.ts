@@ -22,12 +22,20 @@ test("the composer previews equal, exact, percent, and share splits", async ({ p
   await signIn(page);
   await page.getByRole("button", { name: "Add expense" }).click();
   await expect(page).toHaveURL(/\/add/);
+  await expect(page.locator('[role="tabpanel"]:not([hidden])')).toHaveCount(1);
 
   await page.locator("#expense-description").fill("Split method check");
   await page.locator("#expense-cost").fill("1000");
 
   const preview = page.locator(".expense-preview--aside");
   await expect(preview).toContainText("₱333.34");
+
+  await page.getByRole("tab", { name: "Equal" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Exact amounts" })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  );
 
   await page.getByRole("tab", { name: "Exact amounts" }).click();
   await page.getByLabel("Exact share for Ada").fill("1000");
@@ -48,6 +56,20 @@ test("the composer previews equal, exact, percent, and share splits", async ({ p
   await page.getByLabel("Shares for Cy").fill("3");
   await expect(preview).toContainText("₱166.67");
   await expect(preview).toContainText("₱500.00");
+});
+
+test("an invalid friend email is marked, described, and focused", async ({ page }) => {
+  await signIn(page, "/friends");
+  await page.getByRole("button", { name: "Add friend" }).click();
+
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Add friend" }).click();
+
+  const input = page.locator("#friend-email");
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await expect(input).toHaveAttribute("aria-describedby", /friend-email-hint friend-email-error/);
+  await expect(input).toBeFocused();
+  await expect(dialog.getByText("Enter the email they use for BayadPo.")).toBeVisible();
 });
 
 test("the settle sheet lists the friend and the shared group balance", async ({ page }) => {
@@ -290,6 +312,28 @@ test("settings updates the display name and explains closure gates", async ({ pa
   await page.keyboard.press("Escape");
 });
 
+test("every signed-in route reflows at 200% text", async ({ page }) => {
+  await signIn(page);
+  const groupHref = await page
+    .getByRole("link", { name: /Baguio Trip/ })
+    .first()
+    .getAttribute("href");
+  if (!groupHref) throw new Error("Baguio Trip link is missing");
+  expect(groupHref).toBeTruthy();
+
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const route of ["/", "/friends", "/activity", "/settings", "/add", groupHref]) {
+    await page.goto(route, { waitUntil: "networkidle" });
+    await page.addStyleTag({ content: "html { font-size: 32px !important; }" });
+    await page.waitForTimeout(100);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      )
+    ).toBe(0);
+  }
+});
+
 test("mobile uses 16px fields and group section tabs", async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -338,6 +382,10 @@ test("mobile uses 16px fields and group section tabs", async ({ browser }) => {
 
   await page.addStyleTag({ content: "html { font-size: 32px !important; }" });
   await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
+  const scaledTitle = await page
+    .locator(".page-header__title")
+    .evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
+  expect(scaledTitle).toBeGreaterThanOrEqual(48);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth

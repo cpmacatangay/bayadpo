@@ -104,7 +104,7 @@
 
 .expense-row__share {
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: var(--text-label);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -156,7 +156,7 @@
 
 .friend-hero__stat-label {
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 500;
 }
 
@@ -798,7 +798,7 @@
 
 .invite-link__label {
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 500;
 }
 
@@ -907,7 +907,7 @@
   .detail-table__row > span[role="cell"]:not(:first-child)::before {
     display: block;
     color: var(--color-muted);
-    font-size: 11px;
+    font-size: var(--text-label);
     content: attr(data-label);
   }
 
@@ -945,7 +945,7 @@
 
 .comment-composer__count {
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: var(--text-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -965,7 +965,7 @@
 
 .closure-status__label {
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 500;
 }
 

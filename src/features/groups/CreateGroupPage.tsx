@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import { errorMessage } from "../../lib/errors";
@@ -6,6 +6,7 @@ import { useDocumentTitle } from "../../lib/useDocumentTitle";
 import { PageHeader } from "../../ui/layout/PageHeader";
 import { Button } from "../../ui/primitives/Button";
 import { Field, Input } from "../../ui/primitives/Field";
+import { describedBy } from "../../ui/primitives/fieldIds";
 import { Select, Textarea } from "../../ui/primitives/Controls";
 import { useToast } from "../../ui/primitives/toastContext";
 import { createGroup } from "./api";
@@ -21,7 +22,9 @@ export function CreateGroupPage() {
   const [groupType, setGroupType] = useState<GroupSummary["group_type"]>("trip");
   const [simplify, setSimplify] = useState(true);
   const [emails, setEmails] = useState("");
+  const [nameError, setNameError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
 
   const mutation = useMutation({
     mutationFn: createGroup,
@@ -38,14 +41,17 @@ export function CreateGroupPage() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setNameError(null);
     setError(null);
 
     if (!name.trim()) {
-      setError("Give the group a name.");
+      setNameError("Give the group a name.");
+      requestAnimationFrame(() => nameRef.current?.focus());
       return;
     }
     if (name.trim().length > 80) {
-      setError("Use 80 characters or fewer.");
+      setNameError("Use 80 characters or fewer.");
+      requestAnimationFrame(() => nameRef.current?.focus());
       return;
     }
 
@@ -76,14 +82,21 @@ export function CreateGroupPage() {
           </p>
         ) : null}
 
-        <Field label="Group name" htmlFor="group-name">
+        <Field label="Group name" htmlFor="group-name" error={nameError}>
           <Input
+            ref={nameRef}
             id="group-name"
             name="name"
+            required
             placeholder="Baguio Trip"
             maxLength={80}
             value={name}
-            onChange={(event) => setName(event.target.value)}
+            onChange={(event) => {
+              setName(event.target.value);
+              setNameError(null);
+            }}
+            aria-invalid={Boolean(nameError)}
+            aria-describedby={describedBy("group-name", { error: Boolean(nameError) })}
           />
         </Field>
 
@@ -106,6 +119,7 @@ export function CreateGroupPage() {
           <label className="checkbox group-create__check">
             <input
               type="checkbox"
+              name="simplify"
               checked={simplify}
               onChange={(event) => setSimplify(event.target.checked)}
             />

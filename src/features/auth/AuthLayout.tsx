@@ -13,13 +13,13 @@ export function AuthLayout({ formTitle, formSupport, children }: AuthLayoutProps
       <section className="auth__card" aria-labelledby="auth-title">
         <header className="auth__header">
           <Wordmark markSize={30} />
-          <h1 className="auth__title" id="auth-title">
-            Keep the tab honest.
-          </h1>
+          <p className="auth__title">Keep the tab honest.</p>
         </header>
 
         <div className="auth__form-heading">
-          <h2 className="auth__form-title">{formTitle}</h2>
+          <h1 className="auth__form-title" id="auth-title">
+            {formTitle}
+          </h1>
           <p className="auth__form-support">{formSupport}</p>
         </div>
 

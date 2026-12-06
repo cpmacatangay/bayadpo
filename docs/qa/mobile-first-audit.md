@@ -34,6 +34,26 @@ settings, composer, friends, and activity; axe 0 violations across 17 states; Pl
 including the new 320px and 200% assertions; typecheck, lint, and build pass; `impeccable detect`
 returns `[]` for both `src` and `/login`.
 
+## Post-Audit Hardening — 2026-12-06
+
+The follow-up pass closed the remaining modern-platform gaps without changing the visual world.
+
+- Type sizes moved from px to rem tokens; `index.html` opts into `text-scale=scale`. Six signed-in
+  routes at 320px and 200% root text pass in Playwright with 0 horizontal overflow; an additional
+  pass at 390 and 1440 also produced 0 overflow and 0 header overlap.
+- Forms now expose `required`, `aria-invalid`, and `aria-describedby`, and move focus to the first
+  invalid field. The split-method control uses the Radix tabs primitive with complete keyboard and
+  panel wiring.
+- The auth `h1` is the form title, split-line payment labels include the amount and direction, the
+  skip-link target keeps a visible focus ring, and forced-colors mode keeps dialog/sheet boundaries
+  and selected tabs visible.
+- Reduced motion is handled per component instead of a global `0.01ms` override; QR images are lazy
+  and async; the Supabase origin is preconnected; and `font-size-adjust` stabilizes the Manrope
+  fallback.
+- Evidence: typecheck, lint, 62 unit tests, production build, Playwright **32/32**, axe **0/17
+  states**, `qa-responsive` **48/48** combinations with 0 overflow and 0 real controls under 44px,
+  `qa-mobile` clean, and the 200% text checks above.
+
 ## Method
 
 - `scripts/qa-responsive.mjs`: 8 surfaces at 320, 360, 390, 412, 430, and 1440, measuring horizontal

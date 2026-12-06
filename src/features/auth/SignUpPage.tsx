@@ -186,11 +186,15 @@ export function SignUpPage() {
                 type="text"
                 name="name"
                 autoComplete="name"
+                enterKeyHint="next"
+                required
                 placeholder="Ada"
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
-                aria-invalid={errors.displayName ? true : undefined}
-                aria-describedby={describedBy("signup-name", { error: Boolean(errors.displayName) })}
+                aria-invalid={Boolean(errors.displayName)}
+                aria-describedby={describedBy("signup-name", {
+                  error: Boolean(errors.displayName)
+                })}
                 disabled={pending}
               />
             </Field>
@@ -201,14 +205,16 @@ export function SignUpPage() {
                 id="signup-email"
                 type="email"
                 name="email"
-                autoComplete="email"
+                autoComplete="username"
                 inputMode="email"
                 autoCapitalize="none"
                 spellCheck={false}
+                enterKeyHint="next"
+                required
                 placeholder="you@bayadpo.ph"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                aria-invalid={errors.email ? true : undefined}
+                aria-invalid={Boolean(errors.email)}
                 aria-describedby={describedBy("signup-email", { error: Boolean(errors.email) })}
                 disabled={pending}
               />
@@ -227,10 +233,12 @@ export function SignUpPage() {
                   type={showPassword ? "text" : "password"}
                   name="password"
                   autoComplete="new-password"
+                  enterKeyHint="done"
+                  required
                   placeholder="Create a password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  aria-invalid={errors.password ? true : undefined}
+                  aria-invalid={Boolean(errors.password)}
                   aria-describedby={describedBy("signup-password", {
                     hint: true,
                     error: Boolean(errors.password)

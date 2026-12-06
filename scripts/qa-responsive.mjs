@@ -30,6 +30,7 @@ async function measure(label) {
       .filter((node) => {
         const style = getComputedStyle(node);
         if (style.display === "none" || style.visibility === "hidden") return false;
+        if (node.tabIndex < 0) return false;
         if (
           node instanceof HTMLInputElement &&
           (node.type === "checkbox" || node.type === "radio")

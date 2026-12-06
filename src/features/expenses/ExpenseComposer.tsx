@@ -21,6 +21,7 @@ import { Button } from "../../ui/primitives/Button";
 import { Select, Textarea } from "../../ui/primitives/Controls";
 import { EmptyState, ErrorState } from "../../ui/primitives/Feedback";
 import { Field, Input } from "../../ui/primitives/Field";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../ui/primitives/Tabs";
 import { describedBy } from "../../ui/primitives/fieldIds";
 import { Icon } from "../../ui/primitives/Icon";
 import { Money } from "../../ui/primitives/Money";
@@ -922,6 +923,7 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
                   ref={descriptionRef}
                   id="expense-description"
                   name="description"
+                  required
                   placeholder="Dinner at 50s"
                   maxLength={120}
                   value={description}
@@ -929,7 +931,7 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
                     setDescription(event.target.value);
                     clearError("description");
                   }}
-                  aria-invalid={errors.description ? true : undefined}
+                  aria-invalid={Boolean(errors.description)}
                   aria-describedby={describedBy("expense-description", {
                     hint: true,
                     error: Boolean(errors.description)
@@ -942,6 +944,7 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
                   <MoneyInput
                     id="expense-cost"
                     name="cost"
+                    required
                     valueMinor={costMinor}
                     onValueChange={(value) => {
                       setCostMinor(value);
@@ -951,7 +954,7 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
                       clearError("split");
                     }}
                     placeholder="0.00"
-                    aria-invalid={errors.cost ? true : undefined}
+                    aria-invalid={Boolean(errors.cost)}
                     aria-describedby={describedBy("expense-cost", {
                       error: Boolean(errors.cost)
                     })}
@@ -974,12 +977,13 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
                     id="expense-date"
                     name="date"
                     type="date"
+                    required
                     value={expenseDate}
                     onChange={(event) => {
                       setExpenseDate(event.target.value);
                       clearError("date");
                     }}
-                    aria-invalid={errors.date ? true : undefined}
+                    aria-invalid={Boolean(errors.date)}
                     aria-describedby={describedBy("expense-date", {
                       error: Boolean(errors.date)
                     })}
@@ -1130,103 +1134,114 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
                 Reset {method === "equal" ? "split" : methodLabels[method].toLowerCase()}
               </Button>
             </div>
-            <div className="split-methods" role="tablist" aria-label="Split method">
-              {(Object.keys(methodLabels) as SplitMethod[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={method === key}
-                  className={["split-method", method === key ? "split-method--active" : ""].join(
-                    " "
-                  )}
-                  onClick={() => {
-                    setMethod(key);
-                    clearError("split");
-                  }}
-                >
-                  {methodLabels[key]}
-                </button>
-              ))}
-            </div>
-            <p className="expense-form__hint">{methodHints[method]}</p>
-
-            {method !== "equal" && selectedMembers.length > 0 ? (
-              <div className="split-editor" role="tabpanel">
-                {selectedMembers.map((member) => (
-                  <div className="split-editor__row" key={member.user_id}>
-                    <span className="split-editor__name">
-                      {member.display_name}
-                      {member.user_id === viewer?.id ? " (you)" : ""}
-                    </span>
-                    {method === "exact" ? (
-                      <span className="split-editor__input">
-                        <MoneyInput
-                          aria-label={`Exact share for ${member.display_name}`}
-                          valueMinor={
-                            exactAmounts[member.user_id] === undefined
-                              ? (equalMap.get(member.user_id) ?? null)
-                              : exactAmounts[member.user_id]
-                          }
-                          onValueChange={(value) => {
-                            setExactAmounts((current) => ({
-                              ...current,
-                              [member.user_id]: value
-                            }));
-                            clearError("split");
-                          }}
-                          placeholder="0.00"
-                        />
-                      </span>
-                    ) : method === "percent" ? (
-                      <span className="split-editor__input split-editor__input--suffix">
-                        <Input
-                          aria-label={`Percentage for ${member.display_name}`}
-                          inputMode="decimal"
-                          value={
-                            percentText[member.user_id] ??
-                            ((percentValues.get(member.user_id) ?? 0) / 100).toFixed(2)
-                          }
-                          onChange={(event) => {
-                            setPercentText((current) => ({
-                              ...current,
-                              [member.user_id]: event.target.value
-                            }));
-                            clearError("split");
-                          }}
-                        />
-                        <span className="split-editor__suffix" aria-hidden="true">
-                          %
-                        </span>
-                      </span>
-                    ) : (
-                      <span className="split-editor__input split-editor__input--suffix">
-                        <Input
-                          aria-label={`Shares for ${member.display_name}`}
-                          inputMode="numeric"
-                          value={sharesText[member.user_id] ?? "1"}
-                          onChange={(event) => {
-                            setSharesText((current) => ({
-                              ...current,
-                              [member.user_id]: event.target.value
-                            }));
-                            clearError("split");
-                          }}
-                        />
-                        <span className="split-editor__suffix" aria-hidden="true">
-                          sh
-                        </span>
-                      </span>
-                    )}
-                    <Money
-                      minor={allocationMap.get(member.user_id) ?? 0}
-                      size="sm"
-                      tone={allocationMap.size > 0 ? "default" : "zero"}
-                    />
-                  </div>
+            <Tabs
+              value={method}
+              onValueChange={(value) => {
+                setMethod(value as SplitMethod);
+                clearError("split");
+              }}
+            >
+              <TabsList className="split-methods" aria-label="Split method">
+                {(Object.keys(methodLabels) as SplitMethod[]).map((key) => (
+                  <TabsTrigger
+                    key={key}
+                    value={key}
+                    className={["split-method", method === key ? "split-method--active" : ""]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    {methodLabels[key]}
+                  </TabsTrigger>
                 ))}
-              </div>
-            ) : null}
+              </TabsList>
+              <p className="expense-form__hint">{methodHints[method]}</p>
+
+              {(Object.keys(methodLabels) as SplitMethod[]).map((key) => (
+                <TabsContent
+                  key={key}
+                  value={key}
+                  className="split-editor"
+                  forceMount
+                  hidden={key !== method}
+                  tabIndex={-1}
+                >
+                  {key === method && method !== "equal" && selectedMembers.length > 0
+                    ? selectedMembers.map((member) => (
+                        <div className="split-editor__row" key={member.user_id}>
+                          <span className="split-editor__name">
+                            {member.display_name}
+                            {member.user_id === viewer?.id ? " (you)" : ""}
+                          </span>
+                          {method === "exact" ? (
+                            <span className="split-editor__input">
+                              <MoneyInput
+                                aria-label={`Exact share for ${member.display_name}`}
+                                valueMinor={
+                                  exactAmounts[member.user_id] === undefined
+                                    ? (equalMap.get(member.user_id) ?? null)
+                                    : exactAmounts[member.user_id]
+                                }
+                                onValueChange={(value) => {
+                                  setExactAmounts((current) => ({
+                                    ...current,
+                                    [member.user_id]: value
+                                  }));
+                                  clearError("split");
+                                }}
+                                placeholder="0.00"
+                              />
+                            </span>
+                          ) : method === "percent" ? (
+                            <span className="split-editor__input split-editor__input--suffix">
+                              <Input
+                                aria-label={`Percentage for ${member.display_name}`}
+                                inputMode="decimal"
+                                value={
+                                  percentText[member.user_id] ??
+                                  ((percentValues.get(member.user_id) ?? 0) / 100).toFixed(2)
+                                }
+                                onChange={(event) => {
+                                  setPercentText((current) => ({
+                                    ...current,
+                                    [member.user_id]: event.target.value
+                                  }));
+                                  clearError("split");
+                                }}
+                              />
+                              <span className="split-editor__suffix" aria-hidden="true">
+                                %
+                              </span>
+                            </span>
+                          ) : (
+                            <span className="split-editor__input split-editor__input--suffix">
+                              <Input
+                                aria-label={`Shares for ${member.display_name}`}
+                                inputMode="numeric"
+                                value={sharesText[member.user_id] ?? "1"}
+                                onChange={(event) => {
+                                  setSharesText((current) => ({
+                                    ...current,
+                                    [member.user_id]: event.target.value
+                                  }));
+                                  clearError("split");
+                                }}
+                              />
+                              <span className="split-editor__suffix" aria-hidden="true">
+                                sh
+                              </span>
+                            </span>
+                          )}
+                          <Money
+                            minor={allocationMap.get(member.user_id) ?? 0}
+                            size="sm"
+                            tone={allocationMap.size > 0 ? "default" : "zero"}
+                          />
+                        </div>
+                      ))
+                    : null}
+                </TabsContent>
+              ))}
+            </Tabs>
 
             {errors.split ? (
               <p className="field__error" role="alert">

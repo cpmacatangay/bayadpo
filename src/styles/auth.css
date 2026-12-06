@@ -28,7 +28,7 @@
 }
 
 .wordmark__text {
-  font-size: 17px;
+  font-size: var(--text-wordmark);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;

@@ -104,8 +104,10 @@ export function SettingsPage() {
                 <Input
                   id="settings-name"
                   name="display_name"
+                  required
                   maxLength={50}
                   value={draftName}
+                  aria-invalid={Boolean(nameError)}
                   aria-describedby={describedBy("settings-name", {
                     hint: true,
                     error: Boolean(nameError)

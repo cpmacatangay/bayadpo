@@ -114,7 +114,7 @@ await shot("home-1440-viewport", false);
 const homeMetrics = await measure("home-1440");
 
 // Open the settle dialog to prove the button has a real state.
-await page.getByRole("button", { name: "Record payment" }).click();
+await page.getByRole("button", { name: "Record payment", exact: true }).click();
 await page.getByRole("dialog").waitFor();
 await page.waitForTimeout(260);
 await shot("home-dialog-1440", false);
@@ -153,7 +153,7 @@ await page.locator(".list-row__link").first().click();
 await page.getByRole("heading", { name: "Shared groups" }).waitFor();
 await page.waitForTimeout(400);
 await shot("friend-1440", true);
-await page.getByRole("button", { name: "Record payment" }).click();
+await page.getByRole("button", { name: "Record payment", exact: true }).click();
 await page.getByRole("dialog").waitFor();
 await page.waitForTimeout(240);
 await shot("friend-settle-1440", false);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { errorMessage } from "../../lib/errors";
@@ -21,6 +21,7 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
   const { toast } = useToast();
   const [confirmation, setConfirmation] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const confirmationRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -42,7 +43,10 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
       await signOut();
       navigate("/login", { replace: true });
     },
-    onError: (mutationError) => setError(errorMessage(mutationError))
+    onError: (mutationError) => {
+      setError(errorMessage(mutationError));
+      requestAnimationFrame(() => confirmationRef.current?.focus());
+    }
   });
 
   const canClose = status.data?.can_close === true;
@@ -107,13 +111,17 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
 
             {canClose ? (
               <>
-                <p className="page-note">
+                <p className="page-note" id="close-confirmation-hint">
                   You have no open balances and no shared group depends on you as owner. Type CLOSE
                   to confirm.
                 </p>
                 <Field label="Confirmation" htmlFor="close-confirmation">
                   <Input
+                    ref={confirmationRef}
                     id="close-confirmation"
+                    name="confirmation"
+                    required
+                    enterKeyHint="done"
                     value={confirmation}
                     placeholder="CLOSE"
                     autoComplete="off"
@@ -121,6 +129,8 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
                       setConfirmation(event.target.value);
                       setError(null);
                     }}
+                    aria-invalid={Boolean(error)}
+                    aria-describedby="close-confirmation-hint"
                   />
                 </Field>
               </>
