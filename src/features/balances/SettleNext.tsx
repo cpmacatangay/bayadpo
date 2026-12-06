@@ -50,11 +50,6 @@ export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextP
       }
       className="settle-card"
       bodyClassName="settle-card__body"
-      footer={
-        openFriends.length > 0 ? (
-          <span className="settle-card__note">BayadPo never moves money.</span>
-        ) : null
-      }
     >
       {openFriends.length === 0 ? (
         <div className="settle-empty">

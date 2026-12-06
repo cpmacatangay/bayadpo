@@ -68,11 +68,6 @@ export function CreateGroupPage() {
       <PageHeader
         title="Create a group"
         subtitle="A shared tab for a trip, a home, or the people you split with."
-        actions={
-          <Button variant="quiet" asChild>
-            <Link to="/friends">Cancel</Link>
-          </Button>
-        }
       />
 
       <form className="card group-create" onSubmit={handleSubmit} noValidate>

@@ -118,6 +118,7 @@ test("group detail links to the expense record and its comments", async ({ page 
   await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Members" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Payment history" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Add expense" })).toHaveCount(1);
 
   await expect(page.locator(".expense-row__link").filter({ hasText: "Dinner" })).toBeVisible();
   await page.locator(".expense-row__link").filter({ hasText: "Dinner" }).click();
@@ -257,7 +258,7 @@ test("a full group journey creates, settles, comments, and cleans up", async ({
   await expect(cyPage.getByRole("heading", { name: groupName, exact: true })).toBeVisible();
   await cyContext.close();
 
-  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Group settings" }).click();
   const settings = page.getByRole("dialog");
   await settings.getByRole("button", { name: "Archive group" }).click();
   const archive = page.getByRole("dialog").filter({ hasText: "The group leaves Home" });
@@ -351,6 +352,28 @@ test("mobile uses 16px fields and group section tabs", async ({ browser }) => {
   });
   expect(actionWidths.length).toBeGreaterThan(0);
   expect(actionWidths.every(Boolean)).toBe(true);
+
+  const headerCenters = await page.evaluate(() => {
+    const center = (selector: string) => {
+      const rect = document.querySelector(selector)?.getBoundingClientRect();
+      return rect ? (rect.top + rect.bottom) / 2 : null;
+    };
+    return {
+      brand: center(".page-header__brand"),
+      actions: center(".page-header__actions")
+    };
+  });
+  expect(headerCenters.brand).not.toBeNull();
+  expect(headerCenters.actions).not.toBeNull();
+  expect(Math.abs((headerCenters.brand ?? 0) - (headerCenters.actions ?? 0))).toBeLessThanOrEqual(
+    1
+  );
+  expect(
+    await page
+      .locator(".settle-card .split-line--lead")
+      .evaluate((node) => getComputedStyle(node).borderTopWidth)
+  ).toBe("0px");
+  await expect(page.getByText("BayadPo never moves money.")).toHaveCount(0);
 
   await page.locator(".page-header__subtitle").tap();
   await expect(page.locator("main")).toHaveCSS("outline-style", "none");

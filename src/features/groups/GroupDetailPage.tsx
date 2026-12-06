@@ -304,7 +304,7 @@ export function GroupDetailPage() {
                 {isOwner ? (
                   <Button variant="quiet" size="sm" onClick={() => setSettingsOpen(true)}>
                     <Icon name="settings" size={16} />
-                    Settings
+                    Group settings
                   </Button>
                 ) : null}
               </div>
@@ -483,15 +483,6 @@ export function GroupDetailPage() {
             title="Expenses"
             meta={data.expenses.length === 0 ? "None yet" : `${data.expenses.length} recent`}
             bodyClassName="card__body--flush"
-            footer={
-              <>
-                <span className="card__footer-copy">Every shared cost in this group.</span>
-                <Link className="card__link" to={`/add?groupId=${group.id}`}>
-                  Add expense
-                  <Icon name="chevron-right" size={15} />
-                </Link>
-              </>
-            }
           >
             {data.expenses.length === 0 ? (
               <p className="history-empty">No expenses yet. Add the first one.</p>

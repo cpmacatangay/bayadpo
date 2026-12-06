@@ -371,17 +371,18 @@ avatars, and 7px toast close controls.
 - **Desktop:** 240px white sidebar; product wordmark at the top; 44px rows with 19px outline icons and
   14px labels; active row is a quiet `#f7f9fa` pill with ink text; Settings sits at the foot.
 - **Phone:** 56px four-tab bottom bar with icon and 11px label; active state is cobalt, not a filled
-  pill. The page header keeps the wordmark and account menu on one line above the title. Settings is
-  a primary destination in the sidebar and bottom bar; the account menu contains Sign out only.
+  pill. The page header keeps the wordmark and account menu on one line above the title, vertically
+  centred as one row. Settings is a primary destination in the sidebar and bottom bar; the account
+  menu contains Sign out only.
 - **Focus:** every destination has a visible 3px cobalt ring; the skip link is first in reading order.
 
 ### Signature: Split Line
 
 The **SplitLine** is the product's one custom component. A debtor and creditor sit on opposite sides
-of a single amount, with the direction written in words ("owes you" / "to pay"). The lead row is
-marked by a 2px ink top rule and a 26px tabular amount on the white panel; secondary rows use the
-same geometry. The avatars carry the pale person identity; the row itself stays white. Direction is
-never carried by colour alone.
+of a single amount, with the direction written in words ("owes you" / "to pay"). The lead row uses
+a 26px tabular amount on the white panel; the 2px ink top rule is reserved for group debt rows, not
+the home Settle next card. Secondary rows use the same geometry. The avatars carry the pale person
+identity; the row itself stays white. Direction is never carried by colour alone.
 
 ### Expense composer
 
