@@ -427,5 +427,12 @@ test("mobile uses 16px fields and group section tabs", async ({ browser }) => {
     )
   ).toBe(0);
 
+  await page.goto("/settings", { waitUntil: "networkidle" });
+  const settingsBrandCenter = await page.locator(".page-header__brand").evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    return (rect.top + rect.bottom) / 2;
+  });
+  expect(settingsBrandCenter).toBe(headerCenters.brand);
+
   await context.close();
 });
