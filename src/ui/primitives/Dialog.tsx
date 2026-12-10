@@ -1,6 +1,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
+import { useDialogFocusReturn } from "./useDialogFocusReturn";
 
 type DialogContentProps = {
   title: string;
@@ -21,10 +22,15 @@ export function DialogContent({
   footer,
   className
 }: DialogContentProps) {
+  const focusReturn = useDialogFocusReturn();
+
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="overlay" />
-      <DialogPrimitive.Content className={["dialog", className ?? ""].filter(Boolean).join(" ")}>
+      <DialogPrimitive.Content
+        {...focusReturn}
+        className={["dialog", className ?? ""].filter(Boolean).join(" ")}
+      >
         <div className="dialog__header">
           <div>
             <DialogPrimitive.Title className="dialog__title">{title}</DialogPrimitive.Title>

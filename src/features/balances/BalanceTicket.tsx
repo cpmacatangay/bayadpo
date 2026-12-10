@@ -32,7 +32,14 @@ export function BalanceTicket({
     .sort((a, b) => a.net_minor - b.net_minor || a.display_name.localeCompare(b.display_name))
     .map((friend) => friend.display_name);
 
-  const heading = net > 0 ? "You're owed" : net < 0 ? "You owe" : "All square";
+  const mixed = owed > 0 && owing > 0;
+  const heading = mixed
+    ? "Net balance"
+    : net > 0
+      ? "You're owed"
+      : net < 0
+        ? "You owe"
+        : "All square";
   const creditSentence = creditors.length
     ? `${formatNameList(creditors)} ${creditors.length === 1 ? "owes" : "owe"} you`
     : "";

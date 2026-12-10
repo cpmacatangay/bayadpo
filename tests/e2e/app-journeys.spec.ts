@@ -86,6 +86,7 @@ test("the settle sheet lists the friend and the shared group balance", async ({ 
   await dialog.locator(".settle-context").filter({ hasText: "Baguio Trip" }).click();
   await expect(dialog.getByText("Outstanding:")).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Record payment", exact: true })).toBeFocused();
 });
 
 test("friend detail brings together groups, expenses, and payments", async ({ page }) => {

@@ -44,7 +44,7 @@ export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextP
       meta={openFriends.length === 0 ? "All square" : `${openFriends.length} open`}
       action={
         <Link className="card__link" to="/friends">
-          Friends
+          Open friends
           <Icon name="chevron-right" size={15} />
         </Link>
       }
