@@ -1,5 +1,6 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import type { ReactNode } from "react";
+import { useDialogFocusReturn } from "./useDialogFocusReturn";
 import { Icon } from "./Icon";
 
 type SheetProps = {
@@ -21,11 +22,14 @@ export function Sheet({
   footer,
   side = "bottom"
 }: SheetProps) {
+  const focusReturn = useDialogFocusReturn();
+
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="overlay" />
         <DialogPrimitive.Content
+          {...focusReturn}
           className={["sheet", side === "right" ? "sheet--right" : "sheet--bottom"].join(" ")}
         >
           <div className="dialog__header">

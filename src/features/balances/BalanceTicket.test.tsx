@@ -47,4 +47,33 @@ describe("BalanceTicket", () => {
     expect(screen.getByText("All balances")).toBeTruthy();
     expect(screen.queryByText("Across 2 groups")).toBeNull();
   });
+
+  test("labels a two-way balance as a net instead of a direction", () => {
+    render(
+      <BalanceTicket
+        totals={{ currency_code: "PHP", owed_minor: 75200, owing_minor: 116950, net_minor: -41750 }}
+        friends={[
+          {
+            user_id: "friend-1",
+            display_name: "Hannah Mae Talisaysay",
+            net_minor: -116950,
+            shared_group_count: 1,
+            is_friend: true
+          },
+          {
+            user_id: "friend-2",
+            display_name: "Christine Jane Pelo",
+            net_minor: 75200,
+            shared_group_count: 1,
+            is_friend: true
+          }
+        ]}
+        groupCount={2}
+        onAddExpense={() => undefined}
+      />
+    );
+
+    expect(screen.getByText("Net balance")).toBeTruthy();
+    expect(screen.getByText("All balances")).toBeTruthy();
+  });
 });

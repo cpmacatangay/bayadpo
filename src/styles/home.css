@@ -127,10 +127,12 @@
   color: var(--color-ink-soft);
   font-size: var(--text-md);
   line-height: 1.5;
+  text-wrap: balance;
 }
 
 .balance-card__breakdown {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--space-8);
   margin-top: var(--space-4);
@@ -700,6 +702,10 @@
   .balance-card__who {
     display: none;
   }
+
+  .balance-card__stat {
+    flex: 1;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -788,11 +794,15 @@
   }
 
   .split-line__name {
-    max-width: 52px;
+    max-width: clamp(64px, 18vw, 74px);
   }
 
   .split-line--lead {
     padding: var(--space-4);
+  }
+
+  .settle-card .split-line--lead {
+    padding-inline: 0;
   }
 
   .split-line--lead .money {
