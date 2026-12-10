@@ -89,6 +89,51 @@ test("the settle sheet lists the friend and the shared group balance", async ({ 
   await expect(page.getByRole("button", { name: "Record payment", exact: true })).toBeFocused();
 });
 
+test("duplicate toasts collapse and a toast can be dismissed", async ({ page }) => {
+  await signIn(page);
+  const refresh = page.getByRole("button", { name: "Refresh balances" });
+  await expect(refresh).toBeVisible();
+
+  await refresh.click();
+  const toast = page.locator(".toast").filter({ hasText: "Balances refreshed." });
+  await expect(toast).toHaveCount(1);
+  await expect(refresh).toBeEnabled();
+
+  await refresh.click();
+  await expect(toast).toHaveCount(1);
+
+  await page.getByRole("button", { name: /Dismiss: Balances refreshed/ }).click();
+  await expect(toast).toHaveCount(0);
+});
+
+test("the first touch toast teaches swipe and keeps a keyboard close", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true
+  });
+  const page = await context.newPage();
+  await signIn(page);
+  await page.evaluate(() => localStorage.removeItem("bayadpo.toastSwipeHint"));
+
+  const refresh = page.getByRole("button", { name: "Refresh balances" });
+  await refresh.click();
+  await expect(page.getByText("Swipe right to dismiss.")).toBeVisible();
+  await expect(page.locator(".toast__close")).toHaveCSS("opacity", "0");
+
+  await page.keyboard.press("F8");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".toast__close")).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".toast")).toHaveCount(0);
+
+  await refresh.click();
+  await expect(page.locator(".toast")).toHaveCount(1);
+  await expect(page.getByText("Swipe right to dismiss.")).toHaveCount(0);
+  await context.close();
+});
+
 test("friend detail brings together groups, expenses, and payments", async ({ page }) => {
   await signIn(page, "/friends");
   await expect(page.getByRole("heading", { name: "How balances work" })).toBeVisible();
