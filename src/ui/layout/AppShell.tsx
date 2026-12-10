@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 import { OfflineBanner } from "../primitives/Feedback";
 import { useOnlineStatus } from "../useOnlineStatus";
 import { BottomNav } from "./BottomNav";
@@ -10,6 +10,7 @@ export function AppShell() {
 
   return (
     <div className="app-shell">
+      <ScrollRestoration />
       <SkipLink />
       <Sidebar />
       <div className="app-shell__body">

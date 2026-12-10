@@ -249,7 +249,7 @@ surface must still pass 320px and 200% text.
 
 - **Auth title** (600, 36px desktop / 28px phone, 1.05): the one brand statement on the auth entry.
   It uses the Title role, not a separate display size.
-- **Display** (600, 46px desktop / 38px phone, 1.0): the viewer's net balance; the only figure this large.
+- **Display** (600, 46px desktop / 38px phone, 1.0): the viewer's gross balance in the direction of the net — the only figure this large. The ticket pairs it with the opposite direction and names the people on each side.
 - **Title** (600, 28px desktop / 24px phone, 1.1): the page h1.
 - **Section** (600, 18px, 1.2): card headings and empty-state titles.
 - **Body** (400, 15px, 1.5): running copy and list names; 45–70 characters per line.
@@ -293,10 +293,11 @@ composition, and `src/styles/mobile.css` holds phone-only behavior. Every new su
 - **Rhythm:** one 24px gap between cards, 24px panel padding, 8px tight grouping, 16px default,
   32px sections. No card is nested inside another card.
 - **Home composition:** a two-column hero (balance ticket + settle next) over a lower row of groups
-  and friends on the left and recent activity on the right. The primary **Record payment** sits in
-  the balance ticket beside **Add expense** so the next payment is reachable on a phone. At 1100px
-  the hero and lower row become one column. The home shows the latest four events; the Activity page
-  carries the full latest feed.
+  and friends on the left and recent activity on the right. The balance ticket leads with the gross
+  figure in the net direction, then names both directions.
+  The primary **Record payment** sits in the balance ticket beside **Add expense** so the next payment
+  is reachable on a phone. At 1100px the hero and lower row become one column. The home shows the
+  latest four events; the Activity page carries the full latest feed.
 - **Secondary lists:** Friends and Activity use the standard 1120 canvas. Friends pairs the three-column
   table with a **Your circle** summary and a **How balances work** rail on wide screens, collapsing to
   one column below 1100px. Activity is a wide feed with context and time columns, collapsing to the
@@ -379,10 +380,11 @@ avatars, and 7px toast close controls.
 ### Signature: Split Line
 
 The **SplitLine** is the product's one custom component. A debtor and creditor sit on opposite sides
-of a single amount, with the direction written in words ("owes you" / "to pay"). The lead row uses
-a 26px tabular amount on the white panel; the 2px ink top rule is reserved for group debt rows, not
-the home Settle next card. Secondary rows use the same geometry. The avatars carry the pale person
-identity; the row itself stays white. Direction is never carried by colour alone.
+of a single amount, with the direction written in words ("owes you" / "to pay"). Every row uses the
+same geometry and 15px tabular amount; the first row is not enlarged, and the home and group sections
+read as one consistent list. Group debt rows separate with the 1px soft line, never a 2px ink rule.
+The avatars carry the pale person identity; the row itself stays white. Direction is never carried by
+colour alone.
 
 ### Expense composer
 
@@ -413,9 +415,9 @@ context, date, note, and an **Undo** action for either party.
 - **Expense detail:** total, paid/owed/net rows, repayments, history, comments, and edit/delete.
 - **Friend detail:** total, direct, and per-group balances, shared expenses, payment history, activity,
   and a guarded remove action.
-- **Group detail:** balance hero with the **Record payment** action, simplified/original switch,
-  pairwise settle actions in both views, members, expenses, payment history, activity, invite, and
-  owner settings.
+- **Group detail:** gross balance hero with **Choose a payment**, a simplified/original switch,
+  a suggested-plan framing for the netted transfers, pairwise settle actions in both views, members,
+  expenses, payment history, activity, invite, and owner settings.
 
 All detail pages use the white-card system, 24px rhythm, and the same pale person tiles. Lists are
 linked rows, not cards inside cards.

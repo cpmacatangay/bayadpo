@@ -192,8 +192,27 @@ export function GroupDetailPage() {
     setSettleOpen(true);
   }
 
-  const myNet = data.my_net_minor;
+  const myOwing = settleableDebts
+    .filter((debt) => debt.from_user_id === viewer.id)
+    .reduce((sum, debt) => sum + debt.amount_minor, 0);
+  const myOwed = settleableDebts
+    .filter((debt) => debt.to_user_id === viewer.id)
+    .reduce((sum, debt) => sum + debt.amount_minor, 0);
+  const myNet = myOwed - myOwing;
   const netHeading = myNet > 0 ? "You're owed" : myNet < 0 ? "You owe" : "All square";
+  const primaryMinor = myNet < 0 ? myOwing : myNet > 0 ? myOwed : 0;
+  const counter =
+    myNet < 0 && myOwed > 0 ? (
+      <>
+        You're also owed <Money minor={myOwed} size="sm" tone="positive" />
+      </>
+    ) : myNet > 0 && myOwing > 0 ? (
+      <>
+        You also owe <Money minor={myOwing} size="sm" />
+      </>
+    ) : myNet === 0 && (myOwing > 0 || myOwed > 0) ? (
+      "The amounts you owe and you're owed even out."
+    ) : null;
 
   return (
     <>
@@ -256,12 +275,15 @@ export function GroupDetailPage() {
                   {netHeading}
                 </p>
                 <Money
-                  minor={Math.abs(myNet)}
+                  className="group-hero__amount"
+                  minor={primaryMinor}
                   size="lg"
                   tone={myNet > 0 ? "positive" : myNet < 0 ? "default" : "zero"}
                 />
+                {counter ? <p className="group-hero__counter">{counter}</p> : null}
                 <p className="group-hero__meta">
-                  {group.member_count} active · {showSimplified ? "Simplified" : "Original"} debts
+                  {group.member_count} active ·{" "}
+                  {showSimplified ? "Suggested plan" : "Original debts"}
                 </p>
               </div>
             </div>
@@ -297,7 +319,7 @@ export function GroupDetailPage() {
               ) : null}
               {settleableDebts.length > 0 ? (
                 <Button variant="secondary" onClick={() => openSettleChooser()}>
-                  Record payment
+                  Choose a payment
                 </Button>
               ) : null}
               <div className="group-hero__buttons">
@@ -320,14 +342,14 @@ export function GroupDetailPage() {
               {debts.length === 0
                 ? null
                 : showSimplified
-                  ? "Simplified view nets everyone into the fewest transfers. Each Record button names the actual pair balance."
+                  ? "Suggested plan: fewest transfers. Each row is the net; the Record button on your row names the actual pair balance."
                   : "Original view shows every pairwise balance. Record payments from here."}
             </p>
             {debts.length === 0 ? (
               <p className="history-empty">Every balance in this group is settled.</p>
             ) : (
               <div className="debt-list">
-                {debts.map((debt, index) => {
+                {debts.map((debt) => {
                   const involved = debt.from_user_id === viewer.id || debt.to_user_id === viewer.id;
                   const otherId =
                     debt.from_user_id === viewer.id ? debt.to_user_id : debt.from_user_id;
@@ -351,13 +373,18 @@ export function GroupDetailPage() {
                         creditor={personFor(debt.to_user_id)}
                         amountMinor={debt.amount_minor}
                         label={
-                          debt.from_user_id === viewer.id
-                            ? "you pay"
-                            : debt.to_user_id === viewer.id
-                              ? "pays you"
-                              : "pays"
+                          showSimplified
+                            ? debt.from_user_id === viewer.id
+                              ? "net you pay"
+                              : debt.to_user_id === viewer.id
+                                ? "net pays you"
+                                : "net pays"
+                            : debt.from_user_id === viewer.id
+                              ? "you pay"
+                              : debt.to_user_id === viewer.id
+                                ? "pays you"
+                                : "pays"
                         }
-                        lead={index === 0}
                       />
                       {canSettle ? (
                         <div className="debt-row__action">
@@ -434,9 +461,9 @@ export function GroupDetailPage() {
                       <span className="list-row__meta">
                         {member.active
                           ? member.net_minor > 0
-                            ? "is owed in this group"
+                            ? "is owed in this group (net)"
                             : member.net_minor < 0
-                              ? "owes in this group"
+                              ? "owes in this group (net)"
                               : "settled"
                           : "left the group"}
                       </span>

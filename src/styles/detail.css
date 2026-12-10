@@ -217,9 +217,16 @@
   font-weight: 600;
 }
 
-.group-hero__identity .money {
+.group-hero__amount {
   display: block;
   margin-top: var(--space-1);
+}
+
+.group-hero__counter {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
 }
 
 .group-hero__meta {

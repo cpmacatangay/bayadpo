@@ -142,7 +142,7 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   // neutral in the Original view.
   await page.getByRole("button", { name: "Original" }).click();
   await expect(page.getByRole("heading", { name: "Original debts" })).toBeVisible();
-  await page.getByRole("button", { name: "Record payment", exact: true }).click();
+  await page.getByRole("button", { name: "Choose a payment", exact: true }).click();
   let dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Record a payment" })).toBeVisible();
   await expect(dialog.getByText(/Choose the actual pairwise balance/)).toBeVisible();
@@ -171,7 +171,7 @@ test("settling in a group asks for the actual pairwise balance", async ({ page }
   await expect(page.getByRole("heading", { name: "Who pays whom" })).toBeVisible();
   const row = page
     .locator(".debt-row")
-    .filter({ hasText: /you pay|pays you/ })
+    .filter({ hasText: /net you pay|net pays you/ })
     .first();
   await row.getByRole("button", { name: /^Record ₱/ }).click();
   dialog = page.getByRole("dialog");
@@ -219,7 +219,7 @@ test("a full group journey creates, settles, comments, and cleans up", async ({
   await expect(page.locator(".group-hero__label")).toHaveText("You're owed");
   await expect(page.locator(".debt-row").filter({ hasText: "Ben" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Record payment", exact: true }).click();
+  await page.getByRole("button", { name: "Choose a payment", exact: true }).click();
   const settle = page.getByRole("dialog");
   await expect(settle.getByText("Which balance?")).toBeVisible();
   await settle.locator(".settle-context").first().click();
@@ -314,6 +314,18 @@ test("settings updates the display name and explains closure gates", async ({ pa
   await page.keyboard.press("Escape");
 });
 
+test("a tab change starts at the top", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signIn(page);
+  await page.getByRole("heading", { name: /You're owed|You owe|All square/ }).waitFor();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+  await page.getByRole("link", { name: "Activity" }).last().click();
+  await expect(page.getByRole("heading", { name: "Activity" })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("every signed-in route reflows at 200% text", async ({ page }) => {
   await signIn(page);
   const groupHref = await page
@@ -369,11 +381,17 @@ test("mobile uses 16px fields and group section tabs", async ({ browser }) => {
   expect(Math.abs((headerCenters.brand ?? 0) - (headerCenters.actions ?? 0))).toBeLessThanOrEqual(
     1
   );
-  expect(
-    await page
-      .locator(".settle-card .split-line--lead")
-      .evaluate((node) => getComputedStyle(node).borderTopWidth)
-  ).toBe("0px");
+  const settleRows = await page.locator(".settle-card .split-line").evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      height: Math.round(node.getBoundingClientRect().height),
+      fontSize: getComputedStyle(node.querySelector(".money")).fontSize,
+      borderTop: getComputedStyle(node).borderTopWidth
+    }))
+  );
+  expect(settleRows.length).toBeGreaterThan(1);
+  expect(new Set(settleRows.map((row) => row.height)).size).toBe(1);
+  expect(new Set(settleRows.map((row) => row.fontSize)).size).toBe(1);
+  expect(settleRows.every((row) => row.borderTop === "0px")).toBe(true);
   await expect(page.getByText("BayadPo never moves money.")).toHaveCount(0);
 
   await page.locator(".page-header__subtitle").tap();

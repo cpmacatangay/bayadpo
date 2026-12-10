@@ -37,13 +37,13 @@ related_targets: ["route:/login","route:/signup"]
 
 ## Direction contract
 
-**THESIS**: The home is a settlement desk, not an analytics dashboard. The viewer's net position and the single next payment lead; the KPI strip, chart, and greeting-first dashboard are refused.
+**THESIS**: The home is a settlement desk, not an analytics dashboard. The viewer's gross position in the net direction and the single next payment lead; the KPI strip, chart, and greeting-first dashboard are refused.
 
 **OWN-WORLD**: Ground `#f3f5f7`; white cards at a 20px radius with no shadow at rest; Manrope 400/500/600; pale person and group tiles whose ink is the dark of the same hue; near-black primary actions; cobalt only where data or selection needs it; a 240px labelled sidebar with the BayadPo wordmark and Settings at the foot; a four-tab bottom bar and a mobile wordmark on the phone.
 
-**STORY**: Ada opens BayadPo and immediately reads “You're owed ₱1,634.01”, sees Ben and Cy on the settle-next lines, recognises Baguio Trip, and knows the last four things that happened. The settle card carries the next payment action; Add expense is the one primary action. If she owes instead, the same ticket says “You owe” and names the person to pay.
+**STORY**: Ada opens BayadPo and immediately reads “You're owed ₱1,634.01”, then sees the two-way breakdown name Ben and Cy. She recognises Baguio Trip and knows the last four things that happened. The settle card carries the next payment action; Add expense is the one primary action. If she owes instead, the same ticket says “You owe” and names the person to pay.
 
-**FIRST VIEWPORT**: A 240px labelled sidebar and a 1120px canvas. One `h1` (“Your tab”) with a one-line greeting. A two-column hero: the balance ticket holding the 46px net figure, collect/pay breakdown, and the Add expense action; beside it the settle-next card with the top person lines and Record payment at its foot. Below: groups, friends, four recent events. At 1440×900 the hero and all four block headers are visible.
+**FIRST VIEWPORT**: A 240px labelled sidebar and a 1120px canvas. One `h1` (“Your tab”) with a one-line greeting. A two-column hero: the balance ticket holding the 46px gross figure in the net direction, the two-way breakdown with names, and the Add expense action; beside it the settle-next card with the top person lines and Record payment at its foot. Below: groups, friends, four recent events. At 1440×900 the hero and all four block headers are visible.
 
 **FORM**: Pastel consumer app sheet from the design-taste library, user-pinned; its dealt overview chart is replaced by the balance ticket + settle-next composition because this product's question is a payment, not a time series. The dealt icon rail is redrawn as a labelled sidebar so the product names itself and destinations stay legible. Position: the only direction considered after the user rejected the achromatic ledger.
 

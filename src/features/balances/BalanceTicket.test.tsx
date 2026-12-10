@@ -22,7 +22,8 @@ describe("BalanceTicket", () => {
     );
 
     expect(screen.getByText("Direct balances")).toBeTruthy();
-    expect(screen.getByText("To collect")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "You're owed" })).toBeTruthy();
+    expect(screen.getAllByText("You owe").length).toBeGreaterThan(0);
     expect(screen.queryByText("No groups yet")).toBeNull();
   });
 
@@ -48,7 +49,7 @@ describe("BalanceTicket", () => {
     expect(screen.queryByText("Across 2 groups")).toBeNull();
   });
 
-  test("labels a two-way balance as a net instead of a direction", () => {
+  test("shows both directions for a two-way balance and keeps the gross amount primary", () => {
     render(
       <BalanceTicket
         totals={{ currency_code: "PHP", owed_minor: 75200, owing_minor: 116950, net_minor: -41750 }}
@@ -73,7 +74,10 @@ describe("BalanceTicket", () => {
       />
     );
 
-    expect(screen.getByText("Net balance")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "You owe" })).toBeTruthy();
+    expect(screen.queryByText("Net after offsets")).toBeNull();
+    expect(screen.getAllByText(/Hannah Mae Talisaysay/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Christine Jane Pelo/).length).toBeGreaterThan(0);
     expect(screen.getByText("All balances")).toBeTruthy();
   });
 });
