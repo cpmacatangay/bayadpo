@@ -15,6 +15,8 @@
   --color-control-border: #8a9299;
   --color-secondary-border: #8a9299;
   --color-on-ink: #ffffff;
+  --color-on-ink-muted: #c9ced4;
+  --color-on-ink-hover: rgb(255 255 255 / 0.08);
 
   /* One data hue, plus quiet status colours */
   --color-accent: #1d5fd6;
