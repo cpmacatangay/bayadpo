@@ -64,7 +64,6 @@ export function SettleNext({ profile, friends, palettes, onSettle }: SettleNextP
               creditor={lead.net_minor < 0 ? personFor(lead) : viewer}
               amountMinor={Math.abs(lead.net_minor)}
               label={lead.net_minor < 0 ? "to pay" : "owes you"}
-              lead
               onSelect={() => onSettle(lead.user_id)}
               selectLabel={`Record payment with ${lead.display_name} for ${formatMoney(
                 Math.abs(lead.net_minor)

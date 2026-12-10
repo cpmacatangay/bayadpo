@@ -92,7 +92,7 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
           <>
             <div className="closure-status">
               <div>
-                <span className="closure-status__label">Net balance</span>
+                <span className="closure-status__label">Net</span>
                 <Money
                   minor={status.data.net_minor}
                   size="sm"
@@ -100,11 +100,11 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
                 />
               </div>
               <div>
-                <span className="closure-status__label">To collect</span>
+                <span className="closure-status__label">You're owed</span>
                 <Money minor={status.data.owed_minor} size="sm" />
               </div>
               <div>
-                <span className="closure-status__label">To pay</span>
+                <span className="closure-status__label">You owe</span>
                 <Money minor={status.data.owing_minor} size="sm" />
               </div>
             </div>
