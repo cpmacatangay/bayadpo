@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { errorMessage } from "../../lib/errors";
@@ -17,6 +18,7 @@ import { useToast } from "../../ui/primitives/toastContext";
 import { ActivityItem } from "../activity/ActivityItem";
 import { SplitLine } from "../balances/SplitLine";
 import { useDashboard } from "../dashboard/useDashboard";
+import { deleteExpenses } from "../expenses/api";
 import { ExpenseRow } from "../expenses/ExpenseRow";
 import { SettlementHistory } from "../settlements/SettlementHistory";
 import { SettleSheet, type SimplifiedHint } from "../settlements/SettleSheet";
@@ -48,6 +50,9 @@ export function GroupDetailPage() {
   const [inviteOpen, setInviteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [removeTarget, setRemoveTarget] = useState<GroupMember | null>(null);
+  const [selectingExpenses, setSelectingExpenses] = useState(false);
+  const [selectedExpenseIds, setSelectedExpenseIds] = useState<Set<string>>(new Set());
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   useDocumentTitle(data ? `${data.group.name} · BayadPo` : "Group · BayadPo");
 
   const dataGroupId = data?.group.id;
@@ -60,6 +65,9 @@ export function GroupDetailPage() {
 
   useEffect(() => {
     setMobileSection("balances");
+    setSelectingExpenses(false);
+    setSelectedExpenseIds(new Set());
+    setBulkDeleteOpen(false);
   }, [groupId]);
 
   const removeMutation = useMutation({
@@ -76,6 +84,24 @@ export function GroupDetailPage() {
       setRemoveTarget(null);
       toast(errorMessage(mutationError));
     }
+  });
+
+  const bulkDeleteMutation = useMutation({
+    mutationFn: (expenseIds: string[]) => deleteExpenses(expenseIds),
+    onSuccess: async (count) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["dashboard"] }),
+        queryClient.invalidateQueries({ queryKey: ["group", groupId] }),
+        queryClient.invalidateQueries({ queryKey: ["friend"] }),
+        queryClient.invalidateQueries({ queryKey: ["activity"] }),
+        queryClient.invalidateQueries({ queryKey: ["expenses"] })
+      ]);
+      setBulkDeleteOpen(false);
+      setSelectingExpenses(false);
+      setSelectedExpenseIds(new Set());
+      toast(`${count} ${count === 1 ? "expense" : "expenses"} deleted. Balances recalculated.`);
+    },
+    onError: (mutationError) => toast(errorMessage(mutationError))
   });
 
   if (isPending || !dashboard) {
@@ -191,6 +217,29 @@ export function GroupDetailPage() {
     setSettleHint(hint);
     setSettleOpen(true);
   }
+
+  function startExpenseSelection(expenseId?: string) {
+    setSelectingExpenses(true);
+    setSelectedExpenseIds(expenseId ? new Set([expenseId]) : new Set());
+  }
+
+  function cancelExpenseSelection() {
+    setSelectingExpenses(false);
+    setSelectedExpenseIds(new Set());
+    setBulkDeleteOpen(false);
+  }
+
+  function toggleExpenseSelection(expenseId: string) {
+    setSelectedExpenseIds((current) => {
+      const next = new Set(current);
+      if (next.has(expenseId)) next.delete(expenseId);
+      else next.add(expenseId);
+      return next;
+    });
+  }
+
+  const selectedCount = selectedExpenseIds.size;
+  const selectedExpenseLabel = `${selectedCount} ${selectedCount === 1 ? "expense" : "expenses"}`;
 
   const myOwing = settleableDebts
     .filter((debt) => debt.from_user_id === viewer.id)
@@ -506,15 +555,45 @@ export function GroupDetailPage() {
         <div className="group-mobile-panel" data-active={mobileSection === "expenses"}>
           <SectionCard
             title="Expenses"
-            meta={data.expenses.length === 0 ? "None yet" : `${data.expenses.length} recent`}
+            meta={
+              data.expenses.length === 0
+                ? "None yet"
+                : selectingExpenses
+                  ? `${selectedExpenseIds.size} selected`
+                  : `${data.expenses.length} recent`
+            }
+            action={
+              data.expenses.length > 0 && !selectingExpenses ? (
+                <Button variant="quiet" size="sm" onClick={() => startExpenseSelection()}>
+                  Select
+                </Button>
+              ) : null
+            }
             bodyClassName="card__body--flush"
           >
             {data.expenses.length === 0 ? (
               <p className="history-empty">No expenses yet. Add the first one.</p>
             ) : (
-              <ul className="list expense-list" aria-label="Group expenses">
+              <ul
+                className={[
+                  "list",
+                  "expense-list",
+                  selectingExpenses ? "expense-list--selecting" : ""
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                aria-label="Group expenses"
+              >
                 {data.expenses.map((expense) => (
-                  <ExpenseRow key={expense.id} expense={expense} viewerId={viewer.id} />
+                  <ExpenseRow
+                    key={expense.id}
+                    expense={expense}
+                    viewerId={viewer.id}
+                    selectable={selectingExpenses}
+                    selected={selectedExpenseIds.has(expense.id)}
+                    onToggle={() => toggleExpenseSelection(expense.id)}
+                    onLongPress={() => startExpenseSelection(expense.id)}
+                  />
                 ))}
               </ul>
             )}
@@ -595,6 +674,41 @@ export function GroupDetailPage() {
         confirmLabel="Remove member"
         onConfirm={() => removeTarget && removeMutation.mutate(removeTarget.user_id)}
         isPending={removeMutation.isPending}
+        tone="danger"
+      />
+
+      {selectingExpenses
+        ? createPortal(
+            <div className="bulk-bar" role="region" aria-label="Expense selection actions">
+              <span className="bulk-bar__count" aria-live="polite">
+                {selectedExpenseLabel} selected
+              </span>
+              <div className="bulk-bar__actions">
+                <Button variant="quiet" size="sm" onClick={cancelExpenseSelection}>
+                  Cancel
+                </Button>
+                <Button
+                  variant="danger"
+                  size="sm"
+                  disabled={selectedCount === 0}
+                  onClick={() => setBulkDeleteOpen(true)}
+                >
+                  Delete {selectedCount}
+                </Button>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
+
+      <ConfirmDialog
+        open={bulkDeleteOpen}
+        onOpenChange={setBulkDeleteOpen}
+        title={`Delete ${selectedExpenseLabel}?`}
+        description="The selected expenses leave the group and every balance is recalculated."
+        confirmLabel={`Delete ${selectedExpenseLabel}`}
+        onConfirm={() => bulkDeleteMutation.mutate([...selectedExpenseIds])}
+        isPending={bulkDeleteMutation.isPending}
         tone="danger"
       />
     </>

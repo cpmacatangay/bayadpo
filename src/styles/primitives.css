@@ -106,6 +106,7 @@
 /* Fields */
 .field {
   display: grid;
+  min-width: 0;
   gap: var(--space-2);
 }
 
@@ -133,6 +134,7 @@
 .select,
 .textarea {
   width: 100%;
+  min-width: 0;
   min-height: var(--tap-target);
   padding: 0 var(--space-4);
   border: 1px solid var(--color-control-border);
@@ -633,18 +635,12 @@
   box-shadow: var(--shadow-float); /* taste-skill-ignore */
   font-size: var(--text-sm);
   line-height: 1.45;
+  touch-action: pan-y;
 }
 
 .toast__copy {
   min-width: 0;
   flex: 1;
-}
-
-.toast__hint {
-  margin-top: var(--space-1);
-  color: var(--color-on-ink-muted);
-  font-size: var(--text-xs);
-  line-height: 1.4;
 }
 
 .toast__close {
@@ -669,7 +665,23 @@
 }
 
 @media (pointer: coarse) {
+  .toast {
+    position: relative;
+  }
+
+  .toast__copy {
+    padding-right: 0;
+  }
+
+  .toast:has(.toast__close:focus-visible) .toast__copy {
+    padding-right: 48px;
+  }
+
   .toast__close {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    margin: 0;
     opacity: 0;
     pointer-events: none;
   }
@@ -702,6 +714,21 @@
   animation: toast-out 140ms var(--ease-out);
 }
 
+.toast[data-swipe="start"],
+.toast[data-swipe="move"] {
+  animation: none;
+  transform: translateX(var(--radix-toast-swipe-move-x));
+}
+
+.toast[data-swipe="cancel"] {
+  transform: translateX(0);
+  transition: transform 200ms var(--ease-out);
+}
+
+.toast[data-swipe="end"] {
+  animation: toast-swipe-out 120ms var(--ease-out);
+}
+
 @keyframes toast-in {
   from {
     opacity: 0;
@@ -716,13 +743,27 @@
   }
 }
 
+@keyframes toast-swipe-out {
+  from {
+    opacity: 1;
+    transform: translateX(var(--radix-toast-swipe-end-x));
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + var(--space-6)));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dialog[data-state="open"],
   .dialog[data-state="closed"],
   .menu[data-state="open"],
   .toast[data-state="open"],
-  .toast[data-state="closed"] {
+  .toast[data-state="closed"],
+  .toast[data-swipe="cancel"],
+  .toast[data-swipe="end"] {
     animation: none;
+    transition: none;
   }
 
   .skeleton {

@@ -278,7 +278,9 @@ looks like a terminal.
 - **Mobile-first platform:** form controls are 16px on coarse pointers so iOS does not zoom on focus;
   the document kills the tap highlight and horizontal overscroll; controls use `touch-action:
 manipulation` and are not text-selectable; bottom sheets contain their own overscroll. Below 640px
-  group detail uses **Balances / Expenses / Activity** section tabs instead of one long stack.
+  group detail uses **Balances / Expenses / Activity** section tabs instead of one long stack; those
+  tabs stay sticky at the safe-area top. Long-pressing a group expense, or using **Select**, enters
+  bulk selection with a confirmed atomic delete.
 
 **The Phone-First Rule.** Base styles describe the phone; `min-width` expansions add the desktop
 composition, and `src/styles/mobile.css` holds phone-only behavior. Every new surface must render at
@@ -417,7 +419,7 @@ context, date, note, and an **Undo** action for either party.
   and a guarded remove action.
 - **Group detail:** gross balance hero with **Choose a payment**, a simplified/original switch,
   a suggested-plan framing for the netted transfers, pairwise settle actions in both views, members,
-  expenses, payment history, activity, invite, and owner settings.
+  expenses with long-press/Select bulk deletion, payment history, activity, invite, and owner settings.
 
 All detail pages use the white-card system, 24px rhythm, and the same pale person tiles. Lists are
 linked rows, not cards inside cards.
@@ -438,8 +440,9 @@ financial history.
 
 Menus open from their trigger with a 150ms 0.96 scale; dialogs use a centered 0.96 scale and a 180ms
 fade; sheets enter from their edge over 240ms with the drawer curve. Toasts enter from below and can
-be swiped or dismissed. All are Radix primitives: focus trap, Escape close, and focus restore are
-built in. Destructive confirmation names the object and uses the danger palette.
+be swiped or dismissed; on touch they track the finger, hide the close until keyboard focus, and still
+pause while focused. All are Radix primitives: focus trap, Escape close, and focus restore are built
+in. Destructive confirmation names the object and uses the danger palette.
 
 ### States
 

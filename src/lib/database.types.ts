@@ -1,6 +1,26 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
+  graphql_public: {
+    Tables: {
+      [_ in never]: never;
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      graphql: {
+        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
+        Returns: Json;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
   public: {
     Tables: {
       activity_events: {
@@ -712,6 +732,7 @@ export type Database = {
       };
       delete_comment: { Args: { p_comment_id: string }; Returns: Json };
       delete_expense: { Args: { p_expense_id: string; p_version: number }; Returns: Json };
+      delete_expenses: { Args: { p_expense_ids: string[] }; Returns: number };
       delete_settlement: { Args: { p_settlement_id: string }; Returns: Json };
       expense_repayments: {
         Args: { p_expense: string };
@@ -932,6 +953,9 @@ export type CompositeTypes<
     : never;
 
 export const Constants = {
+  graphql_public: {
+    Enums: {}
+  },
   public: {
     Enums: {
       activity_type: [

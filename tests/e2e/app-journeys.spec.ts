@@ -106,7 +106,9 @@ test("duplicate toasts collapse and a toast can be dismissed", async ({ page }) 
   await expect(toast).toHaveCount(0);
 });
 
-test("the first touch toast teaches swipe and keeps a keyboard close", async ({ browser }) => {
+test("touch toast hides the close, reveals it on keyboard, and follows the swipe", async ({
+  browser
+}) => {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -114,11 +116,9 @@ test("the first touch toast teaches swipe and keeps a keyboard close", async ({ 
   });
   const page = await context.newPage();
   await signIn(page);
-  await page.evaluate(() => localStorage.removeItem("bayadpo.toastSwipeHint"));
 
   const refresh = page.getByRole("button", { name: "Refresh balances" });
   await refresh.click();
-  await expect(page.getByText("Swipe right to dismiss.")).toBeVisible();
   await expect(page.locator(".toast__close")).toHaveCSS("opacity", "0");
 
   await page.keyboard.press("F8");
@@ -130,8 +130,55 @@ test("the first touch toast teaches swipe and keeps a keyboard close", async ({ 
 
   await refresh.click();
   await expect(page.locator(".toast")).toHaveCount(1);
-  await expect(page.getByText("Swipe right to dismiss.")).toHaveCount(0);
+
+  const toast = page.locator(".toast");
+  const box = await toast.boundingBox();
+  if (!box) throw new Error("The toast has no box.");
+  await page.mouse.move(box.x + 40, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 180, box.y + box.height / 2, { steps: 6 });
+  const moved = await toast.boundingBox();
+  expect(moved?.x ?? box.x).toBeGreaterThan(box.x + 40);
+  await page.mouse.move(box.x + 420, box.y + box.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await expect(page.locator(".toast")).toHaveCount(0);
   await context.close();
+});
+
+test("group expenses support long-press bulk selection", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signIn(page);
+  await page
+    .getByRole("link", { name: /Baguio Trip/ })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "Expenses", exact: true }).click();
+
+  const list = page.getByRole("list", { name: "Group expenses" });
+  await expect(list).toBeVisible();
+  const first = list.locator(".expense-row__link").first();
+  const box = await first.boundingBox();
+  if (!box) throw new Error("The expense row is missing.");
+  await page.mouse.move(box.x + 40, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(650);
+  await page.mouse.up();
+
+  const bar = page.locator(".bulk-bar");
+  await expect(bar).toBeVisible();
+  await expect(bar).toContainText("1 expense selected");
+
+  await list.locator(".expense-row__link--select").nth(1).click();
+  await expect(bar).toContainText("2 expenses selected");
+
+  await page.getByRole("button", { name: "Delete 2" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Delete 2 expenses?" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Keep it" }).click();
+  await expect(dialog).toBeHidden();
+
+  await bar.getByRole("button", { name: "Cancel" }).click();
+  await expect(bar).toHaveCount(0);
 });
 
 test("friend detail brings together groups, expenses, and payments", async ({ page }) => {

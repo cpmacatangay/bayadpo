@@ -304,6 +304,13 @@
     color: var(--color-accent-ink);
   }
 
+  .bottom-nav__link span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .bottom-nav__link:active {
     background: var(--color-surface-sunken);
   }

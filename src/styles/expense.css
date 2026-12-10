@@ -499,11 +499,10 @@
 }
 
 .payer-row__name {
-  overflow: hidden;
+  overflow-wrap: anywhere;
   color: var(--color-ink);
   font-size: var(--text-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 
 .payer-row__input .input {
@@ -514,7 +513,7 @@
 @media (max-width: 640px) {
   .split-methods {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   }
 
   .split-method {

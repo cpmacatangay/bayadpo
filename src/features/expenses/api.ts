@@ -44,6 +44,14 @@ export async function deleteExpense(expenseId: string, version: number): Promise
   if (error) throw normalizeError(error);
 }
 
+export async function deleteExpenses(expenseIds: string[]): Promise<number> {
+  const { data, error } = await supabase.rpc("delete_expenses", {
+    p_expense_ids: expenseIds
+  });
+  if (error) throw normalizeError(error);
+  return data as number;
+}
+
 export async function addComment(expenseId: string, body: string): Promise<ExpenseDetailData> {
   const { data, error } = await supabase.rpc("add_comment", {
     p_expense_id: expenseId,
