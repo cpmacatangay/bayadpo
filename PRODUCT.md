@@ -33,7 +33,7 @@ BayadPo is built around the group tab, not the individual budget: every expense 
   accounts and E2E tests; the UI hides the email form when the provider is disabled. Google is
   enabled once provider credentials exist in Supabase. Apple sign-in is deferred until there is a
   native iOS need or proven demand.
-- Core MVP: friends, groups, invite links, expenses with equal/exact/percentage/share splits, multiple payers, balances, settle up, activity, and comments.
+- Core MVP: friends, groups, invite links, expenses with equal/exact/percentage/share splits, multiple payers, bulk expense deletion, balances, settle up, activity, and comments.
 - Payment QR: each account can upload one private QR image in Settings. It is shown to a payer in the settle sheet and is never used to move money.
 - Invite links expire after 7 days. Only active members can read a group. Accepting an invite adds
   the person to the group and makes them friends with the link's creator. Account-lookup errors must
