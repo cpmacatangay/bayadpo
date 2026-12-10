@@ -402,11 +402,9 @@ export function GroupDetailPage() {
                 <Button variant="quiet" size="sm" onClick={() => setAddMemberOpen(true)}>
                   Add member
                 </Button>
-                {isOwner ? (
-                  <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
-                    Invite
-                  </Button>
-                ) : null}
+                <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
+                  Invite
+                </Button>
               </div>
             }
           >
