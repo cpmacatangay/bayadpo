@@ -6,7 +6,7 @@ export PATH=/home/cpm/.nvm/versions/node/v26.13.0/bin:/usr/local/bin:/usr/bin:/b
 API="${SUPABASE_API_URL:-http://127.0.0.1:55321}"
 DB_CONTAINER="${SUPABASE_DB_CONTAINER:-supabase_db_bayadpo}"
 
-STATUS="$(npx --yes supabase@3.7.0 status -o env 2>/dev/null)"
+STATUS="$(npx --yes supabase@3.6.0 status -o env 2>/dev/null)"
 ANON="$(printf '%s\n' "$STATUS" | awk -F= '/^ANON_KEY=/{gsub(/"/, "", $2); print $2}')"
 
 if [ -z "$ANON" ]; then
