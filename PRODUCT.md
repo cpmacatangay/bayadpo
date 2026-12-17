@@ -38,7 +38,7 @@ BayadPo is built around the group tab, not the individual budget: every expense 
 - Invite links expire after 7 days. Only active members can read a group. Accepting an invite adds
   the person to the group and makes them friends with the link's creator. Account-lookup errors must
   not expose group, expense, settlement, comment, or activity data.
-- Account closure anonymizes the profile to “Former member”, removes active memberships and friendships, and deletes the auth identity. Financial rows stay for counterpart balances. The public `/privacy` page states the retention rule.
+- Account closure requires every pairwise balance to be zero, anonymizes the profile to “Former member”, scrubs identifying activity summaries, removes active memberships and friendships, and deletes the auth identity. Financial rows stay for counterpart balances. The public `/privacy` page states the retention rule.
 - Amounts are PHP only in the MVP. No multi-currency conversion. No money movement, card storage, or payment rails.
 - Expense edits use optimistic concurrency. Deleting an expense is a soft delete. Settlements can be undone.
 - The database is Supabase Postgres with RLS and security-definer RPCs. The browser only receives the anon key; the service-role key stays local to seeding.
@@ -59,7 +59,7 @@ BayadPo is built around the group tab, not the individual budget: every expense 
 - Working spec and contracts: `specs/001-bayadpo-core/`.
 - Seeded local data: `Baguio Trip` with six expenses across all four split methods, two settlements, a comment, and activity.
 - Demo accounts: `ada@bayadpo.test`, `ben@bayadpo.test`, `cy@bayadpo.test`; password `BayadPo123!` (local only).
-- 142 passing pgTAP database tests covering money vectors, invariants, access, and dashboard totals.
+- 191 passing pgTAP database tests covering money vectors, invariants, access, and dashboard totals.
 - REA parity notes from observed Splitwise surfaces: `docs/rea/parity-notes.md`.
 - Absent and must not be invented: production customers, testimonials, press, benchmarks, real payment volume, or a security certification.
 

@@ -489,11 +489,12 @@ export function GroupDetailPage() {
                 const palette =
                   palettes.get(member.user_id) ??
                   fallbackPersonPalette(member.user_id, member.display_name, viewer.id);
+                const hasPairDebt = data.original_debts.some(
+                  (debt) =>
+                    debt.from_user_id === member.user_id || debt.to_user_id === member.user_id
+                );
                 const canRemove =
-                  isOwner &&
-                  member.active &&
-                  member.user_id !== viewer.id &&
-                  member.net_minor === 0;
+                  isOwner && member.active && member.user_id !== viewer.id && !hasPairDebt;
                 return (
                   <li
                     className={["list-row", !member.active ? "list-row--muted" : ""]
@@ -538,7 +539,7 @@ export function GroupDetailPage() {
                           title={
                             canRemove
                               ? `Remove ${member.display_name}`
-                              : "Settle this member's balance first"
+                              : "Settle this member's pairwise balances first"
                           }
                         >
                           Remove

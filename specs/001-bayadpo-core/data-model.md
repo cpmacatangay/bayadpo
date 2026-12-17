@@ -352,8 +352,10 @@ last line of defense.
 ### Membership limits
 
 - A group has at most 20 active members (`left_at is null`). A trigger rejects the 21st.
-- A member with a non-zero group net cannot be removed. `remove_group_member` computes the net under a
-  transaction-scoped advisory lock on the group; a trigger or RPC re-check blocks the write.
+- A member with any non-zero pairwise balance in the group cannot be removed. `remove_group_member`
+  checks `group_original_debts` under a transaction-scoped advisory lock on the group.
+- Removal records `removed_by`; the removed member cannot rejoin through an invite and only the group
+  owner can reactivate the membership. Removal also revokes invites created by that member.
 
 ### Settlement limits
 

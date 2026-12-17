@@ -2,7 +2,7 @@
 // removes the auth identity after the person has no open balance and owns no
 // active group with other members.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.119.2";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",

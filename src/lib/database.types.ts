@@ -432,6 +432,7 @@ export type Database = {
           group_id: string;
           joined_at: string;
           left_at: string | null;
+          removed_by: string | null;
           user_id: string;
         };
         ComputedFields: never;
@@ -440,6 +441,7 @@ export type Database = {
           group_id: string;
           joined_at?: string;
           left_at?: string | null;
+          removed_by?: string | null;
           user_id: string;
         };
         Update: {
@@ -447,6 +449,7 @@ export type Database = {
           group_id?: string;
           joined_at?: string;
           left_at?: string | null;
+          removed_by?: string | null;
           user_id?: string;
         };
         Relationships: [
@@ -462,6 +465,13 @@ export type Database = {
             columns: ["group_id"];
             isOneToOne: false;
             referencedRelation: "groups";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "group_members_removed_by_fkey";
+            columns: ["removed_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {

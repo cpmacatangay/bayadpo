@@ -18,7 +18,7 @@ Date: 2026-12-03
 
 ## Tests
 
-`npm run test:db` runs **142 pgTAP assertions** across thirteen files:
+`npm run test:db` runs **191 pgTAP assertions** across sixteen files:
 
 - Money vectors and split invariants.
 - Participant, member, settlement, version, and soft-delete invariants.
@@ -56,7 +56,7 @@ Date: 2026-12-03
 
 ## Account closure
 
-`account_closure_status` blocks closure when the net balance is non-zero or the person owns an
+`account_closure_status` blocks closure when any pairwise balance is non-zero or the person owns an
 active group with other members. The `delete-account` Edge Function re-checks the gate, removes
 friendships and active memberships, archives solo groups, anonymizes the profile to “Former member”,
 and then deletes the auth user. Migration `0032_detach_closed_profiles.sql` drops the

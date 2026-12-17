@@ -44,7 +44,7 @@ npm run typecheck
 npm run lint
 npm test
 npm run build                # includes tsc -b
-npm run test:db              # needs local Supabase + 13 explicit SQL files
+npm run test:db              # needs local Supabase; files listed in package.json
 npx playwright test --project=system-chrome
 ```
 
@@ -93,7 +93,7 @@ specs/                Spec Kit feature documents
   `env(safe-area-inset-*)` mobile patterns.
 - `src/ui/layout/` owns the shell and navigation; `src/ui/primitives/` owns low-level components.
   Use the existing `<Icon />` primitive instead of adding an icon library or inline SVGs.
-- `supabase/migrations/` is ordered; the current head is `0032`. `supabase/functions/delete-account/`
+- `supabase/migrations/` is ordered; the current head is `0040`. `supabase/functions/delete-account/`
   is the gated account-closure Edge Function.
 - `supabase/tests/` uses `helpers.sql` for users, groups, expenses, and auth impersonation. Follow
   those patterns instead of inserting auth rows by hand.
@@ -148,8 +148,37 @@ specs/                Spec Kit feature documents
 
 ## Agent skills
 
-Both skills are always available. Use **graphify** to find the code and **ponytail** to decide how
-much code to write.
+All five skills are **active defaults**: `ponytail`, `modern-web-guidance`, `impeccable`, `graphify`,
+and `spec-kit`. Do not wait for the user to mention a skill or type its slash command. Before starting
+a task, check all five, load the ones that match, and follow their instructions. If a skill genuinely
+does not apply, say so briefly in the final response instead of silently skipping it. If a skill
+conflicts with explicit user instructions, follow the user and note the conflict.
+
+### ponytail
+
+Ponytail is always active at level `full` unless the user says "stop ponytail" or "normal mode".
+Load the `ponytail` skill before coding tasks and follow its smallest-complete-change rules: reuse
+existing code and patterns, avoid new dependencies and abstractions, and finish the callers, tests,
+and fixtures the change touches. Do not cut validation, error handling, security, accessibility, or
+anything the user asked for. End implementation replies with one or two lines: what was skipped or
+not checked, and the risk.
+
+### modern-web-guidance
+
+Use the `modern-web-guidance` skill for every web UI, CSS layout, or client-side JavaScript task,
+before implementing or updating the code. Run its search-first workflow for the specific capability
+(e.g. dialogs, forms, tables, accessibility, animation, performance) and retrieve the matching
+guide(s); adapt the vanilla HTML/CSS/JS guidance to React/Vite without dropping required fallbacks.
+Do not rely on memory for platform APIs or legacy patterns. Verify the implementation against the
+retrieved guidance before concluding.
+
+### impeccable
+
+Use the `impeccable` skill for every UI design, redesign, audit, polish, layout, responsive, or
+interaction task across pages, app screens, components, and settings. Load its context and the
+matching command/reference before editing, then inspect the rendered result at the sizes it ships
+at and fix what one look shows before looking again. Preserve the incumbent product truth, design
+system, and behavior unless the task explicitly asks for a redesign.
 
 ### graphify
 
@@ -157,8 +186,8 @@ This project has a knowledge graph at `graphify-out/` with god nodes, community 
 cross-file relationships. The graphify skill and its OpenCode plugin are installed globally, not in
 this repo: `~/.config/opencode/skills/graphify/` and `~/.config/opencode/plugins/graphify.js`.
 
-When the user types `/graphify`, use the installed graphify skill before doing anything else. This
-section also applies to every codebase question, not only when `/graphify` is typed.
+Use graphify automatically for every codebase question or code-navigation task — not only when the
+user types `/graphify`.
 
 Rules:
 
@@ -170,11 +199,11 @@ Rules:
 - `graphify-out/` is local and gitignored in this repo. Commit a prebuilt graph only if the team
   decides to share one; otherwise rebuild it locally with `graphify extract . --code-only`.
 
-### ponytail
+### spec-kit
 
-Ponytail is always active at level `full` unless the user says "stop ponytail" or "normal mode".
-Load the `ponytail` skill before coding tasks and follow its smallest-complete-change rules: reuse
-existing code and patterns, avoid new dependencies and abstractions, and finish the callers, tests,
-and fixtures the change touches. Do not cut validation, error handling, security, accessibility, or
-anything the user asked for. End implementation replies with one or two lines: what was skipped or
-not checked, and the risk.
+Use the `spec-kit` skill for every non-trivial feature, product-behavior change, or planning task,
+even without a `/speckit-*` command. Check `specs/` and `.specify/memory/constitution.md` for the
+existing feature context first; route through the appropriate Spec Kit stage (constitution,
+specify, clarify, plan, tasks, analyze, checklist, implement, converge) and write only its specified
+artifacts. Stop after each stage for review unless the user explicitly asks for the whole cycle.
+For tiny maintenance fixes, still check the relevant spec and record whether it needs updating.

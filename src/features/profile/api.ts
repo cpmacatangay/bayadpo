@@ -10,6 +10,7 @@ export type Profile = {
 
 export type AccountClosureStatus = {
   can_close: boolean;
+  has_open_pair_debts: boolean;
   net_minor: number;
   owed_minor: number;
   owing_minor: number;

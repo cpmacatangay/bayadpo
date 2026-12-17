@@ -4,7 +4,7 @@ set -euo pipefail
 export PATH=/home/cpm/.nvm/versions/node/v26.13.0/bin:/usr/local/bin:/usr/bin:/bin
 
 API="${SUPABASE_API_URL:-http://127.0.0.1:55321}"
-SECRET="$(npx --yes supabase@latest status -o env 2>/dev/null | awk -F= '/^SECRET_KEY=/{gsub(/"/, "", $2); print $2}')"
+SECRET="$(npx --yes supabase@3.7.0 status -o env 2>/dev/null | awk -F= '/^SECRET_KEY=/{gsub(/"/, "", $2); print $2}')"
 
 if [ -z "${SECRET}" ]; then
   echo "Could not read the local Supabase secret key." >&2

@@ -86,7 +86,7 @@ export function AddMemberSheet({ open, onOpenChange, data }: AddMemberSheetProps
         <Field
           label="Their email"
           htmlFor="member-email"
-          hint="The account must already exist. A group holds up to 20 active members."
+          hint="The account must already exist. A group holds up to 20 active members. Only the owner can re-add a removed member."
           error={emailError}
         >
           <Input

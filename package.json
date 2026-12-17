@@ -16,9 +16,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:db": "npx supabase test db supabase/tests/money_vectors.test.sql supabase/tests/invariants.test.sql supabase/tests/access.test.sql supabase/tests/dashboard_totals.test.sql supabase/tests/balances.test.sql supabase/tests/settlements.test.sql supabase/tests/us1_equal_expense.test.sql supabase/tests/us2_split_methods.test.sql supabase/tests/us3_balances.test.sql supabase/tests/us4_social.test.sql supabase/tests/us5_activity.test.sql supabase/tests/us6_profile.test.sql supabase/tests/us7_oauth.test.sql supabase/tests/payment_qr.test.sql supabase/tests/bulk_delete_expenses.test.sql",
+    "test:db": "supabase test db supabase/tests/money_vectors.test.sql supabase/tests/invariants.test.sql supabase/tests/access.test.sql supabase/tests/dashboard_totals.test.sql supabase/tests/balances.test.sql supabase/tests/settlements.test.sql supabase/tests/us1_equal_expense.test.sql supabase/tests/us2_split_methods.test.sql supabase/tests/us3_balances.test.sql supabase/tests/us4_social.test.sql supabase/tests/us5_activity.test.sql supabase/tests/us6_profile.test.sql supabase/tests/us7_oauth.test.sql supabase/tests/payment_qr.test.sql supabase/tests/bulk_delete_expenses.test.sql supabase/tests/security_remediation.test.sql",
     "seed:demo": "node --env-file=.env.local scripts/seed-demo.mjs",
     "perf:fixture": "node --env-file=.env.local scripts/perf-fixture.mjs",
+    "perf:browser": "node scripts/perf-browser.mjs",
     "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
@@ -51,6 +52,7 @@
     "eslint-plugin-react-refresh": "^0.4.26",
     "jsdom": "^25.0.1",
     "prettier": "^3.10.1",
+    "supabase": "3.7.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
     "vite": "^7.3.8",
