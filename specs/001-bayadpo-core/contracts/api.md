@@ -372,15 +372,18 @@ Owner-only. Sets `archived_at`. The group disappears from active lists. Returns 
 ### `add_group_member(p_group_id uuid, p_email text)`
 
 Active member only. Adds an existing account. Rejects an already-active duplicate, self, a non-account
-email, and the 20-member limit. A previously removed member is reactivated by clearing `left_at`.
-Returns the member summary and a `member_joined` activity event. A no-account result uses the same
-`validation_failed` shape as `add_friend` and exposes no group or expense data.
+email, and the 20-member limit. A removed member carries `removed_by`; only the group owner may
+reactivate that row, and doing so clears `removed_by`. Returns the member summary and a
+`member_joined` activity event. A no-account result uses the same `validation_failed` shape as
+`add_friend` and exposes no group or expense data.
 
 ### `remove_group_member(p_group_id uuid, p_user_id uuid)`
 
-Owner-only. Rejects removal when the member's group net is non-zero, with `balance_nonzero` and the
-amount. The owner cannot remove themselves; archive the group instead. Sets `left_at`, records
-`member_left`, and keeps historical rows. Returns `{ "success": true }`.
+Owner-only. Rejects removal when the member has any non-zero pairwise balance in the group, with
+`balance_nonzero`. The owner cannot remove themselves; archive the group instead. Sets `left_at` and
+`removed_by`, revokes invites created by that member, records `member_left`, and keeps historical
+rows. Returns `{ "success": true }`. A removed member cannot rejoin through another member's invite
+or be re-added by a non-owner.
 
 ### `create_group_invite(p_group_id uuid, p_email text default null)`
 
@@ -399,10 +402,11 @@ The raw token is never stored or returned again.
 
 ### `accept_group_invite(p_token text)`
 
-Accepts a valid invite for the caller. Rejects expired, revoked, already accepted, or already a member.
-If the invite names an email, the caller's auth email must match it (case-insensitive). Adds or
-reactivates a `group_members` row, marks the invite accepted, records `member_joined`, and returns
-`get_group`.
+Accepts a valid invite for the caller. Rejects expired, revoked, already accepted, archived-group,
+or already a member invites. If the invite names an email, the caller must have a matching auth
+email case-insensitively; a NULL caller email is rejected. The invite creator must still be an
+active member. A removed member (`removed_by` set) is rejected. Adds or reactivates an eligible
+`group_members` row, marks the invite accepted, records `member_joined`, and returns `get_group`.
 
 ### `create_expense(p_expense jsonb)`
 
@@ -464,8 +468,10 @@ returns `get_expense`.
 
 ### `delete_expense(p_expense_id uuid, p_version integer)`
 
-Same edit permission and version check. Sets `deleted_at`/`deleted_by`, records `expense_deleted`, and
-returns `{ "success": true }`. The expense disappears from lists and balances. No restore in the MVP.
+Same edit permission and version check. Archived groups reject expense changes. Unauthorized and
+missing ids both return the generic `not_found` shape. Sets `deleted_at`/`deleted_by`, records
+`expense_deleted`, and returns `{ "success": true }`. The expense disappears from lists and balances.
+No restore in the MVP.
 
 ### `create_settlement(p_from_user_id uuid, p_to_user_id uuid, p_amount_minor bigint, p_group_id uuid default null, p_settlement_date date default null, p_note text default null)`
 
@@ -502,12 +508,13 @@ The author only. Soft-deletes the comment, records `comment_deleted`, and return
 A server-side function verifies the caller's JWT, computes their net position across every group and
 friendship, and:
 
-- returns `balance_nonzero` with the amount when the net is not zero;
-- returns `forbidden` when the caller owns an active group with other members; the owner must archive
-  the group or remove the other members first (ownership transfer is deferred);
+- returns `balance_nonzero` / `forbidden` when any pairwise balance is non-zero (even if the signed
+  net cancels to zero) or when the caller owns an active group with other members; the owner must
+  archive the group or remove the other members first (ownership transfer is deferred);
 - when both checks pass, sets `profiles.deleted_at`, anonymizes the display name to `Former member`,
-  removes friendships and active group memberships, archives any group where the caller was the only
-  active member, and deletes the auth user;
+  rewrites identifying activity summaries for the closed account, removes friendships and active
+  group memberships, archives any group where the caller was the only active member, and deletes the
+  auth user;
 - deletes `auth.identities` with the auth user, removing the Google email, name, and avatar;
 - leaves historical expenses and settlements attributed to the closed profile, shown as
   `Former member` to readers who can already see those records;
@@ -533,8 +540,8 @@ function falls back to banning the user and revoking the session.
 | `add_friend` / `remove_friend` | Self; target exists / friendship exists |
 | `create_group` | Authenticated |
 | `update_group` / `archive_group` / `set_group_simplify` | Group owner |
-| `add_group_member` / `create_group_invite` | Active group member |
-| `remove_group_member` | Group owner; member net zero |
+| `add_group_member` / `create_group_invite` | Active group member; owner only to re-add a removed member |
+| `remove_group_member` | Group owner; all pairwise balances zero |
 | `accept_group_invite` | Authenticated; valid token |
 | `create_expense` | Active member for a group; friend relationship for non-group |
 | `update_expense` / `delete_expense` | Active group member for a group expense; creator or payer for non-group |

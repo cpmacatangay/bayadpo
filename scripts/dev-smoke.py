@@ -18,7 +18,7 @@ def status_env() -> dict[str, str]:
         [
             "npx",
             "--yes",
-            "supabase@latest",
+            "supabase@3.7.0",
             "status",
             "-o",
             "env",

@@ -2,6 +2,7 @@ import type { Session } from "@supabase/supabase-js";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "../../lib/supabase";
+import { clearAppStorage } from "./appStorage";
 import { signOut as signOutRequest } from "./authApi";
 import { AuthContext, type AuthStatus, type AuthContextValue } from "./useSession";
 
@@ -47,6 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
         queryClient.clear();
       }
+      if (event === "SIGNED_OUT") clearAppStorage();
     });
 
     return () => {
@@ -58,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     await signOutRequest();
     queryClient.clear();
+    clearAppStorage();
     setState(stateFromSession(null));
   }, [queryClient]);
 

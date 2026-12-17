@@ -56,7 +56,8 @@ export function PrivacyPage() {
           </p>
           <p className="settings__description">
             Shared expenses and settlements stay in the ledger with the anonymized profile so other
-            people&apos;s balances remain correct. Those records no longer identify you.
+            people&apos;s balances remain correct. Historical activity summaries that named you are
+            rewritten to “Former member” too.
           </p>
         </section>
 
@@ -72,11 +73,12 @@ export function PrivacyPage() {
         <section className="privacy__section">
           <h2 className="settings__title">Contact</h2>
           <p className="settings__description">
-            Questions about privacy or a deletion request: <a href="mailto:privacy@bayadpo.ph">privacy@bayadpo.ph</a>.
+            Questions about privacy or a deletion request:{" "}
+            <a href="mailto:privacy@bayadpo.ph">privacy@bayadpo.ph</a>.
           </p>
         </section>
 
-        <p className="page-note">Last updated 3 December 2026.</p>
+        <p className="page-note">Last updated 18 December 2026.</p>
       </div>
     </StandalonePage>
   );

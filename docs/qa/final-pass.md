@@ -12,7 +12,7 @@ Date: 2026-11-30
 | `npm run test:db`     | 127 pgTAP assertions pass                                     |
 | `npm run build`       | pass, no chunk-size warning                                   |
 | `npx playwright test` | 16 tests pass                                                 |
-| axe-core              | 0 violations across 17 scans                          |
+| axe-core              | 0 violations across 17 scans                                  |
 | responsive audit      | 40 page/width combinations, 0 overflow, 0 controls under 44px |
 
 ## Two-user journey covered by Playwright
@@ -40,4 +40,6 @@ recommendation only, so recording a simplified transfer can never overpay the pe
 - Account closure: the gate and blocker UI are tested; the destructive Edge Function was not run
   against the demo seed.
 - Screen-reader review with VoiceOver/NVDA remains manual.
-- A 20-member/500-expense performance fixture is not built yet.
+- A 20-member/500-expense browser fixture is built (`scripts/perf-fixture.mjs`,
+  `scripts/perf-browser.mjs`) and recorded in `performance-review.md`; the group-mount long task is
+  still open.

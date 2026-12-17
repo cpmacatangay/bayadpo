@@ -67,6 +67,6 @@ in the accessibility audit.
 
 ## Known limitation
 
-The current seed is a three-person group. The layout was exercised with long names and amounts in
-the component tests, but a dedicated 20-member, 500-expense browser fixture is still a future
-performance task.
+The default seed is a three-person group. A 20-member, 500-expense browser fixture is available
+via `npm run perf:fixture` and `npm run perf:browser -- <group-id>`; results are recorded in
+`performance-review.md`.

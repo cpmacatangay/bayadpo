@@ -200,7 +200,7 @@ through.
   in the installed PWA, while DESIGN.md says browser tabs keep native behavior. This is a deliberate
   app-like tradeoff; verify on hardware before changing it.
 - No dark mode (`color-scheme: light`). Out of scope for this audit.
-- Real iOS Safari, Android Chrome, notched-landscape, and 20-member fixtures still need hardware.
+- Real iOS Safari, Android Chrome, and notched-landscape still need hardware.
 
 ## Patterns & Systemic Issues
 

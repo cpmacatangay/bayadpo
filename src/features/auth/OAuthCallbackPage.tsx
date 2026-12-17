@@ -41,6 +41,13 @@ export function OAuthCallbackPage() {
   const [expired, setExpired] = useState(false);
 
   useEffect(() => {
+    if (error || !hasCode || expired) {
+      const cleanSearch = next ? `?next=${encodeURIComponent(next)}` : "";
+      window.history.replaceState(window.history.state, "", `${location.pathname}${cleanSearch}`);
+    }
+  }, [error, expired, hasCode, location.pathname, next]);
+
+  useEffect(() => {
     if (status === "authenticated") {
       navigate(next, { replace: true });
       return;

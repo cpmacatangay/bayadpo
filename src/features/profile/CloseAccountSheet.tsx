@@ -137,10 +137,10 @@ export function CloseAccountSheet({ open, onOpenChange }: CloseAccountSheetProps
             ) : (
               <div className="closure-blockers">
                 <p className="closure-blockers__title">Close these first</p>
-                {status.data.net_minor !== 0 ? (
+                {status.data.net_minor !== 0 || status.data.has_open_pair_debts ? (
                   <p>
-                    Settle every balance until your net is ₱0.00. You can record the payments from
-                    your friends and groups.
+                    Settle every pairwise balance until nothing is outstanding. Your net can be
+                    ₱0.00 while you still owe one person and are owed by another.
                   </p>
                 ) : null}
                 {status.data.owned_groups.length > 0 ? (

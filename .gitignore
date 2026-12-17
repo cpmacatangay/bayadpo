@@ -7,7 +7,6 @@ coverage/
 test-results/
 playwright-report/
 blob-report/
-deno.lock
 *.tsbuildinfo
 
 # environment and secrets
@@ -16,6 +15,9 @@ deno.lock
 !.env.example
 .env.local
 .env.*.local
+*.pem
+*.key
+supabase/signing_keys.json
 
 # local Supabase state
 supabase/.temp/

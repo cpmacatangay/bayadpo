@@ -46,10 +46,10 @@ fixture result is recorded below.
 
 Command: `npm run perf:fixture` against local Supabase, 30 sequential samples per call.
 
-| Call | p50 | p95 | p99 | min | max |
-| --- | ---: | ---: | ---: | ---: | ---: |
+| Call            |      p50 |      p95 |      p99 |      min |      max |
+| --------------- | -------: | -------: | -------: | -------: | -------: |
 | `get_dashboard` | 431.0 ms | 458.1 ms | 466.1 ms | 359.0 ms | 466.1 ms |
-| `get_group` | 44.1 ms | 70.8 ms | 81.9 ms | 33.8 ms | 81.9 ms |
+| `get_group`     |  44.1 ms |  70.8 ms |  81.9 ms |  33.8 ms |  81.9 ms |
 
 The dashboard is the hot path: one `get_dashboard` takes roughly a quarter of the 2-second polling
 interval at the planned ceiling. The dashboard now computes counterparty nets once per group instead
@@ -57,6 +57,33 @@ of once per person; the remaining cost is the per-counterparty `is_friend_of`/sh
 the group projections. This is usable for the current small-group target, but it is the first place to
 optimize if concurrent tabs grow. The fixture leaves a `Perf <timestamp>` group; run
 `npx supabase db reset && npm run seed:demo` afterwards.
+
+## Fixture re-run - 20 members / 500 expenses (2026-12-18)
+
+Command: `npm run perf:fixture` against the restored local Supabase stack, 30 sequential samples per
+call.
+
+| Call            |      p50 |      p95 |      p99 |      min |      max |
+| --------------- | -------: | -------: | -------: | -------: | -------: |
+| `get_dashboard` | 396.1 ms | 441.9 ms | 473.8 ms | 367.0 ms | 473.8 ms |
+| `get_group`     |  49.3 ms |  60.8 ms |  60.9 ms |  41.6 ms |  60.9 ms |
+
+Browser measurement: `npm run perf:browser -- <group-id>` opens the same fixture as Ada in system
+Chrome at 390×844 with touch enabled against the Vite dev server (5 samples per metric). The dev
+server is unminified, so load timings are an upper bound.
+
+| Action                  |    p50 |    p95 |    min |    max | Long task max |
+| ----------------------- | -----: | -----: | -----: | -----: | ------------: |
+| Dashboard load          | 891 ms | 920 ms | 883 ms | 920 ms |          0 ms |
+| Group detail load       | 908 ms | 923 ms | 899 ms | 923 ms |        111 ms |
+| Balances → Expenses tab |  56 ms | 104 ms |  51 ms | 104 ms |         80 ms |
+| Enter bulk selection    |  61 ms | 112 ms |  57 ms | 112 ms |         91 ms |
+| Open first expense      |  91 ms | 224 ms |  73 ms | 224 ms |          0 ms |
+
+No console errors. The main-thread finding is the initial group mount: `GroupDetailPage` renders
+all 500 expense rows even though the Expenses panel is hidden on mobile, producing a ~111 ms long
+task. This is the first browser-side place to optimize if the group ceiling grows; split the
+expense list render by active section or virtualize it.
 
 ## PWA
 
