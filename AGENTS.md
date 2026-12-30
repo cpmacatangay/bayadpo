@@ -138,8 +138,13 @@ specs/                Spec Kit feature documents
 
 ## CI and scope
 
-- `.github/workflows/ci.yml` runs typecheck, lint, unit, build, pgTAP, and Playwright; it starts
-  Supabase, writes `.env.local`, and seeds the demo.
+- `.github/workflows/ci.yml` runs typecheck, lint, unit, build, pgTAP, Playwright, and the `edge`
+  Deno tests; it starts Supabase, writes `.env.local`, and seeds the demo.
+- Every CI check must be green before merging a pull request or deploying to production. Never
+  merge or deploy with a failing or pending check.
+- The `edge` job runs `deno test --allow-all --frozen supabase/functions/delete-account/index_test.ts`
+  against `deno.lock`. If it fails with an esm.sh `Integrity check failed` mismatch, refresh the
+  affected `deno.lock` hash, confirm the `edge` job passes, and only then merge or deploy.
 - No deployment provider is configured in the repo. The agreed target is Cloudflare Pages +
   Supabase Cloud with Google-only sign-in; Apple login, R2, Clerk, Neon, and Vercel are deferred.
   Resend is not needed while production sign-in is Google-only.
