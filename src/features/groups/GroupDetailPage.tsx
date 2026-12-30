@@ -141,6 +141,7 @@ export function GroupDetailPage() {
 
   const viewer = { id: dashboard.profile.id, display_name: dashboard.profile.display_name };
   const group = data.group;
+  const archived = group.archived_at !== null;
   const isOwner = group.created_by === viewer.id;
   const groupPalette = groupTypePalette[group.group_type];
   const memberMap = new Map(data.members.map((member) => [member.user_id, member]));
@@ -269,9 +270,11 @@ export function GroupDetailPage() {
         title={group.name}
         subtitle={`${groupTypeLabel[group.group_type]} · ${formatMemberCount(group.member_count)}`}
         actions={
-          <Button asChild>
-            <Link to={`/add?groupId=${group.id}`}>Add expense</Link>
-          </Button>
+          archived ? undefined : (
+            <Button asChild>
+              <Link to={`/add?groupId=${group.id}`}>Add expense</Link>
+            </Button>
+          )
         }
       />
 
@@ -279,6 +282,13 @@ export function GroupDetailPage() {
         <Icon name="arrow-left" size={16} />
         Back to Home
       </Link>
+
+      {archived ? (
+        <p className="page-note">
+          This group is archived. Its history stays readable, and open balances can still be
+          settled.
+        </p>
+      ) : null}
 
       <div className="group-mobile-tabs" role="group" aria-label="Group sections">
         {(
@@ -474,14 +484,16 @@ export function GroupDetailPage() {
             meta={`${group.member_count} active`}
             bodyClassName="card__body--flush"
             action={
-              <div className="card__action-group">
-                <Button variant="quiet" size="sm" onClick={() => setAddMemberOpen(true)}>
-                  Add member
-                </Button>
-                <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
-                  Invite
-                </Button>
-              </div>
+              archived ? undefined : (
+                <div className="card__action-group">
+                  <Button variant="quiet" size="sm" onClick={() => setAddMemberOpen(true)}>
+                    Add member
+                  </Button>
+                  <Button variant="quiet" size="sm" onClick={() => setInviteOpen(true)}>
+                    Invite
+                  </Button>
+                </div>
+              )
             }
           >
             <ul className="list" aria-label="Group members">
@@ -564,7 +576,7 @@ export function GroupDetailPage() {
                   : `${data.expenses.length} recent`
             }
             action={
-              data.expenses.length > 0 && !selectingExpenses ? (
+              data.expenses.length > 0 && !selectingExpenses && !archived ? (
                 <Button variant="quiet" size="sm" onClick={() => startExpenseSelection()}>
                   Select
                 </Button>

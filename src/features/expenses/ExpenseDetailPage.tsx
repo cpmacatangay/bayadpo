@@ -112,10 +112,13 @@ export function ExpenseDetailPage() {
   ];
   const palettes = buildPersonPalettes(people, viewerId);
   const viewerPaid = data.participants.find((person) => person.user_id === viewerId);
+  // dashboard.groups lists active groups only, so a missing group means archived.
+  const groupArchived = expense.group_id !== null && !group;
   const canEdit =
-    expense.group_id !== null ||
-    expense.created_by.id === viewerId ||
-    (viewerPaid?.paid_share_minor ?? 0) > 0;
+    !groupArchived &&
+    (expense.group_id !== null ||
+      expense.created_by.id === viewerId ||
+      (viewerPaid?.paid_share_minor ?? 0) > 0);
 
   const payerNames = data.participants
     .filter((person) => person.paid_share_minor > 0)

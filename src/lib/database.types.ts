@@ -798,7 +798,7 @@ export type Database = {
       is_group_member: { Args: { p_group: string; p_user: string }; Returns: boolean };
       is_group_owner: { Args: { p_group: string; p_user: string }; Returns: boolean };
       list_activity: {
-        Args: { p_before?: string; p_group_id?: string; p_limit?: number };
+        Args: { p_before?: string; p_before_id?: number; p_group_id?: string; p_limit?: number };
         Returns: Json;
       };
       list_expenses: {
