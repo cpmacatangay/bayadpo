@@ -362,6 +362,71 @@ test("a full group journey creates, settles, comments, and cleans up", async ({
   await benContext.close();
 });
 
+test("a save after another member's edit shows the stale-version dialog", async ({
+  page,
+  browser
+}) => {
+  const groupName = `QA Stale ${Date.now()}`;
+  await signIn(page, "/friends");
+
+  await page.getByRole("link", { name: "New group" }).click();
+  await page.locator("#group-name").fill(groupName);
+  await page.locator("#group-members").fill(benEmail);
+  await page.getByRole("button", { name: "Create group" }).click();
+  await expect(page.getByRole("heading", { name: groupName, exact: true })).toBeVisible();
+  const groupUrl = page.url();
+
+  await page.getByRole("link", { name: "Add expense" }).first().click();
+  await page.locator("#expense-description").fill("Stale dinner");
+  await page.locator("#expense-cost").fill("300");
+  await page.getByRole("button", { name: "Add expense", exact: true }).last().click();
+  await expect(page).toHaveURL(/\/$/);
+
+  await page
+    .getByRole("link", { name: new RegExp(groupName) })
+    .first()
+    .click();
+  await page.getByRole("link", { name: /Stale dinner/ }).click();
+  await page.getByRole("link", { name: "Edit expense" }).click();
+  await page.locator("#expense-description").fill("Ada edit");
+
+  const benContext = await browser.newContext();
+  const benPage = await benContext.newPage();
+  await signIn(benPage, new URL(groupUrl).pathname, benEmail);
+  await benPage.getByRole("link", { name: /Stale dinner/ }).click();
+  await benPage.getByRole("link", { name: "Edit expense" }).click();
+  await benPage.locator("#expense-description").fill("Ben edit");
+  await benPage.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect(benPage).toHaveURL(/\/expenses\//);
+  await expect(benPage.getByRole("heading", { name: "Ben edit" })).toBeVisible();
+  await benContext.close();
+
+  // Let the 2-second live poll pick up the new version before Ada saves.
+  await page.bringToFront();
+  await page.waitForTimeout(2_500);
+  await page.getByRole("button", { name: "Save changes", exact: true }).click();
+  const stale = page.getByRole("dialog").filter({ hasText: "This expense changed" });
+  await expect(stale).toBeVisible();
+  await stale.getByRole("button", { name: "Reload latest" }).click();
+  await expect(page.locator("#expense-description")).toHaveValue("Ben edit");
+
+  await page.getByRole("link", { name: "Cancel" }).click();
+  await page.getByRole("button", { name: "Delete expense" }).click();
+  await page
+    .getByRole("dialog")
+    .filter({ hasText: "Delete this expense?" })
+    .getByRole("button", { name: "Delete expense" })
+    .click();
+  await expect(page.getByText("No expenses yet. Add the first one.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Group settings" }).click();
+  const settings = page.getByRole("dialog");
+  await settings.getByRole("button", { name: "Archive group" }).click();
+  const archive = page.getByRole("dialog").filter({ hasText: "The group leaves Home" });
+  await archive.getByRole("button", { name: "Archive group" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
 test("the invite link stays in the group after the sheet closes", async ({ page }) => {
   await signIn(page);
   await page

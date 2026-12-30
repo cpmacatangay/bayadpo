@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent
+} from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { splitEqual } from "../../domain/money/splitEqual";
@@ -35,7 +43,7 @@ import { useGroup } from "../groups/useGroup";
 import type { DashboardFriend, DashboardGroup } from "../dashboard/types";
 import { createExpense, updateExpense } from "./api";
 import { StaleVersionDialog } from "./StaleVersionDialog";
-import type { SplitMethod } from "./types";
+import type { ExpenseDetailData, SplitMethod } from "./types";
 import { useExpense, useExpenseCategories } from "./useExpense";
 
 type Member = {
@@ -145,6 +153,8 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
 
   const initializedContext = useRef<string | null>(null);
   const hydratedExpense = useRef(false);
+  const loadedVersion = useRef<number | null>(null);
+  const requestId = useRef("");
   const descriptionRef = useRef<HTMLInputElement>(null);
   const participantsRef = useRef<HTMLFieldSetElement>(null);
   const payersRef = useRef<HTMLFieldSetElement>(null);
@@ -202,55 +212,65 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
     if (contextValue) rememberContext(contextValue);
   }, [contextValue]);
 
+  const hydrateExpense = useCallback(
+    (detail: ExpenseDetailData) => {
+      if (!viewer) return;
+      const expense = detail.expense;
+      const participants = detail.participants;
+      loadedVersion.current = expense.version;
+
+      setContextValue(
+        expense.group_id
+          ? `group:${expense.group_id}`
+          : `friend:${participants.find((person) => person.user_id !== viewer.id)?.user_id ?? ""}`
+      );
+      setDescription(expense.description);
+      setCostMinor(expense.cost_minor);
+      setExpenseDate(expense.expense_date);
+      setCategoryId(expense.category ? String(expense.category.id) : "");
+      setDetails(expense.details ?? "");
+      setMethod(expense.split_method);
+      setParticipantIds(participants.map((person) => person.user_id));
+      setPaidAmounts(
+        Object.fromEntries(participants.map((person) => [person.user_id, person.paid_share_minor]))
+      );
+
+      if (expense.split_method === "exact") {
+        setExactAmounts(
+          Object.fromEntries(
+            participants.map((person) => [person.user_id, person.owed_share_minor])
+          )
+        );
+      }
+      if (expense.split_method === "percent") {
+        setPercentText(
+          Object.fromEntries(
+            participants.map((person) => [
+              person.user_id,
+              person.split_value === null ? "" : (person.split_value / 100).toFixed(2)
+            ])
+          )
+        );
+      }
+      if (expense.split_method === "shares") {
+        setSharesText(
+          Object.fromEntries(
+            participants.map((person) => [
+              person.user_id,
+              person.split_value === null ? "1" : String(person.split_value)
+            ])
+          )
+        );
+      }
+    },
+    [viewer]
+  );
+
   useEffect(() => {
     if (!isEdit || !expenseQuery.data || !viewer || hydratedExpense.current) return;
     hydratedExpense.current = true;
-    const detail = expenseQuery.data;
-    const expense = detail.expense;
-    const participants = detail.participants;
-
-    setContextValue(
-      expense.group_id
-        ? `group:${expense.group_id}`
-        : `friend:${participants.find((person) => person.user_id !== viewer.id)?.user_id ?? ""}`
-    );
-    setDescription(expense.description);
-    setCostMinor(expense.cost_minor);
-    setExpenseDate(expense.expense_date);
-    setCategoryId(expense.category ? String(expense.category.id) : "");
-    setDetails(expense.details ?? "");
-    setMethod(expense.split_method);
-    setParticipantIds(participants.map((person) => person.user_id));
-    setPaidAmounts(
-      Object.fromEntries(participants.map((person) => [person.user_id, person.paid_share_minor]))
-    );
-
-    if (expense.split_method === "exact") {
-      setExactAmounts(
-        Object.fromEntries(participants.map((person) => [person.user_id, person.owed_share_minor]))
-      );
-    }
-    if (expense.split_method === "percent") {
-      setPercentText(
-        Object.fromEntries(
-          participants.map((person) => [
-            person.user_id,
-            person.split_value === null ? "" : (person.split_value / 100).toFixed(2)
-          ])
-        )
-      );
-    }
-    if (expense.split_method === "shares") {
-      setSharesText(
-        Object.fromEntries(
-          participants.map((person) => [
-            person.user_id,
-            person.split_value === null ? "1" : String(person.split_value)
-          ])
-        )
-      );
-    }
-  }, [expenseQuery.data, isEdit, viewer]);
+    hydrateExpense(expenseQuery.data);
+  }, [expenseQuery.data, hydrateExpense, isEdit, viewer]);
 
   const contextMembers = useMemo<Member[]>(() => {
     if (isGroupContext) {
@@ -476,11 +496,15 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
   const mutation = useMutation({
     mutationFn: async (input: Parameters<typeof createExpense>[0]) => {
       if (isEdit && expenseId && expenseQuery.data) {
-        return updateExpense(expenseId, expenseQuery.data.expense.version, input);
+        // Send the version loaded into the form, not the polled one, so a
+        // concurrent edit reaches the server's stale-version check.
+        const version = loadedVersion.current ?? expenseQuery.data.expense.version;
+        return updateExpense(expenseId, version, input);
       }
       return createExpense(input);
     },
     onSuccess: async () => {
+      requestId.current = "";
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.dashboard }),
         queryClient.invalidateQueries({ queryKey: ["group"] }),
@@ -511,6 +535,7 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
   function chooseContext(next: string) {
     setContextValue(next);
     initializedContext.current = null;
+    requestId.current = "";
     setParticipantIds([]);
     setPaidAmounts({});
     setExactAmounts({});
@@ -582,6 +607,8 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
 
     if (costMinor === null) return;
 
+    requestId.current ||= crypto.randomUUID();
+
     mutation.mutate({
       group_id: isGroupContext ? selectedGroupId : null,
       description: description.trim(),
@@ -591,7 +618,7 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
       currency_code: "PHP",
       category_id: categoryId ? Number(categoryId) : null,
       split_method: method,
-      client_request_id: crypto.randomUUID(),
+      client_request_id: requestId.current,
       participants: selectedMembers.map((member) => {
         const base = {
           user_id: member.user_id,
@@ -628,6 +655,11 @@ export function ExpenseComposer({ expenseId }: ExpenseComposerProps) {
     const result = await expenseQuery.refetch();
     if (result.isError) {
       setErrors({ form: errorMessage(result.error) });
+      return;
+    }
+    if (result.data) {
+      hydratedExpense.current = true;
+      hydrateExpense(result.data);
     }
   }
 
